@@ -3,7 +3,11 @@ type: initiative
 title: A modern, responsive visual refresh of the site
 parent: none
 sources: ["_bmad-output/initiative-modern-responsive-visual-refresh/brief-modern-visual-refresh.md"]
-companions: []
+companions: [
+  "website-design-appa-md-redesign/website-design-appa-md-redesign.md",
+  "website-design-appa-md-redesign/DESIGN.md",
+  "website-design-appa-md-redesign/EXPERIENCE.md"
+]
 after: []
 risk: medium
 ---
@@ -49,14 +53,19 @@ Visitors find what they came for and see a credible modern identity on every scr
 ## References
 
 - brief — _bmad-output/initiative-modern-responsive-visual-refresh/brief-modern-visual-refresh.md, sections 2026-12-02 B1, B2
+- website design blueprint — _bmad-output/initiative-modern-responsive-visual-refresh/website-design-appa-md-redesign/website-design-appa-md-redesign.md
+- visual tokens — _bmad-output/initiative-modern-responsive-visual-refresh/website-design-appa-md-redesign/DESIGN.md
+- page choreography and states — _bmad-output/initiative-modern-responsive-visual-refresh/website-design-appa-md-redesign/EXPERIENCE.md
 
 ## Notes
 
 - Assumption: The site stays Jekyll on Netlify; no framework migration (2026-12-02, the user asked for a visual refresh, not a stack change).
 - Assumption: No CMS or framework migration is in scope because none was requested; the user may overrule (2026-12-02).
 - Open question: What proves more visitors — which metric, baseline, target and review date? The initiative's visitor check and the measurement work wait on it.
-- Open question: What does a wow business design mean concretely — visual direction, references and brand rules? The design work and its acceptance criteria wait on it.
 - Decision: Initiative created and set active at the user's request (2026-12-02).
 - Decision: The design system epic is first in build order because it owns the visual contract the other epics wait on (2026-12-02).
 - Decision: Visitor measurement follows the design system but precedes page-changing epics so the baseline is captured first (2026-12-02).
+- Decision: The website-design run is adopted as a companion; it settles the open "wow business design" question and is the approved visual reference epic2 was gated on (2026-12-02).
+- Decision: Three language variants moved out of this initiative to a future translation epic and deferred, not cancelled (2026-12-02, user instruction).
 - Parked: R4's metric, baseline, target and review date were not supplied (2026-12-02); the measurement epic holds the baseline setup and the post-release review waits on the decision.
+- Parked: Three language variants — Romanian, English and Russian — wait in their own epic. R5 and C3 are written with their ids reserved and no epic covers them; the who-pages, switcher and addressing questions travel with them (2026-12-02).

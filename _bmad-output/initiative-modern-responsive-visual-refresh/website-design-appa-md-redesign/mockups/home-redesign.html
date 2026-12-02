@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APA — modern glow homepage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#0A1724; --night-soft:#12233A; --paper:#fff; --tint:#F4F9FC;
+    --ink:#104865; --ink-soft:#2F2F41; --sky:#5B9FE3; --sky-glow:#8FD3FF;
+    --amber:#E8A33D; --amber-soft:#FFD37A; --teal:#2DC4B6;
+    --muted:#5C5A5A; --muted-dark:#B9CBD8; --line:#D8E4EC;
+    --glass:rgba(255,255,255,.12); --glass-border:rgba(255,255,255,.25);
+    --gradient-cta:linear-gradient(90deg,#5B9FE3,#E8A33D);
+    --lg:24px; --pill:9999px;
+    --sans:"Space Grotesk",Helvetica,sans-serif;
+    --body:Inter,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:var(--body);color:var(--ink-soft);background:var(--paper);line-height:1.6;font-size:16px}
+  a{color:inherit}
+  img{max-width:100%}
+  .container{max-width:1200px;margin:0 auto;padding:0 20px}
+  .eyebrow{font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+
+  /* ---------- header ---------- */
+  header{position:sticky;top:0;z-index:60;background:rgba(10,23,36,.82);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.10)}
+  .header-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:80px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .brand img{height:56px;width:auto;display:block;border-radius:8px;background:#fff;padding:4px}
+  .brand-fallback{font-family:var(--sans);font-size:20px;font-weight:700;color:#fff}
+  .nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+  .nav a{font-size:15px;font-weight:600;text-decoration:none;color:rgba(255,255,255,.85);padding:10px 0;border-bottom:2px solid transparent}
+  .nav a:hover,.nav a:focus-visible{color:#fff;outline:none}
+  .nav a:focus-visible{outline:2px solid var(--amber);outline-offset:4px;border-radius:4px}
+  .nav a.active{color:#fff;border-bottom-image:linear-gradient(90deg,var(--sky),var(--amber));border-bottom:2px solid transparent;background:var(--gradient-cta);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hamburger{display:none;background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--pill);padding:10px 16px;cursor:pointer;font-family:var(--sans);font-size:14px;font-weight:700;color:#fff}
+  .drawer{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(10,23,36,.96);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.12);padding:12px 20px 20px}
+  .drawer.open{display:block}
+  .drawer ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+  .drawer a{display:block;padding:14px 4px;text-decoration:none;font-weight:600;color:rgba(255,255,255,.9);border-bottom:1px solid rgba(255,255,255,.08)}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;background:var(--night);color:#fff;overflow:hidden;padding:64px 0 48px}
+  .hero::before{content:"";position:absolute;inset:-45% -20% auto -20%;height:130%;
+    background:
+      radial-gradient(45% 55% at 20% 25%, rgba(91,159,227,.55), transparent 70%),
+      radial-gradient(40% 50% at 85% 15%, rgba(232,163,61,.42), transparent 70%),
+      radial-gradient(50% 60% at 60% 90%, rgba(45,196,182,.30), transparent 70%);
+    filter:blur(20px);z-index:1;pointer-events:none}
+  .hero .inner{position:relative;z-index:2}
+  .hero-grid{display:grid;gap:40px;align-items:center}
+  .hero .eyebrow{color:var(--sky-glow)}
+  .hero h1{font-family:var(--sans);font-size:34px;line-height:1.1;letter-spacing:-.02em;margin:14px 0 18px;max-width:16ch;color:#fff}
+  .hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--amber-soft),var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero .lead{font-size:17px;color:var(--muted-dark);max-width:46ch;margin:0 0 30px}
+  .actions{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:14px 28px;border-radius:var(--pill);font-weight:700;text-decoration:none;font-size:16px;border:1px solid transparent;cursor:pointer}
+  .btn-primary{background:var(--gradient-cta);color:var(--night);box-shadow:0 10px 30px rgba(232,163,61,.28)}
+  .btn-primary:hover,.btn-primary:focus-visible{box-shadow:0 14px 34px rgba(232,163,61,.42)}
+  .btn-glass{background:var(--glass);color:#fff;border-color:var(--glass-border);backdrop-filter:blur(8px)}
+  .btn-glass:hover,.btn-glass:focus-visible{background:rgba(255,255,255,.2)}
+  .btn-outline{background:transparent;color:var(--ink);border-color:var(--ink)}
+  .btn-outline:hover,.btn-outline:focus-visible{background:var(--tint)}
+  .btn:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+  .hero-photo{display:none;position:relative}
+  .hero-photo img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:5/4;border-radius:var(--lg);border:1px solid rgba(255,255,255,.22);box-shadow:0 30px 70px rgba(0,0,0,.45)}
+  .glass-chip{position:absolute;left:16px;bottom:16px;padding:12px 16px;border-radius:16px;background:var(--glass);backdrop-filter:blur(10px);border:1px solid var(--glass-border);font-family:var(--sans);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#fff}
+
+  /* ---------- impact ---------- */
+  .impact{background:var(--night);color:#fff;padding:8px 0 72px;position:relative;z-index:2}
+  .impact h2{font-family:var(--sans);font-size:26px;margin:0 0 26px;color:#fff}
+  .stats{display:grid;gap:16px}
+  .stat{background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--lg);padding:24px;backdrop-filter:blur(12px)}
+  .stat-num{font-family:var(--sans);font-size:40px;font-weight:700;letter-spacing:-.02em;line-height:1.05;color:#fff}
+  .stat-label{font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--sky-glow);margin-top:8px}
+
+  /* ---------- partners ---------- */
+  .partners{background:var(--paper);padding:40px 0;border-bottom:1px solid var(--line)}
+  .partners p{font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:center;margin:0 0 20px}
+  .logos{display:flex;flex-wrap:wrap;gap:20px 36px;justify-content:center;align-items:center}
+  .logos span{font-family:var(--sans);font-weight:700;font-size:17px;color:#9AA6B2;filter:grayscale(1);letter-spacing:-.01em}
+
+  /* ---------- sections ---------- */
+  .section{padding:64px 0;border-bottom:1px solid var(--line)}
+  .section.tint{background:var(--tint)}
+  .section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:30px;flex-wrap:wrap}
+  .section h2{font-family:var(--sans);font-size:28px;letter-spacing:-.01em;color:var(--ink);margin:8px 0 0}
+  .section-head p{margin:0;color:var(--muted);max-width:42ch}
+  .section .eyebrow{color:var(--sky)}
+  .cards{display:grid;gap:20px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--lg);padding:30px;display:flex;flex-direction:column;gap:12px;transition:transform .18s ease, box-shadow .18s ease}
+  .card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(16,72,101,.10)}
+  .card h3{font-family:var(--sans);font-size:21px;color:var(--ink);margin:0}
+  .card p{margin:0;color:var(--muted);font-size:15px}
+  .card a{color:var(--ink);font-weight:700;text-decoration:none}
+  .card a:hover{color:var(--sky)}
+  .meta{font-family:var(--sans);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .badge{display:inline-block;font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:var(--tint);border:1px solid var(--line);border-radius:var(--pill);padding:5px 12px;width:fit-content}
+
+  .about-grid{display:grid;gap:32px;align-items:center}
+  .about-grid img{border-radius:var(--lg);width:100%;aspect-ratio:4/3;object-fit:cover;border:1px solid var(--line)}
+  .about p{color:var(--muted);max-width:52ch}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--night);color:#fff;padding:52px 0}
+  .footer-inner{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
+  footer h2{font-family:var(--sans);font-size:20px;margin:0;max-width:22ch}
+  footer ul{list-style:none;display:flex;flex-wrap:wrap;gap:20px;margin:0;padding:0}
+  footer a{color:rgba(255,255,255,.85);text-decoration:none;font-size:14px}
+  footer a:hover,footer a:focus-visible{color:var(--amber-soft)}
+
+  .preview-note{position:fixed;bottom:12px;right:12px;background:var(--night);color:#fff;font-family:var(--sans);font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:8px 12px;border-radius:var(--pill);z-index:99;border:1px solid var(--glass-border)}
+
+  @media(min-width:576px){.stats{grid-template-columns:repeat(2,1fr)}}
+  @media(min-width:768px){
+    .hero-grid{grid-template-columns:7fr 5fr}
+    .hero h1{font-size:44px}
+    .hero-photo{display:block}
+    .cards{grid-template-columns:repeat(2,1fr)}
+    .about-grid{grid-template-columns:5fr 7fr}
+    .section{padding:80px 0}
+  }
+  @media(min-width:992px){
+    .container{padding:0 24px}
+    .nav{display:block}
+    .hamburger{display:none}
+    .cards{grid-template-columns:repeat(3,1fr)}
+    .stats{grid-template-columns:repeat(4,1fr)}
+    .hero{padding:88px 0 56px}
+    .hero h1{font-size:46px}
+    .stat-num{font-size:46px}
+    .section{padding:96px 0}
+  }
+  @media(max-width:991px){
+    .hamburger{display:block}
+    .nav{display:none}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{scroll-behavior:auto!important;transition:none!important}
+    .hero::before{filter:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="APA — Acasă">
+      <img src="../../../../images/logo/appa_logo.png" alt="APA">
+      <span class="brand-fallback">APA</span>
+    </a>
+    <nav class="nav" aria-label="Meniu principal">
+      <ul>
+        <li><a class="active" href="#top">Acasă</a></li>
+        <li><a href="#noutati">Noutăți</a></li>
+        <li><a href="#programe">Programe</a></li>
+        <li><a href="#despre">Despre noi</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="hamburger" type="button" aria-expanded="false" aria-controls="drawer" onclick="toggleDrawer(this)">Meniu</button>
+  </div>
+  <div class="drawer" id="drawer">
+    <ul>
+      <li><a href="#top">Acasă</a></li>
+      <li><a href="#noutati">Noutăți</a></li>
+      <li><a href="#programe">Programe</a></li>
+      <li><a href="#despre">Despre noi</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#despre">Echipa</a></li>
+      <li><a href="#despre">Rapoarte și transparență</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="inner container hero-grid">
+      <div>
+        <span class="eyebrow">Asociația pentru Promovarea Antreprenoriatului</span>
+        <h1>De la idee la afacere: <em>instruire</em>, mentorat, consultanță.</h1>
+        <p class="lead">Îi ajutăm pe antreprenori și pe viitorii antreprenori să își transforme ideile în afaceri reziliente, oriunde ar fi ei în Republica Moldova.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#programe">Vezi programele</a>
+          <a class="btn btn-glass" href="#contact">Contactează-ne</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img src="../../../../images/fii-smart-causeni-2026-09-18/02-vorbitor.jpg" alt="Participant la un eveniment de instruire APA" onerror="this.parentNode.style.display='none'">
+        <span class="glass-chip">Căușeni · 2026</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="impact" aria-labelledby="impact-title">
+    <div class="container">
+      <h2 id="impact-title">Rezultate care vorbesc</h2>
+      <div class="stats">
+        <div class="stat"><div class="stat-num">2 175</div><div class="stat-label">Antreprenori instruiți</div></div>
+        <div class="stat"><div class="stat-num">79</div><div class="stat-label">Cursuri organizate</div></div>
+        <div class="stat"><div class="stat-num">160</div><div class="stat-label">Ore de mentorat</div></div>
+        <div class="stat"><div class="stat-num">60%</div><div class="stat-label">Femei participante</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="partners" aria-label="Parteneri">
+    <div class="container">
+      <p>Alături de partenerii noștri</p>
+      <div class="logos">
+        <span>CNAM</span><span>APL</span><span>ADR Sud</span><span>Rețeaua Incubatoarelor</span><span>Uniunea Europeană</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="programe">
+    <div class="container">
+      <div class="section-head">
+        <div><span class="eyebrow">Ce facem</span><h2>Programele noastre</h2></div>
+        <p>Formare, consiliere și însoțire pentru fiecare etapă a unei afaceri.</p>
+      </div>
+      <div class="cards">
+        <article class="card"><span class="badge">Instruire</span><h3>Instruire și formare</h3><p>Cursuri practice, metode interactive și formatori certificați pentru antreprenori și tineri din regiuni.</p><a href="#contact">Află mai mult →</a></article>
+        <article class="card"><span class="badge">Antreprenoriat social</span><h3>Antreprenoriat social</h3><p>Susținem inițierea întreprinderilor sociale care dezvoltă comunitățile.</p><a href="#contact">Află mai mult →</a></article>
+        <article class="card"><span class="badge">Sănătate</span><h3>Sănătate și comunitate</h3><p>Campanii de prevenție și educație, în parteneriat cu CNAM și autoritățile locale.</p><a href="#contact">Află mai mult →</a></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tint" id="noutati">
+    <div class="container">
+      <div class="section-head">
+        <div><span class="eyebrow">Ce e nou</span><h2>Noutăți și anunțuri</h2></div>
+        <p>Cele mai recente anunțuri, comunicate și campanii.</p>
+      </div>
+      <div class="cards">
+        <article class="card"><div class="meta">18 septembrie 2026 · Comunicat</div><h3>Fii SMART – Alege Sănătatea!</h3><p>Comunitatea Căușeni a ales educația, mișcarea și un stil de viață sănătos.</p><a href="#contact">Citește noutatea →</a></article>
+        <article class="card"><div class="meta">28 aprilie 2026 · Anunț</div><h3>Selectăm o companie pentru podcasturi tematice</h3><p>Invitație pentru realizarea a șase ediții dedicate prevenirii comportamentelor de risc.</p><a href="#contact">Citește noutatea →</a></article>
+        <article class="card"><div class="meta">1 iulie 2025 · Campanie</div><h3>Comunitate informată – viață sănătoasă!</h3><p>Alătură-te campaniei naționale „Fii conștient – trăiește sănătos!”.</p><a href="#contact">Citește noutatea →</a></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="despre">
+    <div class="container about-grid">
+      <img src="../../../../images/fii-smart-causeni-2026-09-18/01-panel.jpg" alt="Panou la evenimentul APA" onerror="this.parentNode.style.display='none'">
+      <div>
+        <span class="eyebrow">Despre noi</span>
+        <h2>O echipă care face treaba împreună cu comunitatea</h2>
+        <p>Activăm la nivel național din 2014, cu parteneri precum APL, Rețeaua Națională a Incubatoarelor de Afaceri și Agenția de Dezvoltare Regională Sud.</p>
+        <div class="actions" style="margin-top:24px">
+          <a class="btn btn-outline" href="#contact">Vezi echipa</a>
+          <a class="btn btn-outline" href="#contact">Rapoarte și transparență</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="container footer-inner">
+    <h2>Asociația Pentru Promovarea Antreprenoriatului</h2>
+    <ul>
+      <li><a href="#top">Acasă</a></li>
+      <li><a href="#despre">Echipa</a></li>
+      <li><a href="#despre">Rapoarte și transparență</a></li>
+      <li><a href="mailto:apantreprenor@gmail.com">apantreprenor@gmail.com</a></li>
+      <li><a href="tel:+37369699300">+373 69699300</a></li>
+    </ul>
+  </div>
+</footer>
+
+<div class="preview-note">Design preview — not the live site</div>
+<script>
+  function toggleDrawer(btn){
+    var d=document.getElementById('drawer');
+    var open=!d.classList.contains('open');
+    d.classList.toggle('open',open);
+    btn.setAttribute('aria-expanded',String(open));
+    if(open){var f=d.querySelector('a'); if(f) f.focus();}
+  }
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){
+      var d=document.getElementById('drawer');
+      if(d.classList.contains('open')){
+        d.classList.remove('open');
+        var b=document.querySelector('.hamburger');
+        b.setAttribute('aria-expanded','false'); b.focus();
+      }
+    }
+  });
+</script>
+</body>
+</html>
