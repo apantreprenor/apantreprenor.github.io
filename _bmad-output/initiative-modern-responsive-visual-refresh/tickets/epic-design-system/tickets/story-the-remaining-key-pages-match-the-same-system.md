@@ -33,7 +33,7 @@ The services, about, team, activity and contact pages, together with their indiv
 3. **Every page holds at every width** (R1)
    **Given** the built pages
    **When** I view each at 360px, 768px and 1280px
-   **Then** body text stays at 16px and remains readable at each width
+   **Then** body copy renders at the approved body size and stays readable at each width
    **And** no page overflows horizontally
 
 4. **Navigation survives without JavaScript** (R1)
@@ -41,11 +41,11 @@ The services, about, team, activity and contact pages, together with their indiv
    **When** I open it on a narrow viewport
    **Then** the navigation links still render as a readable plain list
 
-5. **Labels and links are unchanged** (R1)
-   **Given** the navigation and the report links as they are today
-   **When** I compare them after the work
-   **Then** every menu label reads exactly as before
-   **And** the report documents on the activity page still open the same files
+5. **Empty and missing content degrades cleanly** (R1)
+   **Given** a page whose content is absent — no news published, no reports listed, a team member with no portrait
+   **When** I open that page
+   **Then** the empty state reads as a plain sentence in the page's own words
+   **And** no broken-image icon or blank framed box is left behind
 
 6. **The site still builds** (R1)
    **Given** the changed styles and markup
@@ -57,13 +57,19 @@ The services, about, team, activity and contact pages, together with their indiv
 - Must not change: existing public URLs.
 - Must not change: the navigation labels.
 - Must not change: the report downloads on the activity page.
+- Must not change: the section order of these pages — only their styling changes.
 
 ## References
 
-- parent — _bmad-output/initiative-modern-responsive-visual-refresh/tickets/epic-design-system/epic-design-system.md
-- design — _bmad-output/initiative-modern-responsive-visual-refresh/website-design-appa-md-redesign/DESIGN.md
-- design — _bmad-output/initiative-modern-responsive-visual-refresh/website-design-appa-md-redesign/EXPERIENCE.md#page-choreography
+- parent — _bmad-output/initiative-modern-responsive-visual-refresh/tickets/epic-design-system/epic-design-system.md, Requirements R1
+- design — _bmad-output/initiative-modern-responsive-visual-refresh/website-design-appa-md-redesign/DESIGN.md, Colors and Components
 - design — _bmad-output/initiative-modern-responsive-visual-refresh/website-design-appa-md-redesign/EXPERIENCE.md#responsive-rules
+- design — _bmad-output/initiative-modern-responsive-visual-refresh/website-design-appa-md-redesign/EXPERIENCE.md#navigation-states
 - design — _bmad-output/initiative-modern-responsive-visual-refresh/website-design-appa-md-redesign/EXPERIENCE.md#states-and-edge-cases
-- design — _bmad-output/initiative-modern-responsive-visual-refresh/website-design-appa-md-redesign/mockups/home-redesign.html
-- design — _bmad-output/initiative-modern-responsive-visual-refresh/website-design-appa-md-redesign/website-design-appa-md-redesign.md
+- design — _bmad-output/initiative-modern-responsive-visual-refresh/website-design-appa-md-redesign/mockups/home-redesign.html, homepage reference
+- design — _bmad-output/initiative-modern-responsive-visual-refresh/website-design-appa-md-redesign/website-design-appa-md-redesign.md, sitemap and page metadata
+
+## Notes
+
+- Decision: Only styling changes on these pages; their section order stays as it is today, and the mockup's navigation labels are illustrative (2026-12-02).
+- Decision: Body copy uses the approved body size; smaller type for metadata, cards and the footer is intentional and is not a failure of the criteria (2026-12-02).

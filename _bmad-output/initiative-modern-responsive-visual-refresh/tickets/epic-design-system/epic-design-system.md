@@ -32,7 +32,7 @@ Visitors see a consistent modern business identity on every key page.
 ## Boundaries
 
 - Out: page layout implementation and content hierarchy outside the homepage — nav label changes across the site, section order on other pages, and the new Programe page; those belong to page work deferred from this initiative.
-- In: the homepage is built to the approved reference exactly as the mockup shows it, including the impact band, the partner band and the fate of the features strip (2026-12-02, user-approved decision, recorded in Notes).
+- In: the homepage is built to the approved reference exactly as the mockup shows it, including the impact band and the partner band (2026-12-02, user-approved decision, recorded in Notes).
 - Must not change: existing public URLs.
 
 ## Done when
