@@ -1,0 +1,64 @@
+// Design tokens — APA modern glow (DESIGN.md).
+// Consumed by new rules as var(--…). Legacy Sass variables stay literal colours
+// because lighten()/darken() need Sass colours at compile time.
+:root {
+  // Surfaces
+  --night: #0a1724;
+  --night-soft: #12233a;
+  --paper: #ffffff;
+  --tint: #f4f9fc;
+
+  // Ink
+  --ink: #104865;
+  --ink-soft: #2f2f41;
+  --muted: #5c5a5a;
+  --muted-dark: #b9cbd8;
+  --line: #d8e4ec;
+
+  // Accents
+  --sky: #5b9fe3;
+  --sky-glow: #8fd3ff;
+  --amber: #e8a33d;
+  --amber-soft: #ffd37a;
+  --teal: #2dc4b6;
+
+  // Glass and gradient
+  --glass: rgba(255, 255, 255, 0.12);
+  --glass-border: rgba(255, 255, 255, 0.25);
+  --gradient-cta: linear-gradient(90deg, #5b9fe3, #e8a33d);
+  --aurora: radial-gradient(45% 55% at 20% 20%, rgba(91, 159, 227, 0.55), transparent 70%),
+    radial-gradient(40% 50% at 85% 15%, rgba(232, 163, 61, 0.42), transparent 70%),
+    radial-gradient(50% 60% at 60% 90%, rgba(45, 196, 182, 0.3), transparent 70%);
+
+  // Type
+  --font-display: "Space Grotesk", Helvetica, sans-serif;
+  --font-body: Inter, Helvetica, Arial, sans-serif;
+  --fs-display: 46px;
+  --fs-display-mobile: 34px;
+  --fs-heading: 30px;
+  --fs-subheading: 20px;
+  --fs-body: 16px;
+  --fs-eyebrow: 12px;
+  --lh-body: 1.6;
+
+  // Shape
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 9999px;
+
+  // Spacing
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --space-32: 128px;
+  --gutter: 24px;
+  --editorial-gap: 64px;
+  --margin-mobile: 20px;
+}

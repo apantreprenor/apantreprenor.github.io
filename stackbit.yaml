@@ -36,22 +36,6 @@ models:
         required: true
       - type: string
         name: description
-      - type: image
-        name: intro_image
-        label: Intro Image
-        description: Image displayed at in the pages intro section
-      - type: boolean
-        name: intro_image_absolute
-        label: Overflow intro image
-        description: Should the image overflow or be contained
-      - type: boolean
-        name: intro_image_hide_on_mobile
-        label: Hide the intro image on mobile
-        description: Hide the intro image on mobile screen sizes
-      - type: boolean
-        name: show_call_box
-        label: Show Call Box
-        description: Show contact info on homepage?
       - type: datetime
         name: date
         label: Date

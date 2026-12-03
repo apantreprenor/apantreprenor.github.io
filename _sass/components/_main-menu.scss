@@ -1,35 +1,51 @@
 .main-menu {
   display: none;
-  @include media-breakpoint-up(md) {
+  @include media-breakpoint-up(lg) {
     display: block;
   }
-  > ul {
+  ul {
     display: flex;
     align-items: center;
-    justify-content: flex-start;
-    > li {
-      list-style: none;
-      font-size: 1rem;
-      > a {
-        padding: 10px 12px 10px 12px;
-        display: inline-block;
-        font-weight: normal;
-        text-decoration: none;
-        color: $primary;
-        &:hover {
-          text-decoration: underline;
-        }
-      }
-      &.active {
-        > a {
-          font-weight: bold;
-          text-decoration: none;
-          &:hover {
-            text-decoration: none;
-            transition: all 225ms ease-in 0s;
-          }
-        }
-      }
+    gap: 26px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  li {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  a {
+    display: inline-block;
+    padding: 10px 0;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: var(--fs-body);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    &:hover,
+    &:focus {
+      color: var(--paper);
+      text-decoration: none;
+    }
+    &:focus-visible {
+      outline: 2px solid var(--amber);
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+  }
+  li.active > a {
+    position: relative;
+    color: var(--paper);
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 2px;
+      background: var(--gradient-cta);
     }
   }
 }

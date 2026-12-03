@@ -1,27 +1,18 @@
 .header {
-  color: $primary;
-  background-color: #ffffff;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  // box-shadow: 0 1px 15px rgba(50, 50, 93, 0.2);
-  border-bottom: 1px solid $white-offset;
-  padding: 10px 0px;
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  color: var(--paper);
+  background: rgba(10, 23, 36, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 10px 0;
   .container {
     display: flex;
     justify-content: space-between;
     align-items: center;
-  }
-  &.header-absolute {
-    position: absolute;
-    z-index: 10;
-    width: 100%;
-  }
-}
-.lock-scroll {
-  .header {
-    &.header-absolute {
-      position: static;
-    }
+    gap: 24px;
+    min-height: 72px;
   }
 }

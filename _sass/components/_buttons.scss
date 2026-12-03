@@ -1,25 +1,57 @@
 .button {
-  white-space: nowrap;
-  display: inline-block;
-  height: 40px;
-  line-height: 40px;
-  padding: 0 14px;
-  //box-shadow: 0 4px 6px rgba(50, 50, 93, 0.11), 0 1px 3px rgba(0, 0, 0, 0.08);
-  background: $primary;
-  border-radius: 4px;
-  font-size: 14px;
-  font-weight: normal;
-  text-transform: uppercase;
-  letter-spacing: 0.025em;
-  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 14px 28px;
+  background: var(--gradient-cta);
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 10px 30px rgba(232, 163, 61, 0.28);
+  color: var(--night);
+  font-size: var(--fs-body);
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
   text-decoration: none;
-  -webkit-transition: all 0.15s ease;
-  transition: all 0.15s ease;
-  &:hover {
-    color: #ffffff;
-    background-color: lighten($primary, 10%);
-    transform: translateY(-1px);
-    //box-shadow: 0 7px 14px rgba(50, 50, 93, 0.1), 0 3px 6px rgba(0, 0, 0, 0.08);
+  white-space: nowrap;
+  transition: box-shadow 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  &:hover,
+  &:focus {
+    color: var(--night);
+    box-shadow: 0 14px 34px rgba(232, 163, 61, 0.42);
     text-decoration: none;
+  }
+  &:focus-visible {
+    outline: 2px solid var(--amber);
+    outline-offset: 3px;
+  }
+}
+
+.button-glass {
+  background: var(--glass);
+  border-color: var(--glass-border);
+  box-shadow: none;
+  color: var(--paper);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  &:hover,
+  &:focus {
+    background: rgba(255, 255, 255, 0.2);
+    box-shadow: none;
+    color: var(--paper);
+  }
+}
+
+.button-outline {
+  background: transparent;
+  border-color: var(--ink);
+  box-shadow: none;
+  color: var(--ink);
+  &:hover,
+  &:focus {
+    background: var(--tint);
+    box-shadow: none;
+    color: var(--ink);
   }
 }

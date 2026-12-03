@@ -3,86 +3,140 @@ layout: default
 bodyClass: "page-home"
 ---
 
-<div class="intro">
-  <div class="container">
-    <div class="row{% if page.intro_image %} justify-content-start{% endif %}">
-      <div class="{% if page.intro_image %}col-12 col-md-7 col-lg-6 order-2 order-md-1{% else %}col-12{% endif %}">
-        {{ content }}
-        {% if page.show_call_box %}
-          {% include call.html show_button=true %}
-        {% endif %}
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">{{ site.data.home.hero.eyebrow }}</span>
+      <h1 id="hero-title">{{ site.data.home.hero.title }}</h1>
+      <p class="lead">{{ site.data.home.hero.lead }}</p>
+      <div class="actions">
+        <a class="button" href="#programe">{{ site.data.home.hero.primary_label }}</a>
+        <a class="button button-glass" href="{{ '/contact/' | relative_url }}">{{ site.data.home.hero.secondary_label }}</a>
       </div>
-      {% if page.intro_image %}
-      <div class="col-12 col-md-5 col-lg-6 order-1 order-md-2 position-relative">
-        <img alt="{{ page.title }}" class="intro-image{% if page.intro_image_absolute %} intro-image-absolute{% endif %}{% if page.intro_image_hide_on_mobile %} intro-image-hide-mobile{% endif %}" src="{{ page.intro_image | relURL }}" />
-      </div>
-      {% endif %}
     </div>
-    {% if page.video %}
-    <div class="row justify-content-start pt-2">
-      <div class="col-12 col-md-7 col-lg-6 order-2 order-md-1">
-        <iframe width="414" height="315" class="mw-100 mh-100" src="https://www.youtube.com/embed/sZ0ksg2nJA4?si=bXAMbpbx1FxPrqTu"
-          title="YouTube video player" frameborder="0"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowfullscreen>
-        </iframe>
-      </div>
+    {% if page.hero_image %}
+    <div class="hero-photo">
+      <img src="{{ page.hero_image | relative_url }}" alt="{{ page.hero_image_alt }}" loading="lazy" onerror="this.parentElement.style.display='none'; this.closest('.hero-grid').classList.add('hero-grid-no-photo')" />
+      {% if page.hero_image_caption %}<span class="glass-chip">{{ page.hero_image_caption }}</span>{% endif %}
     </div>
     {% endif %}
   </div>
-</div>
+</section>
 
-<div class="strip">
-  <div class="container pt-6 pb-6 pb-md-10">
-    <div class="row justify-content-start">
-      {% assign weighted_services = site.services | sort: "weight" %}
-      {% for service in weighted_services %}
-      <div class="col-12 col-md-4 mb-1">
-        <div class="service service-summary">
-          <div class="service-content">
-            <h2 class="service-title">
-              <a href="{{ service.url | relative_url }}">{{ service.title }}</a>
-            </h2>
-            <p>{{ service.content | markdownify | strip_html | truncate: 100 }}</p>
-          </div>
-        </div>
+{% if site.data.home.impact %}
+<section class="impact" aria-labelledby="impact-title">
+  <div class="container">
+    <h2 id="impact-title">{{ site.data.home.impact.title }}</h2>
+    <div class="stats">
+      {% for stat in site.data.home.impact.items %}
+      <div class="stat">
+        <div class="stat-num">{{ stat.value }}</div>
+        <div class="stat-label">{{ stat.label }}</div>
       </div>
       {% endfor %}
     </div>
-    <div class="row justify-content-center">
-      <div class="col-auto">
-        <a class="button button-primary" href="{{ "services" | relative_url }}">Vezi toate serviciile</a>
-      </div>
-    </div>
   </div>
-</div>
-
-{% if site.data.features %}
-<div class="strip strip-grey">
-  <div class="container pt-6 pb-6 pt-md-10 pb-md-10">
-    <div class="row justify-content-center">
-
-      {% for feature in site.data.features %}
-      <div class="col-12 col-md-6 col-lg-4 mb-2">
-        <div class="feature">
-          {% if feature.image %}
-          <div class="feature-image">
-            <a href="{{ feature.image.url | relative_url }}" data-lightbox="{{ feature.image.url }}" data-title="{{ feature.title }}">
-              <img 
-                alt="{{ feature.title }}" 
-                src="{{ feature.image.url | relative_url }}" 
-                width="{{ feature.image.width }}" 
-                height="{{ feature.image.height }}" />
-            </a>
-          </div>
-          {% endif %}
-          <h2 class="feature-title">{{ feature.title }}</h2>
-          <div class="feature-content">{{ feature.description }}</div>
-        </div>
-      </div>
-      {% endfor %}
-
-    </div>
-  </div>
-</div>
+</section>
 {% endif %}
+
+{% if site.data.home.partners %}
+<section class="partners" aria-label="{{ site.data.home.partners.title }}">
+  <div class="container">
+    <p>{{ site.data.home.partners.title }}</p>
+    <div class="logos">
+      {% for partner in site.data.home.partners.items %}
+      <span>{{ partner }}</span>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section" id="programe" aria-labelledby="programs-title">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">{{ site.data.home.programs.eyebrow }}</span>
+        <h2 id="programs-title">{{ site.data.home.programs.title }}</h2>
+      </div>
+      {% if site.data.home.programs.intro %}<p>{{ site.data.home.programs.intro }}</p>{% endif %}
+    </div>
+    <div class="cards">
+      {% for program in site.data.home.programs.items %}
+      <article class="card">
+        {% if program.badge %}<span class="badge">{{ program.badge }}</span>{% endif %}
+        <h3>{{ program.title }}</h3>
+        {% if program.description %}<p>{{ program.description }}</p>{% endif %}
+        <a href="{{ program.url | relative_url }}">{{ program.label }}</a>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% assign news = site.services | sort: "date" | reverse %}
+{% assign months = "ianuarie,februarie,martie,aprilie,mai,iunie,iulie,august,septembrie,octombrie,noiembrie,decembrie" | split: "," %}
+<section class="section tint" id="noutati" aria-labelledby="news-title">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">{{ site.data.home.news.eyebrow }}</span>
+        <h2 id="news-title">{{ site.data.home.news.title }}</h2>
+      </div>
+      {% if site.data.home.news.intro %}<p>{{ site.data.home.news.intro }}</p>{% endif %}
+    </div>
+    {% if news.size > 0 %}
+    <div class="cards">
+      {% for item in news limit: 3 %}
+      {% assign month_index = item.date | date: "%-m" | minus: 1 %}
+      <article class="card">
+        <div class="meta">{{ item.date | date: "%-d" }} {{ months[month_index] }} {{ item.date | date: "%Y" }}</div>
+        <h3><a href="{{ item.url | relative_url }}">{{ item.title }}</a></h3>
+        <p>{{ item.content | markdownify | strip_html | truncate: 100 }}</p>
+        <a href="{{ item.url | relative_url }}">{{ site.data.home.news.card_label }}</a>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="empty">{{ site.data.home.news.empty_state }}</p>
+    {% endif %}
+  </div>
+</section>
+
+{% if page.video %}
+<section class="section" aria-labelledby="video-title">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">{{ site.data.home.video.eyebrow }}</span>
+        <h2 id="video-title">{{ site.data.home.video.title }}</h2>
+      </div>
+    </div>
+    <div class="video-frame">
+      <iframe src="https://www.youtube.com/embed/sZ0ksg2nJA4" title="Video APA" loading="lazy"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen></iframe>
+    </div>
+    <p class="video-fallback"><a href="https://www.youtube.com/watch?v=sZ0ksg2nJA4" target="_blank" rel="noopener noreferrer">Vezi video pe YouTube</a></p>
+  </div>
+</section>
+{% endif %}
+
+<section class="section tint" id="despre" aria-labelledby="about-title">
+  <div class="container about-grid">
+    {% if page.about_image %}
+    <div class="about-media">
+      <img src="{{ page.about_image | relative_url }}" alt="{{ page.about_image_alt }}" loading="lazy" onerror="this.parentElement.style.display='none'" />
+    </div>
+    {% endif %}
+    <div class="about-copy">
+      <span class="eyebrow">{{ site.data.home.about.eyebrow }}</span>
+      <h2 id="about-title">{{ site.data.home.about.title }}</h2>
+      {{ content }}
+      <div class="actions">
+        <a class="button button-outline" href="{{ '/team/' | relative_url }}">{{ site.data.home.about.primary_label }}</a>
+        <a class="button button-outline" href="{{ '/activity/' | relative_url }}">{{ site.data.home.about.secondary_label }}</a>
+      </div>
+    </div>
+  </div>
+</section>
