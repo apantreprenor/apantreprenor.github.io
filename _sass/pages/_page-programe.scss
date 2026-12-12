@@ -15,7 +15,7 @@
     margin: 0;
     color: var(--text-invert);
     font-size: var(--fs-display-2);
-    letter-spacing: -0.03em;
+    letter-spacing: var(--ls-display);
     line-height: var(--lh-title);
     overflow-wrap: anywhere;
   }
@@ -28,11 +28,23 @@
   }
 
   .programe-count {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
     color: var(--text-invert-muted);
-    font-family: var(--font-mono);
+    font-family: var(--font-body);
     font-size: var(--fs-meta);
-    letter-spacing: var(--ls-meta);
-    text-transform: uppercase;
+    font-weight: 500;
+    letter-spacing: normal;
+    line-height: var(--lh-label);
+    text-transform: none;
+
+    &::before {
+      width: 6px;
+      height: 6px;
+      background: var(--signal);
+      content: "";
+    }
   }
 
   // ---------- index ----------
@@ -75,7 +87,9 @@
   .programe-card-title {
     margin: 0;
     font-size: var(--fs-headline-3);
-    line-height: 1.3;
+    font-weight: 500;
+    letter-spacing: var(--ls-heading);
+    line-height: var(--lh-heading);
 
     a {
       display: inline-flex;
@@ -110,8 +124,10 @@
   .programe-card-action {
     margin-top: auto;
     color: var(--signal-strong);
+    font-family: var(--font-body);
     font-size: var(--fs-body-sm);
-    font-weight: 600;
+    font-weight: 500;
+    letter-spacing: normal;
   }
 
   .programe-empty {

@@ -1,5 +1,26 @@
 // Announcement index rows.
 .page-services {
+  background: var(--paper);
+
+  .page-hero-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-family: var(--font-body);
+    font-size: var(--fs-label);
+    font-weight: 500;
+    letter-spacing: normal;
+    text-transform: none;
+
+    &::before {
+      content: "";
+      flex: 0 0 auto;
+      width: 6px;
+      height: 6px;
+      background: var(--signal);
+    }
+  }
+
   .index-list {
     margin: 0;
     padding: 0;
@@ -27,7 +48,9 @@
     color: var(--text-muted);
     font-family: var(--font-mono);
     font-size: var(--fs-meta);
-    letter-spacing: var(--ls-meta);
+    font-weight: 500;
+    letter-spacing: normal;
+    text-transform: none;
   }
 
   .index-row-main {
@@ -42,7 +65,9 @@
   .index-row-title {
     margin: 0;
     font-size: var(--fs-headline-3);
-    line-height: 1.3;
+    font-weight: 500;
+    letter-spacing: var(--ls-heading);
+    line-height: var(--lh-heading);
 
     a {
       display: flex;
@@ -70,7 +95,7 @@
   .index-row-arrow {
     flex: 0 0 auto;
     color: var(--signal-strong);
-    font-family: var(--font-mono);
+    font-family: var(--font-body);
     transition: transform var(--duration-base) var(--ease-out);
   }
 
@@ -98,6 +123,21 @@
 
 // Announcement detail: the article body.
 .page-service {
+  background: var(--paper);
+
+  .page-hero-meta {
+    font-family: var(--font-mono);
+    font-size: var(--fs-meta);
+    font-weight: 500;
+    letter-spacing: normal;
+    text-transform: none;
+  }
+
+  .closing-card-title {
+    font-weight: 500;
+    letter-spacing: var(--ls-heading);
+  }
+
   .article-body {
     a:focus-visible {
       @include focus-ring(light);
@@ -106,6 +146,8 @@
     h2,
     h3 {
       margin-top: var(--space-10);
+      font-weight: 500;
+      letter-spacing: var(--ls-heading);
     }
 
     figure {
@@ -121,9 +163,11 @@
     figcaption {
       margin-top: var(--space-2);
       color: var(--text-muted);
-      font-family: var(--font-mono);
+      font-family: var(--font-body);
       font-size: var(--fs-meta);
-      letter-spacing: var(--ls-meta);
+      font-weight: 500;
+      letter-spacing: normal;
+      text-transform: none;
     }
 
     blockquote {

@@ -25,9 +25,10 @@
   .page-hero-meta {
     margin: var(--space-5) 0 0;
     color: var(--text-invert-muted);
-    font-family: var(--font-mono);
+    font-family: var(--font-body);
     font-size: var(--fs-meta);
-    letter-spacing: var(--ls-meta);
+    font-weight: 500;
+    letter-spacing: normal;
   }
 
   .back-link {
@@ -37,9 +38,10 @@
     min-height: 44px;
     margin-bottom: var(--space-3);
     color: var(--signal-bright);
-    font-family: var(--font-mono);
+    font-family: var(--font-body);
     font-size: var(--fs-meta);
-    letter-spacing: var(--ls-meta);
+    font-weight: 500;
+    letter-spacing: normal;
     text-decoration: none;
 
     &::before {
@@ -127,6 +129,12 @@
 }
 
 // ---------- page shell ----------
+// Warm paper reading surface beneath the dark page hero.
+.page-basic,
+.page-contact {
+  background: var(--paper);
+}
+
 .page-body {
   padding-top: var(--space-12);
   padding-bottom: var(--space-20);
@@ -193,11 +201,11 @@
   .rail-title {
     margin: 0 0 var(--space-4);
     color: var(--text-muted);
-    font-family: var(--font-mono);
+    font-family: var(--font-body);
     font-size: var(--fs-label);
     font-weight: 500;
-    letter-spacing: var(--ls-label);
-    text-transform: uppercase;
+    letter-spacing: normal;
+    text-transform: none;
   }
 
   .rail-action {
@@ -205,7 +213,7 @@
     align-items: center;
     min-height: 44px;
     color: var(--heading);
-    font-weight: 600;
+    font-weight: 500;
     text-decoration: none;
 
     &:hover {
@@ -228,7 +236,7 @@
       min-height: 44px;
       width: fit-content;
       color: var(--signal-strong);
-      font-weight: 600;
+      font-weight: 500;
 
       &:focus-visible {
         @include focus-ring(light);
@@ -254,7 +262,7 @@
     overflow-wrap: anywhere;
     font-family: var(--font-display);
     font-size: var(--fs-headline-2);
-    font-weight: 700;
+    font-weight: 500;
     line-height: var(--lh-heading);
     letter-spacing: var(--ls-heading);
   }
@@ -279,11 +287,11 @@
       th:first-child,
       td:first-child {
         color: var(--text-muted);
-        font-family: var(--font-mono);
+        font-family: var(--font-body);
         font-size: var(--fs-label);
         font-weight: 500;
-        letter-spacing: var(--ls-label);
-        text-transform: uppercase;
+        letter-spacing: normal;
+        text-transform: none;
       }
 
       th:last-child,
@@ -324,7 +332,7 @@
     background: var(--paper);
     color: var(--signal-strong);
     font-size: var(--fs-body-sm);
-    font-weight: 600;
+    font-weight: 500;
     text-decoration: none;
 
     &:hover {
@@ -349,7 +357,7 @@
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    font-weight: 600;
+    font-weight: 500;
 
     &:focus-visible {
       @include focus-ring(light);

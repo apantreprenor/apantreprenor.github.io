@@ -28,7 +28,7 @@
     color: var(--text-invert);
     font-family: var(--font-display);
     font-size: var(--fs-display-2);
-    font-weight: 700;
+    font-weight: 500;
     letter-spacing: var(--ls-display);
     line-height: var(--lh-display);
     overflow-wrap: anywhere;
@@ -52,11 +52,12 @@
       min-height: 44px;
       min-width: 44px;
       color: var(--text-invert-muted);
-      font-family: var(--font-mono);
-      font-size: var(--fs-meta);
-      letter-spacing: 0.08em;
+      font-family: var(--font-body);
+      font-size: var(--fs-body-sm);
+      font-weight: 500;
+      letter-spacing: normal;
       line-height: var(--lh-label);
-      text-transform: uppercase;
+      text-transform: none;
       text-decoration: none;
       transition: color var(--duration-micro) var(--ease-standard);
       &:hover,

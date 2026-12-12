@@ -1,4 +1,24 @@
 // Team index: person cards.
+// Warm paper reading surface beneath the dark page hero.
+.page-teams,
+.page-team {
+  background: var(--paper);
+}
+
+.page-teams .page-hero-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+
+  &::before {
+    content: "";
+    flex: 0 0 auto;
+    width: 6px;
+    height: 6px;
+    background: var(--signal);
+  }
+}
+
 .page-teams {
   .people-grid {
     display: grid;
@@ -49,14 +69,15 @@
     color: var(--signal-strong);
     font-family: var(--font-display);
     font-size: clamp(40px, 6vw, 64px);
-    font-weight: 700;
-    letter-spacing: -0.03em;
+    font-weight: 500;
+    letter-spacing: var(--ls-display);
   }
 
   .person-name {
     margin: 0;
     overflow-wrap: break-word;
     font-size: var(--fs-headline-2);
+    font-weight: 500;
 
     a {
       display: inline-flex;
@@ -79,10 +100,11 @@
   .person-role {
     margin: 0;
     color: var(--text-muted);
-    font-family: var(--font-mono);
+    font-family: var(--font-body);
     font-size: var(--fs-label);
-    letter-spacing: var(--ls-label);
-    text-transform: uppercase;
+    font-weight: 500;
+    letter-spacing: normal;
+    text-transform: none;
   }
 
   .person-link {
@@ -93,7 +115,7 @@
     min-height: 44px;
     color: var(--signal-strong);
     font-size: var(--fs-body-sm);
-    font-weight: 600;
+    font-weight: 500;
     text-decoration: none;
 
     &:hover {
@@ -143,8 +165,8 @@
     color: var(--signal-strong);
     font-family: var(--font-display);
     font-size: clamp(48px, 8vw, 80px);
-    font-weight: 700;
-    letter-spacing: -0.03em;
+    font-weight: 500;
+    letter-spacing: var(--ls-display);
   }
 
   .profile-facebook {
@@ -154,7 +176,7 @@
     min-height: 44px;
     margin-top: var(--space-4);
     color: var(--signal-strong);
-    font-weight: 600;
+    font-weight: 500;
 
     &:focus-visible {
       @include focus-ring(light);

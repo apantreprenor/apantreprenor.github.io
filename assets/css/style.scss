@@ -22,13 +22,13 @@ $link-hover-color: $primary-dark;
 $link-hover-decoration: underline;
 
 // Fonts
-$font-family-base: Inter, Helvetica, Arial, sans-serif, -apple-system;
-$font-family-heading: "Space Grotesk", Helvetica, serif, -apple-system;
+$font-family-base: Inter, -apple-system, Helvetica, Arial, sans-serif;
+$font-family-heading: Inter, -apple-system, Helvetica, Arial, sans-serif;
 
 // Footer
-$footer-background-color: #0a1724;
+$footer-background-color: #04070d;
 $footer-text-color: $white;
-$sub-footer-background-color: #12233a;
+$sub-footer-background-color: #0b1424;
 $sub-footer-text-color: $white;
 
 // Design tokens (custom properties)

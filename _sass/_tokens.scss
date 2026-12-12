@@ -4,25 +4,25 @@
 
 :root {
   // ---------- Surfaces (APA brandbook neutrals) ----------
-  --ink: #0a1724; // Night: orientation surfaces, hero, page headers, footer, drawer
-  --ink-soft: #12233a; // Night soft: raised dark panels, drawer rows, stat cells
-  --ink-line: rgba(216, 228, 236, 0.16); // Line at 16%: hairlines on Night
-  --paper: #ffffff; // reading canvas
-  --paper-raised: #ffffff; // cards that lift off a tint
-  --paper-tint: #f4f9fc; // Tint: alternating bands, chips, quiet blocks
+  --ink: #04070d; // Night: orientation surfaces, hero, page headers, footer, drawer
+  --ink-soft: #0b1424; // Night soft: raised dark panels, drawer rows, stat cells
+  --ink-line: rgba(216, 228, 236, 0.14); // Line at 14%: hairlines on Night
+  --paper: #f4f3ee; // warm reading canvas, after the reference band
+  --paper-raised: #ffffff; // cards that lift off the warm canvas
+  --paper-tint: #ecebe4; // deeper warm band, alternating sections
 
   // ---------- Text ----------
-  --heading: #104865; // APA deep blue: headings on paper
-  --text: #2f2f41; // Ink soft: body on paper
+  --heading: #0b1424; // near-black navy: headings on light
+  --text: #2b2b31; // Ink soft: body on light
   --text-muted: #5c5a5a; // Muted: secondary copy and metadata on paper
   --text-invert: #ffffff; // headings and body on Night
   --text-invert-muted: #d8e4ec; // Line: secondary copy and metadata on Night
-  --line: #d8e4ec; // hairlines on paper
+  --line: #d4cebf; // warm hairlines on paper
   --line-strong: #2f2f41; // 1px structural border for inverted buttons
 
   // ---------- Signal (logo blue family) ----------
-  --signal: #5b9fe3; // Sky: graphics, orb core, active dot, large display emphasis
-  --signal-strong: #104865; // APA deep blue: small text on paper, primary button fill
+  --signal: #5b9fe3; // Sky: graphics, orb core, active dot, primary button fill, large display emphasis
+  --signal-strong: #104865; // APA deep blue: small text and links on paper
   --signal-bright: #77c6ed; // APA light blue: small text on Night
   --signal-soft: #d8e4ec; // quiet tags and highlights
   --blue: #377a9c; // logo step: illustrations and secondary blocks
@@ -35,33 +35,33 @@
   --focus-dark: #e8a33d;
 
   // ---------- Type families ----------
-  --font-display: "Space Grotesk", Helvetica, sans-serif;
-  --font-body: Inter, Helvetica, Arial, sans-serif;
-  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-display: "Inter", "Inter var", system-ui, -apple-system, sans-serif;
+  --font-body: "Inter", "Inter var", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
   // ---------- Type scale ----------
-  --fs-display-1: clamp(48px, 8vw, 104px);
-  --fs-display-2: clamp(40px, 5.5vw, 72px);
-  --fs-headline-1: clamp(32px, 3.5vw, 48px);
-  --fs-headline-2: clamp(24px, 2.5vw, 32px);
+  --fs-display-1: clamp(44px, 6.4vw, 92px);
+  --fs-display-2: clamp(34px, 4.4vw, 60px);
+  --fs-headline-1: clamp(30px, 3.4vw, 46px);
+  --fs-headline-2: clamp(24px, 2.6vw, 34px);
   --fs-headline-3: 20px;
   --fs-body-lg: 18px;
   --fs-body: 16px;
   --fs-body-sm: 14px;
-  --fs-label: 11px;
-  --fs-meta: 12px;
+  --fs-label: 13px;
+  --fs-meta: 13px;
 
-  --lh-display: 0.95;
-  --lh-title: 1;
-  --lh-heading: 1.15;
-  --lh-body: 1.65;
+  --lh-display: 0.98;
+  --lh-title: 1.02;
+  --lh-heading: 1.18;
+  --lh-body: 1.5;
   --lh-label: 1.4;
 
-  --ls-display: -0.035em;
+  --ls-display: -0.045em;
   --ls-heading: -0.025em;
   --ls-body: 0;
-  --ls-label: 0.14em;
-  --ls-meta: 0.04em;
+  --ls-label: 0;
+  --ls-meta: 0;
 
   --measure-body: 68ch;
   --measure-lead: 54ch;
@@ -72,7 +72,7 @@
   --gutter: 24px;
   --gutter-mobile: 20px;
   --header-height: 72px;
-  --section-space: clamp(64px, 9vw, 128px);
+  --section-space: clamp(64px, 10vw, 160px);
   --editorial-gap: clamp(64px, 10vw, 128px);
 
   // ---------- Spacing (4px base) ----------
@@ -93,7 +93,7 @@
 
   // ---------- Radii ----------
   --radius-xs: 2px;
-  --radius-sm: 6px;
+  --radius-sm: 8px; // buttons and controls, after the reference
   --radius-md: 12px;
   --radius-lg: 20px;
   --radius-pill: 9999px;
