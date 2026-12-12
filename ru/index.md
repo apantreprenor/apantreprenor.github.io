@@ -6,8 +6,6 @@ keywords: бизнес, гранты, кредиты, предприятия, р
 image: "images/logo/appa_logo.png"
 type: index
 video: true
-about_image: "images/fii-smart-causeni-2026-09-18/01-panel.jpg"
-about_image_alt: "Панельная дискуссия на мероприятии APA"
 permalink: /ru/
 ref: home
 lang: ru

@@ -140,12 +140,14 @@ bodyClass: "page-home"
 {% endif %}
 
 <section class="section tint" id="despre" aria-labelledby="about-title">
-  <div class="container about-grid{% unless page.about_image %} about-grid-no-media{% endunless %}">
-    {% if page.about_image %}
+  <div class="container about-grid">
     <div class="about-media">
+      {% if page.about_image %}
       <img src="{{ page.about_image | relative_url }}" alt="{{ page.about_image_alt }}" loading="lazy" onerror="this.closest('.about-grid').classList.add('about-grid-no-media'); this.closest('.about-media').remove();" />
+      {% else %}
+      {% include about-visual.html %}
+      {% endif %}
     </div>
-    {% endif %}
     <div class="about-copy">
       <span class="eyebrow"><span class="index" aria-hidden="true">04</span>{{ home.about.eyebrow }}</span>
       <h2 id="about-title">{{ home.about.title }}</h2>
