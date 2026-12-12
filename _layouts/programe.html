@@ -1,0 +1,46 @@
+---
+layout: default
+bodyClass: "page-programe"
+---
+
+{%- assign lang = page.lang | default: site.lang | default: 'ro' -%}
+{%- assign t = site.data.i18n[lang] | default: site.data.i18n.ro -%}
+{%- assign programs = site.programe | where: "lang", lang | sort: "weight" -%}
+
+<header class="programe-hero">
+  <div class="container">
+    <h1 class="programe-title">{{ page.title }}</h1>
+    {% if page.lead %}<p class="programe-lead">{{ page.lead }}</p>{% endif %}
+    {% assign program_count = programs.size %}
+    {% if program_count > 0 %}
+    <span class="programe-count">{{ t.ui.count_programs | replace: '%count%', program_count }}</span>
+    {% endif %}
+  </div>
+</header>
+
+<div class="programe-main">
+  <div class="container">
+    {% if programs.size > 0 %}
+    <div class="programe-grid">
+      {% for program in programs %}
+      <article class="programe-card">
+        <h2 class="programe-card-title">
+          <a href="{{ program.url | relative_url }}">{{ program.title }}</a>
+        </h2>
+        {% if program.description %}<p class="programe-card-description">{{ program.description }}</p>{% endif %}
+        <span class="programe-card-action" aria-hidden="true">{{ t.ui.view_program }} →</span>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="programe-empty">{{ t.ui.empty_programs }}</p>
+    <p><a href="{{ t.urls.contact | relative_url }}">{{ t.ui.contact_us }}</a></p>
+    {% endif %}
+
+    <section class="programe-contact" aria-labelledby="programe-contact-title">
+      <h2 id="programe-contact-title">{{ t.ui.programs_contact_title }}</h2>
+      <p>{{ t.ui.programs_contact_lead }}</p>
+      {% include contact-actions.html %}
+    </section>
+  </div>
+</div>

@@ -1,27 +1,32 @@
 .hamburger {
-  padding: 10px 0 10px 10px;
-  outline: none;
-  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-4);
+  background: transparent;
+  border: 1px solid var(--text-invert-muted);
+  border-radius: var(--radius-sm);
+  color: var(--text-invert);
+  font-family: var(--font-body);
+  font-size: var(--fs-body-sm);
+  font-weight: 500;
+  letter-spacing: normal;
+  line-height: var(--lh-label);
+  text-transform: none;
   cursor: pointer;
-  @include media-breakpoint-up(md) {
+  transition: border-color var(--duration-micro) var(--ease-standard);
+  @include media-breakpoint-up(lg) {
     display: none;
   }
-  &:focus {
-    outline: none;
+  &:hover {
+    border-color: var(--text-invert);
   }
-  .hamburger-inner,
-  .hamburger-inner::before,
-  .hamburger-inner::after {
-    background: $primary;
+  &:focus-visible {
+    @include focus-ring(dark);
   }
-  .hamburger-inner::after {
-    width: 18px;
-    right: 0;
-  }
-  &.is-active {
-    .hamburger-inner::after {
-      width: inherit;
-      right: unset;
-    }
+  @include reduced-motion {
+    transition: none;
   }
 }

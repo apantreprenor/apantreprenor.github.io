@@ -2,19 +2,61 @@
 layout: default
 bodyClass: "page-team"
 ---
+{%- assign lang = page.lang | default: site.lang | default: 'ro' -%}
+{%- assign t = site.data.i18n[lang] | default: site.data.i18n.ro -%}
+{% assign initials = "" %}
+{% assign name_words = page.title | split: " " %}
+{% for word in name_words %}
+{% assign letter = word | slice: 0 %}
+{% assign initials = initials | append: letter %}
+{% endfor %}
 
-<div class="container pb-6 pt-6 pt-md-10 pb-md-10">
-  <div class="row justify-content-start">
-    <div class="col-12 col-md-8">
-      <div class="team team-single">
-        <h1 class="title">{{page.title}}</h1>
-        <div class="content">{{content}}</div>
-        {% if page.image %}
-                <div class="team-image">
-                    <img width="90" height="90" alt="{{ page.title }}" class="img-fluid mb-2" src="{{ page.image | relative_url }}" />
-                </div>
-                {% endif %}
+{% assign email = "" %}
+{% assign content_words = content | split: " " %}
+{% for word in content_words %}
+{% assign candidate = word | strip_html | strip %}
+{% assign candidate_parts = candidate | split: "@" %}
+{% if candidate_parts.size == 2 and candidate_parts[0] != "" %}
+{% assign candidate_domain = candidate_parts[1] | split: "." %}
+{% if candidate_domain.size >= 2 and candidate_domain.last.size >= 2 %}
+{% assign email = candidate %}
+{% endif %}
+{% endif %}
+{% endfor %}
+
+<header class="page-hero">
+  <div class="container">
+    <a class="back-link" href="{{ t.urls.team | relative_url }}">{{ t.ui.back_team }}</a>
+    <h1>{{ page.title }}</h1>
+    {% if page.jobtitle %}<p class="page-hero-meta">{{ page.jobtitle }}</p>{% endif %}
+  </div>
+</header>
+
+<div class="container page-body">
+  <div class="row">
+    <div class="col-12 col-lg-7">
+      <div class="content profile-content">
+        {% if email != "" %}
+        {% capture email_link %}<a href="mailto:{{ email }}">{{ email }}</a>{% endcapture %}
+        {{ content | replace: email, email_link }}
+        {% else %}
+        {{ content }}
+        {% endif %}
+      </div>
+      {% if page.fburl %}
+      <a class="profile-facebook" href="{{ page.fburl }}" target="_blank" rel="noopener noreferrer">Facebook <span aria-hidden="true">↗</span></a>
+      {% endif %}
+    </div>
+    <div class="col-12 col-lg-5 order-lg-first">
+      <div class="profile-portrait">
+        <span class="profile-monogram" aria-hidden="true">{{ initials }}</span>
+        {% if page.image %}<img src="{{ page.image | relative_url }}" alt="{{ page.title }}" onerror="this.remove()" />{% endif %}
       </div>
     </div>
   </div>
+
+  <section class="closing-card" aria-labelledby="closing-title">
+    <h2 id="closing-title" class="closing-card-title">{{ t.ui.contact_us }}</h2>
+    {% include contact-actions.html %}
+  </section>
 </div>

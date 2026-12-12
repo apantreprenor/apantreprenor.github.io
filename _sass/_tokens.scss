@@ -1,0 +1,181 @@
+// APA Nucleu — design tokens (DESIGN.md).
+// Consumed as var(--…). Keep Sass colour literals in assets/css/style.scss for
+// legacy lighten()/darken() calls; this file is CSS custom properties only.
+
+:root {
+  // ---------- Surfaces (APA brandbook neutrals) ----------
+  --ink: #04070d; // Night: orientation surfaces, hero, page headers, footer, drawer
+  --ink-soft: #0b1424; // Night soft: raised dark panels, drawer rows, stat cells
+  --ink-line: rgba(216, 228, 236, 0.14); // Line at 14%: hairlines on Night
+  --paper: #f4f3ee; // warm reading canvas, after the reference band
+  --paper-raised: #ffffff; // cards that lift off the warm canvas
+  --paper-tint: #ecebe4; // deeper warm band, alternating sections
+
+  // ---------- Text ----------
+  --heading: #0b1424; // near-black navy: headings on light
+  --text: #2b2b31; // Ink soft: body on light
+  --text-muted: #5c5a5a; // Muted: secondary copy and metadata on paper
+  --text-invert: #ffffff; // headings and body on Night
+  --text-invert-muted: #d8e4ec; // Line: secondary copy and metadata on Night
+  --line: #d4cebf; // warm hairlines on paper
+  --line-strong: #2f2f41; // 1px structural border for inverted buttons
+
+  // ---------- Signal (logo blue family) ----------
+  --signal: #5b9fe3; // Sky: graphics, orb core, active dot, primary button fill, large display emphasis
+  --signal-strong: #104865; // APA deep blue: small text and links on paper
+  --signal-bright: #77c6ed; // APA light blue: small text on Night
+  --signal-soft: #d8e4ec; // quiet tags and highlights
+  --blue: #377a9c; // logo step: illustrations and secondary blocks
+  --blue-mid: #69aed2; // logo step: highlights and charts
+
+  // ---------- Accents (5%) ----------
+  --amber: #e8a33d; // one warm point per page, focus ring on dark
+  --teal: #2dc4b6; // health and community accent, non-text only
+  --focus-light: #104865;
+  --focus-dark: #e8a33d;
+
+  // ---------- Type families ----------
+  --font-display: "Inter", "Inter var", system-ui, -apple-system, sans-serif;
+  --font-body: "Inter", "Inter var", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  // ---------- Type scale ----------
+  --fs-display-1: clamp(44px, 6.4vw, 92px);
+  --fs-display-2: clamp(34px, 4.4vw, 60px);
+  --fs-headline-1: clamp(30px, 3.4vw, 46px);
+  --fs-headline-2: clamp(24px, 2.6vw, 34px);
+  --fs-headline-3: 20px;
+  --fs-body-lg: 18px;
+  --fs-body: 16px;
+  --fs-body-sm: 14px;
+  --fs-label: 13px;
+  --fs-meta: 13px;
+
+  --lh-display: 0.98;
+  --lh-title: 1.02;
+  --lh-heading: 1.18;
+  --lh-body: 1.5;
+  --lh-label: 1.4;
+
+  --ls-display: -0.045em;
+  --ls-heading: -0.025em;
+  --ls-body: 0;
+  --ls-label: 0;
+  --ls-meta: 0;
+
+  --measure-body: 68ch;
+  --measure-lead: 54ch;
+  --measure-card: 40ch;
+
+  // ---------- Layout ----------
+  --container: 1240px;
+  --gutter: 24px;
+  --gutter-mobile: 20px;
+  --header-height: 72px;
+  --section-space: clamp(64px, 10vw, 160px);
+  --editorial-gap: clamp(64px, 10vw, 128px);
+
+  // ---------- Spacing (4px base) ----------
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-32: 128px;
+  --space-40: 160px;
+
+  // ---------- Radii ----------
+  --radius-xs: 2px;
+  --radius-sm: 8px; // buttons and controls, after the reference
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 9999px;
+
+  // ---------- Elevation ----------
+  --shadow-card: 0 1px 0 rgba(10, 23, 36, 0.04), 0 16px 32px -24px rgba(10, 23, 36, 0.25);
+  --shadow-float: 0 24px 64px -32px rgba(10, 23, 36, 0.35);
+  --focus-light-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--focus-light);
+  --focus-dark-shadow: 0 0 0 2px var(--ink), 0 0 0 4px var(--focus-dark);
+
+  // ---------- Motifs and treatments (brandbook §7) ----------
+  --nucleus-core: radial-gradient(
+    circle at 50% 42%,
+    #ffffff 0 2%,
+    rgba(91, 159, 227, 0.55) 16%,
+    rgba(91, 159, 227, 0.16) 44%,
+    rgba(91, 159, 227, 0) 70%
+  );
+  --gradient-cta: linear-gradient(90deg, #5b9fe3, #e8a33d); // CTA fill only; Night label
+  --aurora: radial-gradient(55% 50% at 12% 18%, rgba(91, 159, 227, 0.3), transparent 70%),
+    radial-gradient(45% 40% at 88% 12%, rgba(232, 163, 61, 0.18), transparent 70%),
+    radial-gradient(55% 55% at 78% 82%, rgba(45, 196, 182, 0.16), transparent 70%); // dark hero art only
+  --doc-frame-max: 800px;
+
+  // ---------- Motion ----------
+  --duration-micro: 120ms;
+  --duration-base: 200ms;
+  --duration-enter: 320ms;
+  --duration-orb: 8000ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+
+  // ---------- Legacy bridge ----------
+  // Kept so not-yet-migrated partials keep compiling.
+  // Note: --ink, --ink-soft and --muted now carry the new semantics. Any
+  // legacy partial still using --ink / --ink-soft as *text* colours must be
+  // migrated in the same pass; do not add new uses of these aliases.
+  --night: var(--ink);
+  --night-soft: var(--ink-soft);
+  --tint: var(--paper-tint);
+  --sky: var(--signal);
+  --sky-glow: var(--signal-bright);
+  --glass: transparent; // retired: the brandbook does not define glass
+  --glass-border: var(--ink-line);
+  --fs-display: var(--fs-display-1);
+  --fs-display-mobile: 48px;
+  --fs-heading: var(--fs-headline-2);
+  --fs-subheading: var(--fs-headline-3);
+  --fs-eyebrow: var(--fs-meta);
+  --margin-mobile: var(--gutter-mobile);
+
+  // Aliases still read by page partials owned by sibling epics.
+  --muted: var(--text-muted);
+  --muted-dark: var(--text-invert-muted);
+  --amber-soft: var(--amber);
+}
+
+// Double-ring focus. The transparent outline keeps a visible focus indicator
+// in forced-colors / Windows High Contrast Mode, where box-shadow is dropped.
+@mixin focus-ring($surface: light) {
+  @if $surface == dark {
+    box-shadow: var(--focus-dark-shadow);
+  } @else {
+    box-shadow: var(--focus-light-shadow);
+  }
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+// Reading measure for long Romanian copy.
+@mixin measure($width: body) {
+  @if $width == lead {
+    max-width: var(--measure-lead);
+  } @else if $width == card {
+    max-width: var(--measure-card);
+  } @else {
+    max-width: var(--measure-body);
+  }
+}
+
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}

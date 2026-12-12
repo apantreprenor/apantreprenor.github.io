@@ -1,27 +1,164 @@
+// Reports index: report rows.
+// Warm paper reading surface beneath the dark page hero.
+.page-activities,
 .page-activity {
-  .content {
-    > p {
-      &:first-of-type {
-        font-size: 1.6rem;
-        line-height: 1.4;
-        margin-bottom: 40px;
-        font-weight: regular;
-        color: rgb(104, 104, 104);
+  background: var(--paper);
+}
+
+.page-activities .page-hero-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+
+  &::before {
+    content: "";
+    flex: 0 0 auto;
+    width: 6px;
+    height: 6px;
+    background: var(--signal);
+  }
+}
+
+.page-activities {
+  .report-list {
+    border-top: 1px solid var(--line);
+  }
+
+  .report-row {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-6) 0;
+    border-bottom: 1px solid var(--line);
+
+    @include media-breakpoint-up(md) {
+      grid-template-columns: 140px minmax(0, 1fr) auto;
+      gap: var(--space-8);
+      align-items: baseline;
+    }
+  }
+
+  .report-year {
+    color: var(--heading);
+    font-family: var(--font-display);
+    font-size: var(--fs-display-2);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    letter-spacing: var(--ls-display);
+  }
+
+  .report-title {
+    margin: 0;
+    overflow-wrap: break-word;
+    font-size: var(--fs-headline-3);
+    font-weight: 500;
+    line-height: var(--lh-heading);
+    letter-spacing: var(--ls-heading);
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: var(--heading);
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+        text-underline-offset: 0.18em;
+      }
+
+      &:focus-visible {
+        @include focus-ring(light);
       }
     }
   }
-  .embed-container {
-    position: relative;
+
+  .report-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: var(--signal-strong);
+      font-size: var(--fs-body-sm);
+      font-weight: 500;
+
+      &:focus-visible {
+        @include focus-ring(light);
+      }
+    }
+  }
+}
+
+// Report detail: download card always, document frame from md up.
+.page-activity {
+  .download-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: 44px;
+    margin-bottom: var(--space-8);
+    padding: var(--space-6);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--paper-raised);
+    color: var(--heading);
+    text-decoration: none;
+
+    &:hover {
+      background: var(--paper-tint);
+    }
+
+    &:focus-visible {
+      @include focus-ring(light);
+    }
+  }
+
+  .download-card-label {
+    color: var(--text-muted);
+    font-family: var(--font-body);
+    font-size: var(--fs-label);
+    font-weight: 500;
+    letter-spacing: normal;
+    text-transform: none;
+  }
+
+  .download-card-title {
+    font-family: var(--font-display);
+    font-size: var(--fs-headline-3);
+    font-weight: 500;
+    line-height: var(--lh-heading);
+    letter-spacing: var(--ls-heading);
+  }
+
+  .document-frame {
+    display: none;
     width: 100%;
-    padding-bottom: 56.25%; /* Aspect ratio: 16:9 */
-    height: 0;
+    max-width: calc(var(--doc-frame-max) * 210 / 297);
+    aspect-ratio: 210 / 297;
+    max-height: var(--doc-frame-max);
     overflow: hidden;
-    > embed {
-      position: absolute;
-      top: 0;
-      left: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--paper-tint);
+
+    @include media-breakpoint-up(md) {
+      display: block;
+    }
+
+    object {
+      display: block;
       width: 100%;
       height: 100%;
     }
+  }
+
+  .document-fallback {
+    padding: var(--space-6);
+    color: var(--text-muted);
   }
 }

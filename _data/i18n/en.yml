@@ -1,0 +1,209 @@
+lang: "en"
+label: "English"
+flag: "/images/flags/en.svg"
+
+urls:
+  home: "/en/"
+  about: "/en/about/"
+  contact: "/en/contact/"
+  services: "/en/announcements/"
+  team: "/en/team/"
+  programe: "/en/programs/"
+  reports: "/en/reports/"
+  resources: "/en/resources/"
+  partners: "/en/partners/"
+  shows: "/en/shows/"
+
+nav:
+  - name: "Home"
+    url: "/en/"
+    weight: 1
+  - name: "Programs"
+    url: "/en/programs/"
+    weight: 2
+  - name: "Announcements"
+    url: "/en/announcements/"
+    weight: 3
+  - name: "TV & Podcast"
+    url: "/en/shows/"
+    weight: 4
+  - name: "Team"
+    url: "/en/team/"
+    weight: 5
+  - name: "About us"
+    url: "/en/about/"
+    weight: 6
+  - name: "Contact"
+    url: "/en/contact/"
+    weight: 7
+
+footer_nav:
+  - name: "Reports"
+    url: "/en/reports/"
+    weight: 1
+  - name: "Resources"
+    url: "/en/resources/"
+    weight: 2
+  - name: "Partners"
+    url: "/en/partners/"
+    weight: 3
+  - name: "Contact"
+    url: "/en/contact/"
+    weight: 4
+
+months:
+  - January
+  - February
+  - March
+  - April
+  - May
+  - June
+  - July
+  - August
+  - September
+  - October
+  - November
+  - December
+
+series_order:
+  - "Hygeia"
+  - "Fii conștient"
+  - "Podcasturi"
+  - "Invitați"
+
+series:
+  Hygeia: "Hygeia"
+  "Fii conștient": "Be aware"
+
+ui:
+  skip: "Skip to content"
+  menu: "Menu"
+  main_menu: "Main menu"
+  mobile_menu: "Mobile menu"
+  footer_menu: "Secondary menu"
+  home: "Home"
+  language: "Language"
+  language_switch: "Choose language"
+  program_list: "Programs"
+  back_programs: "← Back to programs"
+  back_announcements: "Back to announcements"
+  back_team: "Back to team"
+  back_reports: "Back to reports"
+  back_shows: "Back to shows"
+  contact_us: "Contact us"
+  contact: "Contact"
+  see_also: "See also"
+  nav_team: "Team"
+  nav_reports: "Reports"
+  phone: "Phone"
+  email: "Email"
+  download_pdf: "Download PDF"
+  view_report: "View report"
+  view_profile: "View profile"
+  view_program: "View program"
+  read_news: "Read the news"
+  see_show: "Watch the show"
+  see_show_arrow: "Watch the show →"
+  watch_youtube: "Watch on YouTube"
+  watch_video_youtube: "Watch video on YouTube"
+  open_map: "Open map in OpenStreetMap"
+  map_title: "Map of the APA office in Chișinău"
+  article_content: "Announcement content"
+  includes: "What it includes"
+  related_announcements: "Announcements about this line"
+  all_announcements: "All announcements →"
+  program_contact_title: "Contact us"
+  program_contact_lead: "Write or call us so we can figure out together which program suits you."
+  programs_contact_title: "Need a specific program?"
+  programs_contact_lead: "Call or write to us and we will tell you which line fits you."
+  empty_programs: "Programs will be published here."
+  empty_announcements: "There are no announcements published at the moment."
+  empty_reports: "Reports will be published here."
+  empty_shows: "Shows will be published here."
+  count_reports: "Reports: %count%"
+  count_announcements: "Announcements: %count%"
+  count_programs: "Programs: %count%"
+  count_people: "People: %count%"
+  count_shows: "Shows: %count%"
+  series_label: "Series"
+  media_library: "Media library"
+  shows_aria: "Shows"
+  series_nav: "Series navigation"
+  series_show: "Series %name%"
+  series_all_shows: "All %name% shows"
+  prev_show: "Previous show"
+  next_show: "Next show"
+  show_about: "About the show"
+  show_guests: "Guests"
+  show_topics: "Topics"
+  show_details: "Show details"
+  video_player: "Video player"
+  doc_no_preview: "Your browser cannot display the document."
+  doc_download_hint: "Download the PDF"
+
+home:
+  hero:
+    eyebrow: 'Association for Entrepreneurship Promotion'
+    title: 'From idea to business: <em>training</em>, mentoring, consulting.'
+    lead: 'We help entrepreneurs and aspiring entrepreneurs turn their ideas into resilient businesses, wherever they are in the Republic of Moldova.'
+    primary_label: 'See the programs'
+    secondary_label: 'Contact us'
+
+  impact:
+    title: 'Results that speak for themselves'
+    items:
+      - value: '2 175'
+        label: 'Entrepreneurs trained'
+      - value: '79'
+        label: 'Courses delivered'
+      - value: '160'
+        label: 'Hours of mentoring'
+      - value: '60%'
+        label: 'Women participants'
+
+  partners:
+    title: 'Together with our partners'
+    items:
+      - 'CNAM'
+      - 'APL'
+      - 'ADR Sud'
+      - 'Network of Business Incubators'
+      - 'European Union'
+
+  programs:
+    eyebrow: 'What we do'
+    title: 'Our programs'
+    intro: 'Training, advice and support at every stage of a business.'
+    items:
+      - badge: 'Training'
+        title: 'Training and education'
+        description: 'Practical courses, interactive methods and certified trainers for entrepreneurs and young people in the regions.'
+        url: '/en/programs/training/'
+        label: 'Learn more →'
+      - badge: 'Social entrepreneurship'
+        title: 'Social entrepreneurship'
+        description: 'We support the launch of social enterprises that develop communities.'
+        url: '/en/programs/social-entrepreneurship/'
+        label: 'Learn more →'
+      - badge: 'Health'
+        title: 'Health and community'
+        description: 'Prevention and education campaigns, in partnership with CNAM and local authorities.'
+        url: '/en/programs/health-community/'
+        label: 'Learn more →'
+
+  news:
+    eyebrow: 'What is new'
+    title: 'News and announcements'
+    intro: 'The latest announcements, press releases and campaigns.'
+    card_label: 'Read the news →'
+    empty_state: 'There are no announcements published at the moment.'
+
+  video:
+    eyebrow: 'From our work'
+    title: 'Our events'
+
+  about:
+    eyebrow: 'About us'
+    title: 'A team that gets the job done together with the community'
+    primary_label: 'See the team'
+    secondary_label: 'Reports and transparency'

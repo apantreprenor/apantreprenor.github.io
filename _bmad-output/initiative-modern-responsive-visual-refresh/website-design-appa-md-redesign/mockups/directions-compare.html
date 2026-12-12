@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APA — three visual directions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Space+Grotesk:wght@400;500;700&family=Archivo+Black&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,Helvetica,Arial,sans-serif;background:#ECEAE4;color:#2F2F41}
+  .guide{background:#104865;color:#fff;padding:28px 24px;text-align:center}
+  .guide h1{font-family:"Space Grotesk",sans-serif;font-size:22px;margin:0 0 8px}
+  .guide p{margin:0;font-size:14px;opacity:.85}
+  .panel{padding:0}
+  .panel-label{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding:16px 24px;background:#1A1A24;color:#fff;font-family:"Space Grotesk",sans-serif}
+  .panel-label .name{font-size:15px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+  .panel-label .tag{font-size:12px;opacity:.7}
+  .verdict{max-width:1100px;margin:0 auto;padding:18px 24px;font-size:14px;line-height:1.6}
+  .verdict strong{display:block;font-family:"Space Grotesk",sans-serif;font-size:13px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+  .hero{position:relative;overflow:hidden}
+  .inner{max-width:1100px;margin:0 auto;padding:56px 24px;position:relative;z-index:2}
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+  .h1{font-size:38px;line-height:1.08;margin:14px 0 18px;max-width:16ch}
+  .lead{font-size:17px;line-height:1.6;margin:0 0 28px;max-width:46ch}
+  .actions{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:14px 26px;font-size:16px;font-weight:700;text-decoration:none;border:0;cursor:pointer}
+  .photo{border-radius:8px;overflow:hidden}
+  .photo img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:5/4}
+  .grid{display:grid;gap:36px;align-items:center}
+  @media(min-width:820px){.h1{font-size:46px}.grid{grid-template-columns:7fr 5fr}}
+
+  /* 1 — editorial */
+  .p1 .hero{background:#fff;border-bottom:1px solid #D8E4EC}
+  .p1 .eyebrow{color:#104865}
+  .p1 .h1{font-family:"Playfair Display",Georgia,serif;color:#104865}
+  .p1 .lead{color:#5C5A5A}
+  .p1 .btn-a{background:#E8A33D;color:#104865;border-radius:4px}
+  .p1 .btn-b{background:transparent;color:#104865;border:1px solid #104865;border-radius:4px}
+
+  /* 2 — modern glow */
+  .p2 .hero{background:#0A1724;color:#fff}
+  .p2 .hero::before{content:"";position:absolute;inset:-40% -20% auto -20%;height:120%;
+    background:
+      radial-gradient(45% 55% at 20% 20%, rgba(91,159,227,.55), transparent 70%),
+      radial-gradient(40% 50% at 85% 15%, rgba(232,163,61,.42), transparent 70%),
+      radial-gradient(50% 60% at 60% 90%, rgba(45,196,182,.30), transparent 70%);
+    filter:blur(20px);z-index:1}
+  .p2 .eyebrow{color:#8FD3FF;letter-spacing:.18em}
+  .p2 .h1{font-family:"Space Grotesk",sans-serif;color:#fff;letter-spacing:-.02em}
+  .p2 .h1 em{font-style:normal;background:linear-gradient(90deg,#FFD37A,#E8A33D);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .p2 .lead{color:#B9CBD8}
+  .p2 .btn-a{background:linear-gradient(90deg,#5B9FE3,#E8A33D);color:#0A1724;border-radius:9999px;box-shadow:0 10px 30px rgba(232,163,61,.28)}
+  .p2 .btn-b{background:rgba(255,255,255,.10);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:9999px;backdrop-filter:blur(8px)}
+  .p2 .photo{border-radius:24px;border:1px solid rgba(255,255,255,.22);box-shadow:0 30px 70px rgba(0,0,0,.45);position:relative}
+  .p2 .glass{position:absolute;left:16px;bottom:16px;padding:12px 16px;border-radius:16px;background:rgba(255,255,255,.12);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.25);font-family:"Space Grotesk",sans-serif;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+
+  /* 3 — brutalist-lite */
+  .p3 .hero{background:#F2F1EC;border-bottom:3px solid #17171A}
+  .p3 .eyebrow{color:#17171A;background:#FF5A1F;display:inline-block;padding:6px 10px}
+  .p3 .h1{font-family:"Archivo Black",Impact,sans-serif;text-transform:uppercase;letter-spacing:-.03em;color:#17171A;line-height:.98}
+  .p3 .lead{color:#3A3A3E;font-family:"Space Grotesk",sans-serif}
+  .p3 .btn-a{background:#17171A;color:#F2F1EC;border-radius:0;box-shadow:6px 6px 0 #FF5A1F}
+  .p3 .btn-b{background:transparent;color:#17171A;border:3px solid #17171A;border-radius:0}
+  .p3 .ticker{background:#17171A;color:#F2F1EC;font-family:"Space Grotesk",sans-serif;font-size:12px;letter-spacing:.22em;text-transform:uppercase;padding:10px 24px;overflow:hidden;white-space:nowrap}
+  .p3 .photo{border:3px solid #17171A;border-radius:0}
+</style>
+</head>
+<body>
+
+<div class="guide">
+  <h1>Trei direcții — același conținut, trei stări</h1>
+  <p>Rolul: alege cu ochii. Apoi reproduc homepage-ul complet în direcția aleasă.</p>
+</div>
+
+<!-- ============ 1 ============ -->
+<div class="panel p1">
+  <div class="panel-label"><span class="name">1 · Institutional editorial</span><span class="tag">credibil, sigur, clasic</span></div>
+  <div class="hero">
+    <div class="inner grid">
+      <div>
+        <div class="eyebrow">Asociația pentru Promovarea Antreprenoriatului</div>
+        <div class="h1">De la idee la afacere: instruire, mentorat, consultanță.</div>
+        <p class="lead">Îi ajutăm pe antreprenori și pe viitorii antreprenori să își transforme ideile în afaceri reziliente, oriunde ar fi ei în Republica Moldova.</p>
+        <div class="actions"><a class="btn btn-a" href="#">Vezi programele</a><a class="btn btn-b" href="#">Contactează-ne</a></div>
+      </div>
+      <div class="photo"><img src="../../../../images/fii-smart-causeni-2026-09-18/02-vorbitor.jpg" alt="" onerror="this.parentNode.style.display='none'"></div>
+    </div>
+  </div>
+  <div class="verdict"><strong>Ce e</strong> Navy pe alb, Playfair, linii de 1px. <strong>Pentru cine</strong> Parteneri instituționali, finanțatori. <strong>Trade-off</strong> Credibil, dar poate părea „corporatist" și mai puțin „wow".</div>
+</div>
+
+<!-- ============ 2 ============ -->
+<div class="panel p2">
+  <div class="panel-label"><span class="name">2 · Modern glow</span><span class="tag">trendy, modern, recomandat</span></div>
+  <div class="hero">
+    <div class="inner grid">
+      <div>
+        <div class="eyebrow">Asociația pentru Promovarea Antreprenoriatului</div>
+        <div class="h1">De la idee la afacere: <em>instruire</em>, mentorat, consultanță.</div>
+        <p class="lead">Îi ajutăm pe antreprenori și pe viitorii antreprenori să își transforme ideile în afaceri reziliente, oriunde ar fi ei în Republica Moldova.</p>
+        <div class="actions"><a class="btn btn-a" href="#">Vezi programele</a><a class="btn btn-b" href="#">Contactează-ne</a></div>
+      </div>
+      <div class="photo"><img src="../../../../images/fii-smart-causeni-2026-09-18/02-vorbitor.jpg" alt="" onerror="this.parentNode.style.display='none'"><span class="glass">Căușeni · 2026</span></div>
+    </div>
+  </div>
+  <div class="verdict"><strong>Ce e</strong> Hero închis cu aură colorată, carduri din sticlă, colțuri mari (24px), buton cu gradient, font geometric. <strong>Pentru cine</strong> Vizitatori tineri și beneficiari — se vede imediat că e actual. <strong>Trade-off</strong> Trebuie ținut contrastul pe text; nu folosim sticla peste fotografie.</div>
+</div>
+
+<!-- ============ 3 ============ -->
+<div class="panel p3">
+  <div class="panel-label"><span class="name">3 · Bold brutalist-lite</span><span class="tag">îndrăzneț, așteptat mai puțin</span></div>
+  <div class="ticker">APA · INSTRUIRE · MENTORAT · CONSULTANȚĂ · ANTREPRENORIAT SOCIAL · APA · INSTRUIRE · MENTORAT ·</div>
+  <div class="hero">
+    <div class="inner grid">
+      <div>
+        <div class="eyebrow">Asociația pentru Promovarea Antreprenoriatului</div>
+        <div class="h1">De la idee la afacere.</div>
+        <p class="lead">Instruire, mentorat și consultanță pentru antreprenori și comunități, în toată Republica Moldova.</p>
+        <div class="actions"><a class="btn btn-a" href="#">VEZI PROGRAMELE</a><a class="btn btn-b" href="#">CONTACTEAZĂ-NE</a></div>
+      </div>
+      <div class="photo"><img src="../../../../images/fii-smart-causeni-2026-09-18/02-vorbitor.jpg" alt="" onerror="this.parentNode.style.display='none'"></div>
+    </div>
+  </div>
+  <div class="verdict"><strong>Ce e</strong> Tipografie uriașă, colțuri drepte, umbre solide, accent portocaliu, bandă derulantă. <strong>Pentru cine</strong> Vrei ca site-ul să iasă în față la prima vedere. <strong>Trade-off</strong> Cea mai „wow" opțiune, dar cea mai riscantă pentru un public mai în vârstă.</div>
+</div>
+
+</body>
+</html>

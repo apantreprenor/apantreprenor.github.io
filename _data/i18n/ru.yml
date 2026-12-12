@@ -1,0 +1,209 @@
+lang: "ru"
+label: "Русский"
+flag: "/images/flags/ru.svg"
+
+urls:
+  home: "/ru/"
+  about: "/ru/about/"
+  contact: "/ru/contact/"
+  services: "/ru/obyavleniya/"
+  team: "/ru/team/"
+  programe: "/ru/programs/"
+  reports: "/ru/reports/"
+  resources: "/ru/resources/"
+  partners: "/ru/partners/"
+  shows: "/ru/shows/"
+
+nav:
+  - name: "Главная"
+    url: "/ru/"
+    weight: 1
+  - name: "Программы"
+    url: "/ru/programs/"
+    weight: 2
+  - name: "Объявления"
+    url: "/ru/obyavleniya/"
+    weight: 3
+  - name: "ТВ и подкасты"
+    url: "/ru/shows/"
+    weight: 4
+  - name: "Команда"
+    url: "/ru/team/"
+    weight: 5
+  - name: "О нас"
+    url: "/ru/about/"
+    weight: 6
+  - name: "Контакты"
+    url: "/ru/contact/"
+    weight: 7
+
+footer_nav:
+  - name: "Отчёты"
+    url: "/ru/reports/"
+    weight: 1
+  - name: "Ресурсы"
+    url: "/ru/resources/"
+    weight: 2
+  - name: "Партнёры"
+    url: "/ru/partners/"
+    weight: 3
+  - name: "Контакты"
+    url: "/ru/contact/"
+    weight: 4
+
+months:
+  - января
+  - февраля
+  - марта
+  - апреля
+  - мая
+  - июня
+  - июля
+  - августа
+  - сентября
+  - октября
+  - ноября
+  - декабря
+
+series_order:
+  - "Hygeia"
+  - "Fii conștient"
+  - "Podcasturi"
+  - "Invitați"
+
+series:
+  Hygeia: "Hygeia"
+  "Fii conștient": "Будь сознательным"
+
+ui:
+  skip: "Перейти к содержимому"
+  menu: "Меню"
+  main_menu: "Главное меню"
+  mobile_menu: "Мобильное меню"
+  footer_menu: "Дополнительное меню"
+  home: "Главная"
+  language: "Язык"
+  language_switch: "Выберите язык"
+  program_list: "Программы"
+  back_programs: "← Назад к программам"
+  back_announcements: "Назад к объявлениям"
+  back_team: "Назад к команде"
+  back_reports: "Назад к отчётам"
+  back_shows: "Назад к передачам"
+  contact_us: "Свяжитесь с нами"
+  contact: "Контакты"
+  see_also: "Смотрите также"
+  nav_team: "Команда"
+  nav_reports: "Отчёты"
+  phone: "Телефон"
+  email: "Email"
+  download_pdf: "Скачать PDF"
+  view_report: "Открыть отчёт"
+  view_profile: "Открыть профиль"
+  view_program: "Открыть программу"
+  read_news: "Читать новость"
+  see_show: "Смотреть передачу"
+  see_show_arrow: "Смотреть передачу →"
+  watch_youtube: "Смотреть на YouTube"
+  watch_video_youtube: "Смотреть видео на YouTube"
+  open_map: "Открыть карту в OpenStreetMap"
+  map_title: "Карта офиса APA в Кишинёве"
+  article_content: "Содержание объявления"
+  includes: "Что входит"
+  related_announcements: "Объявления по этому направлению"
+  all_announcements: "Все объявления →"
+  program_contact_title: "Свяжитесь с нами"
+  program_contact_lead: "Напишите или позвоните нам — вместе подберём программу, которая вам подходит."
+  programs_contact_title: "Нужна конкретная программа?"
+  programs_contact_lead: "Позвоните или напишите нам — подскажем, какое направление вам подходит."
+  empty_programs: "Программы будут опубликованы здесь."
+  empty_announcements: "Пока нет опубликованных объявлений."
+  empty_reports: "Отчёты будут опубликованы здесь."
+  empty_shows: "Передачи будут опубликованы здесь."
+  count_reports: "Отчётов: %count%"
+  count_announcements: "Объявлений: %count%"
+  count_programs: "Программ: %count%"
+  count_people: "Человек: %count%"
+  count_shows: "Передач: %count%"
+  series_label: "Серия"
+  media_library: "Медиатека"
+  shows_aria: "Передачи"
+  series_nav: "Навигация по серии"
+  series_show: "Серия %name%"
+  series_all_shows: "Все передачи серии %name%"
+  prev_show: "Предыдущая передача"
+  next_show: "Следующая передача"
+  show_about: "О передаче"
+  show_guests: "Гости"
+  show_topics: "Темы"
+  show_details: "Детали передачи"
+  video_player: "Видеоплеер"
+  doc_no_preview: "Ваш браузер не может отобразить документ."
+  doc_download_hint: "Скачайте PDF"
+
+home:
+  hero:
+    eyebrow: 'Ассоциация по продвижению предпринимательства'
+    title: 'От идеи к бизнесу: <em>обучение</em>, наставничество, консультации.'
+    lead: 'Помогаем предпринимателям и тем, кто только начинает своё дело, превращать идеи в устойчивый бизнес — в любом уголке Молдовы.'
+    primary_label: 'Смотреть программы'
+    secondary_label: 'Свяжитесь с нами'
+
+  impact:
+    title: 'Результаты, которые говорят сами за себя'
+    items:
+      - value: '2 175'
+        label: 'Обученных предпринимателей'
+      - value: '79'
+        label: 'Проведённых курсов'
+      - value: '160'
+        label: 'Часов наставничества'
+      - value: '60%'
+        label: 'Женщин среди участников'
+
+  partners:
+    title: 'Вместе с нашими партнёрами'
+    items:
+      - 'CNAM'
+      - 'APL'
+      - 'ADR Sud'
+      - 'Сеть бизнес-инкубаторов'
+      - 'Европейский союз'
+
+  programs:
+    eyebrow: 'Что мы делаем'
+    title: 'Наши программы'
+    intro: 'Обучение, консультирование и сопровождение на каждом этапе развития бизнеса.'
+    items:
+      - badge: 'Обучение'
+        title: 'Обучение и подготовка'
+        description: 'Практические курсы, интерактивные методики и сертифицированные тренеры для предпринимателей и молодёжи из регионов.'
+        url: '/ru/programs/training/'
+        label: 'Узнать больше →'
+      - badge: 'Социальное предпринимательство'
+        title: 'Социальное предпринимательство'
+        description: 'Поддерживаем создание социальных предприятий, которые развивают сообщества.'
+        url: '/ru/programs/social-entrepreneurship/'
+        label: 'Узнать больше →'
+      - badge: 'Здоровье'
+        title: 'Здоровье и сообщество'
+        description: 'Кампании профилактики и просвещения в партнёрстве с CNAM и местными властями.'
+        url: '/ru/programs/health-community/'
+        label: 'Узнать больше →'
+
+  news:
+    eyebrow: 'Что нового'
+    title: 'Новости и объявления'
+    intro: 'Последние объявления, пресс-релизы и кампании.'
+    card_label: 'Читать новость →'
+    empty_state: 'Пока нет опубликованных объявлений.'
+
+  video:
+    eyebrow: 'Из нашей работы'
+    title: 'Наши мероприятия'
+
+  about:
+    eyebrow: 'О нас'
+    title: 'Команда, которая работает вместе с сообществом'
+    primary_label: 'Наша команда'
+    secondary_label: 'Отчёты и прозрачность'

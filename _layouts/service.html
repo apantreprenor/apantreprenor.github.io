@@ -2,23 +2,50 @@
 layout: default
 bodyClass: "page-service"
 ---
+{%- assign lang = page.lang | default: site.lang | default: 'ro' -%}
+{%- assign t = site.data.i18n[lang] | default: site.data.i18n.ro -%}
+{%- assign months = t.months -%}
+{%- assign month_index = page.date | date: "%-m" | minus: 1 -%}
 
-<div class="container pb-6 pt-6 pt-md-10 pb-md-10">
-  <div class="row justify-content-start">
-    <div class="col-12 col-md-8">
-      <div class="service service-single">
-        <h1 class="title">{{page.title}}</h1>
-        {% if page.video %}
-        <div class="row justify-content-start pt-2">
-          <div class="col-12 col-md-7 col-lg-6 order-2 order-md-1">
-            <iframe width="414" height="315" src="{{page.videourl}}" title="YouTube video player" frameborder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-          </div>
-        </div>
-        {% endif %}
-        <div class="content">{{content}}</div>
+<header class="page-hero">
+  <div class="container">
+    <a class="back-link" href="{{ t.urls.services | relative_url }}">{{ t.ui.back_announcements }}</a>
+    <h1>{{ page.title }}</h1>
+    {% if page.date %}<p class="page-hero-meta">{{ page.date | date: "%-d" }} {{ months[month_index] }} {{ page.date | date: "%Y" }}</p>{% endif %}
+  </div>
+</header>
+
+<div class="container page-body">
+  {% if page.video and page.videourl %}
+  {% assign video_parts = page.videourl | split: "?" %}
+  {% assign video_watch = video_parts[0] | replace: '/embed/', '/watch?v=' %}
+  {% if video_parts.size > 1 %}
+  {% assign video_watch = video_watch | append: '&' | append: video_parts[1] %}
+  {% endif %}
+  <div class="media-section">
+    <div class="media-frame">
+      <iframe src="{{ page.videourl }}" title="{{ page.title }}" loading="lazy"
+        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen></iframe>
+    </div>
+    <p class="media-fallback">
+      <a href="{{ video_watch }}" target="_blank" rel="noopener noreferrer">{{ t.ui.watch_video_youtube }}</a>
+    </p>
+  </div>
+  {% endif %}
+
+  <div class="row">
+    <div class="col-12 col-lg-8">
+      {% assign article = content | replace: "<h1", "<h2" | replace: "</h1>", "</h2>" %}
+      <div class="content article-body">
+        <h2 class="visually-hidden">{{ t.ui.article_content }}</h2>
+        {{ article }}
       </div>
     </div>
   </div>
+
+  <section class="closing-card" aria-labelledby="closing-title">
+    <h2 id="closing-title" class="closing-card-title">{{ t.ui.contact_us }}</h2>
+    {% include contact-actions.html %}
+  </section>
 </div>

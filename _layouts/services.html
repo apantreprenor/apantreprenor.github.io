@@ -3,35 +3,40 @@ layout: default
 bodyClass: "page-services"
 ---
 
-<div class="intro">
-  <div class="container">
-    <div class="row justify-content-start">
-      <div class="col-12 col-md-7 col-lg-6 order-2 order-md-1">
-        {{ content }}
-      </div>
-      {% if page.intro_image %}
-      <div class="col-12 col-md-5 col-lg-6 order-1 order-md-2 position-relative">
-        <img alt={{ page.title }} class="intro-image{% if page.intro_image_absolute %} intro-image-absolute{% endif %}{% if page.intro_image_hide_on_mobile %} intro-image-hide-mobile{% endif %}" src="{{ page.intro_image | relative_url }}" />
-      </div>
-      {% endif %}
-    </div>
-  </div>
-</div>
+{%- assign lang = page.lang | default: site.lang | default: 'ro' -%}
+{%- assign t = site.data.i18n[lang] | default: site.data.i18n.ro -%}
+{%- assign services = site.services | where: "lang", lang | sort: "weight" -%}
 
-<div class="container pt-6 pb-6">
-  <div class="row">
-    {% assign weighted_services = site.services | sort: "weight" %}
-    {% for service in weighted_services %}
-    <div class="col-12 col-md-6 mb-3">
-      <div class="service service-summary">
-        <div class="service-content">
-          <h2 class="service-title">
-            <a href="{{ service.url | relative_url }}">{{ service.title }}</a>
-          </h2>
-          <p>{{ service.content | markdownify | strip_html | truncate: 100 }}</p>
-        </div>
-      </div>
-    </div>
-    {% endfor %}
+<header class="page-hero">
+  <div class="container">
+    {{ content }}
+    {% assign service_count = services.size %}
+    <p class="page-hero-meta">{{ t.ui.count_announcements | replace: '%count%', service_count }}</p>
   </div>
+</header>
+
+<div class="container page-body">
+  {% if services.size > 0 %}
+  {% assign months = t.months %}
+  <ol class="index-list">
+    {% for service in services %}
+    {% assign month_index = service.date | date: "%-m" | minus: 1 %}
+    <li class="index-row">
+      <span class="index-row-index" aria-hidden="true">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+      <span class="index-row-date">{% if service.date %}{{ service.date | date: "%-d" }} {{ months[month_index] }} {{ service.date | date: "%Y" }}{% endif %}</span>
+      <div class="index-row-main">
+        <h2 class="index-row-title">
+          <a href="{{ service.url | relative_url }}">{{ service.title }}<span class="index-row-arrow" aria-hidden="true">→</span></a>
+        </h2>
+        <p class="index-row-excerpt">{{ service.content | markdownify | strip_html | normalize_whitespace | truncate: 100 }}</p>
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+  {% else %}
+  <div class="empty-state">
+    <p>{{ t.ui.empty_announcements }}</p>
+    <a href="{{ t.urls.contact | relative_url }}">{{ t.ui.contact_us }}</a>
+  </div>
+  {% endif %}
 </div>

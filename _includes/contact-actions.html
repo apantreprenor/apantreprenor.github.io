@@ -1,0 +1,17 @@
+{%- assign lang = page.lang | default: site.lang | default: 'ro' -%}
+{%- assign t = site.data.i18n[lang] | default: site.data.i18n.ro -%}
+{% comment %}Phone and email actions from _data/contact.yml; shared by the program pages.{% endcomment %}
+<div class="contact-actions">
+  {% if site.data.contact.phone %}
+  <a class="contact-action" href="tel:{{ site.data.contact.phone | remove: ' ' }}">
+    <span class="contact-action-label">{{ t.ui.phone }}</span>
+    <span class="contact-action-value">{{ site.data.contact.phone }}</span>
+  </a>
+  {% endif %}
+  {% if site.data.contact.email %}
+  <a class="contact-action" href="mailto:{{ site.data.contact.email }}">
+    <span class="contact-action-label">{{ t.ui.email }}</span>
+    <span class="contact-action-value">{{ site.data.contact.email }}</span>
+  </a>
+  {% endif %}
+</div>

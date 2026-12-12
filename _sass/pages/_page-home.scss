@@ -1,2 +1,958 @@
+// Homepage — APA Nucleu (DESIGN.md, EXPERIENCE.md#acasă)
+// Hero orbit: the elliptical ring turns slowly and each program swells in turn.
+@keyframes orbit-travel {
+  from { offset-distance: calc(var(--i) * 100% / var(--n)); }
+  to { offset-distance: calc(var(--i) * 100% / var(--n) + 100%); }
+}
+
+@keyframes program-highlight {
+  0%,
+  18%,
+  100% {
+    transform: scale(1);
+    color: var(--text-invert);
+  }
+  9% {
+    transform: scale(1.25);
+    color: var(--signal-bright);
+  }
+}
+
 .page-home {
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--text-muted);
+    font-family: var(--font-body);
+    font-size: var(--fs-label);
+    font-weight: 500;
+    letter-spacing: normal;
+    line-height: var(--lh-label);
+    text-transform: none;
+    &::before {
+      content: "";
+      flex: none;
+      width: 6px;
+      height: 6px;
+      background: var(--signal);
+    }
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  // Page buttons. The shared button component is owned by another epic, so
+  // the homepage keeps its own contract-shaped variants scoped to .page-home.
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 14px var(--space-6);
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-size: var(--fs-body);
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color var(--duration-base) var(--ease-out),
+      border-color var(--duration-base) var(--ease-out),
+      color var(--duration-base) var(--ease-out);
+    &:focus-visible {
+      @include focus-ring(light);
+    }
+  }
+
+  .btn-cta {
+    gap: var(--space-2);
+    padding: 0 var(--space-5);
+    background: var(--signal);
+    color: var(--ink);
+    border-radius: 8px;
+    box-shadow:
+      inset 0 2px 8px rgba(255, 255, 255, 0.45),
+      0 1px 2px rgba(4, 7, 13, 0.18);
+    &:hover,
+    &:focus {
+      color: var(--ink);
+      filter: saturate(1.08) brightness(1.04);
+      text-decoration: none;
+      .btn-roll__track {
+        transform: translateY(-50%);
+      }
+      .btn-icon {
+        transform: translateX(2px);
+      }
+    }
+  }
+
+  .btn-cta:focus-visible {
+    box-shadow:
+      var(--focus-dark-shadow),
+      inset 0 2px 8px rgba(255, 255, 255, 0.45),
+      0 1px 2px rgba(4, 7, 13, 0.18);
+  }
+
+  // Rolling label, after the reference: the word slides up and repeats.
+  .btn-roll {
+    display: block;
+    height: 1.2em;
+    overflow: hidden;
+  }
+
+  .btn-roll__track {
+    display: block;
+    transition: transform var(--duration-enter) cubic-bezier(0.6, 0, 0.05, 1);
+  }
+
+  .btn-roll__text {
+    display: block;
+    height: 1.2em;
+    line-height: 1.2em;
+  }
+
+  .btn-icon {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    transition: transform var(--duration-base) var(--ease-out);
+  }
+
+  .btn-dark {
+    background: transparent;
+    border-color: var(--text-invert-muted);
+    color: var(--text-invert);
+    &:hover,
+    &:focus {
+      border-color: var(--text-invert);
+      color: var(--text-invert);
+      text-decoration: none;
+    }
+    &:focus-visible {
+      @include focus-ring(dark);
+    }
+  }
+
+  .btn-outline {
+    background: transparent;
+    border-color: var(--line-strong);
+    color: var(--heading);
+    &:hover,
+    &:focus {
+      background: var(--text);
+      color: var(--paper);
+      text-decoration: none;
+    }
+  }
+
+  // ---------- hero ----------
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding: var(--section-space) 0;
+    background: var(--ink);
+    color: var(--text-invert);
+  }
+
+  .hero-grid {
+    display: grid;
+    gap: var(--space-10);
+    align-items: center;
+  }
+
+  .hero-copy {
+    position: relative;
+    z-index: 2;
+    min-width: 0;
+  }
+
+  .hero .eyebrow {
+    align-items: flex-start;
+    gap: var(--space-3);
+    color: var(--text-invert);
+    font-size: clamp(14px, 1.1vw, 16px);
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    &::before {
+      width: 8px;
+      height: 8px;
+      margin-top: 0.5em;
+    }
+  }
+
+  .hero h1 {
+    max-width: 14ch;
+    margin: var(--space-4) 0 var(--space-5);
+    overflow-wrap: break-word;
+    color: var(--text-invert);
+    font-family: var(--font-display);
+    font-size: var(--fs-display-1);
+    font-weight: 500;
+    letter-spacing: var(--ls-display);
+    line-height: var(--lh-display);
+    em {
+      color: var(--signal);
+      font-style: normal;
+    }
+  }
+
+  .hero .lead {
+    max-width: var(--measure-lead);
+    margin: 0 0 var(--space-8);
+    color: var(--text-invert-muted);
+    font-size: var(--fs-body-lg);
+  }
+
+  // Signature moment: the aurora and the one nucleus live in the art column.
+  .hero-art {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    isolation: isolate;
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--aurora);
+      pointer-events: none;
+      z-index: -1;
+      display: none;
+    }
+  }
+
+  // Phones: the Programe names are a plain wrapped list under the actions.
+  .hero-orbit {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .hero-orbit::after,
+  .hero-orbit .nucleus {
+    display: none;
+  }
+
+  .hero-programs {
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-1) var(--space-5);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      min-height: 44px;
+      color: var(--text-invert);
+      font-family: var(--font-body);
+      font-size: var(--fs-body);
+      font-weight: 500;
+      text-decoration: none;
+      &:hover,
+      &:focus {
+        color: var(--signal-bright);
+        text-decoration: none;
+      }
+      &:focus-visible {
+        @include focus-ring(dark);
+        border-radius: var(--radius-xs);
+      }
+    }
+    .planet-name {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+    .planet {
+      display: block;
+      flex: none;
+      width: var(--planet-size, 10px);
+      height: var(--planet-size, 10px);
+      border-radius: 50%;
+      background: var(--planet-color, var(--signal-bright));
+    }
+    li:nth-child(5n + 1) {
+      --planet-size: 13px;
+      --planet-color: var(--signal-bright);
+    }
+    li:nth-child(5n + 2) {
+      --planet-size: 9px;
+      --planet-color: var(--blue-mid);
+    }
+    li:nth-child(5n + 3) {
+      --planet-size: 11px;
+      --planet-color: var(--signal);
+    }
+    li:nth-child(5n + 4) {
+      --planet-size: 8px;
+      --planet-color: var(--signal-soft);
+    }
+    li:nth-child(5n + 5) {
+      --planet-size: 10px;
+      --planet-color: var(--blue);
+    }
+  }
+
+  .nucleus {
+    --nucleus-size: clamp(200px, 32vw, 420px);
+    position: relative;
+    width: var(--nucleus-size);
+    max-width: 100%;
+    aspect-ratio: 1;
+    border: 1px solid var(--ink-line);
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 50% 50%, var(--amber) 0 1.75%, transparent 2.2%),
+      var(--nucleus-core);
+    animation: nucleus-breathe var(--duration-orb) ease-in-out infinite alternate;
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 14%;
+      border: 1px dashed color-mix(in srgb, var(--signal-bright) 35%, transparent);
+      border-radius: 50%;
+    }
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 34%;
+      border: 1px solid color-mix(in srgb, var(--signal-bright) 22%, transparent);
+      border-radius: 50%;
+    }
+  }
+
+  // One entrance per page: eyebrow, title, lead, actions, 320ms, 40ms stagger.
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-copy > * {
+      animation: hero-enter var(--duration-enter) var(--ease-out) both;
+    }
+    @for $i from 1 through 4 {
+      .hero-copy > *:nth-child(#{$i}) {
+        animation-delay: #{($i - 1) * 40}ms;
+      }
+    }
+  }
+
+  @include reduced-motion {
+    .nucleus,
+    .hero-programs li,
+    .hero-programs .planet-name,
+    .hero-copy > * {
+      animation: none;
+    }
+    .btn {
+      transition: none;
+    }
+  }
+
+  // ---------- proof band ----------
+  .impact {
+    padding: var(--section-space) 0;
+    background: var(--ink);
+    color: var(--text-invert);
+    h2 {
+      margin: 0 0 var(--space-6);
+      color: var(--text-invert);
+      font-size: var(--fs-headline-2);
+      font-weight: 500;
+      letter-spacing: var(--ls-heading);
+    }
+  }
+
+  .stats {
+    display: grid;
+    border-top: 1px solid var(--ink-line);
+  }
+
+  .stat {
+    padding: var(--space-5) 0;
+    border-bottom: 1px solid var(--ink-line);
+  }
+
+  .stat-num {
+    color: var(--text-invert);
+    font-family: var(--font-display);
+    font-size: var(--fs-display-2);
+    font-weight: 500;
+    letter-spacing: var(--ls-display);
+    line-height: 1;
+  }
+
+  .stat-label {
+    margin-top: var(--space-2);
+    color: var(--text-invert-muted);
+    font-family: var(--font-body);
+    font-size: var(--fs-label);
+    font-weight: 500;
+    letter-spacing: normal;
+    text-transform: none;
+  }
+
+  // ---------- partner strip ----------
+  .partners {
+    padding: var(--section-space) 0;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .partners-title {
+    margin: 0 0 var(--space-6);
+    color: var(--text-muted);
+    font-family: var(--font-body);
+    font-size: var(--fs-label);
+    font-weight: 500;
+    letter-spacing: normal;
+    line-height: var(--lh-label);
+    text-align: center;
+    text-transform: none;
+  }
+
+  .partner-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-10);
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    li {
+      margin: 0;
+      padding: 0;
+    }
+    span {
+      color: var(--text-muted);
+      font-family: var(--font-display);
+      font-size: var(--fs-headline-3);
+      font-weight: 500;
+      letter-spacing: var(--ls-heading);
+      transition: color var(--duration-base) var(--ease-out);
+    }
+    li:hover span {
+      color: var(--signal-strong);
+    }
+  }
+
+  // ---------- content sections ----------
+  .section {
+    padding: var(--section-space) 0;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    &.tint {
+      background: var(--paper-tint);
+    }
+  }
+
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-5);
+    margin-bottom: var(--space-10);
+    padding-bottom: var(--space-5);
+    border-bottom: 1px solid var(--line);
+    h2 {
+      margin: var(--space-2) 0 0;
+      font-size: var(--fs-headline-1);
+    }
+  }
+
+  .index {
+    color: var(--signal-strong);
+    font-family: var(--font-body);
+    font-size: var(--fs-meta);
+    font-weight: 500;
+    letter-spacing: normal;
+  }
+
+  .section-intro {
+    max-width: 42ch;
+    margin: 0;
+    color: var(--text-muted);
+  }
+
+  .section-aside {
+    display: grid;
+    gap: var(--space-4);
+    justify-items: start;
+    p {
+      max-width: 42ch;
+      margin: 0;
+      color: var(--text-muted);
+    }
+  }
+
+  // Text action: a plain link, at least 44px tall.
+  .text-action {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--signal-strong);
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    &:hover {
+      text-decoration-thickness: 2px;
+    }
+  }
+
+  // ---------- cards ----------
+  .cards {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-6);
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    transition: transform var(--duration-base) var(--ease-out),
+      box-shadow var(--duration-base) var(--ease-out);
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-card);
+    }
+    h3 {
+      margin: 0;
+      overflow-wrap: break-word;
+    }
+    p {
+      max-width: var(--measure-card);
+      margin: 0;
+      color: var(--text-muted);
+      font-size: var(--fs-body-sm);
+    }
+  }
+
+  .badge {
+    display: inline-block;
+    width: fit-content;
+    padding: 4px 10px;
+    background: var(--paper-tint);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    color: var(--text-muted);
+    font-family: var(--font-body);
+    font-size: var(--fs-label);
+    font-weight: 500;
+    letter-spacing: normal;
+    line-height: var(--lh-label);
+    text-transform: none;
+  }
+
+  .card-action {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: auto;
+    color: var(--signal-strong);
+    font-size: var(--fs-body-sm);
+    font-weight: 500;
+    text-decoration: none;
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+  }
+
+  // Dark band inside the page rhythm: Night surface, glass cards.
+  .section-dark {
+    background: var(--ink);
+    color: var(--text-invert);
+    border-bottom-color: var(--ink-line);
+    .section-head {
+      border-bottom-color: var(--ink-line);
+      h2 {
+        color: var(--text-invert);
+      }
+    }
+    .eyebrow {
+      color: var(--text-invert-muted);
+    }
+    .index {
+      color: var(--signal-bright);
+    }
+    .section-aside p,
+    .section-intro,
+    .empty {
+      color: var(--text-invert-muted);
+    }
+    .text-action {
+      color: var(--text-invert);
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: var(--ink-line);
+      h3 {
+        color: var(--text-invert);
+      }
+      p {
+        color: var(--text-invert-muted);
+      }
+      &:hover {
+        box-shadow: none;
+      }
+    }
+    .badge {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: var(--ink-line);
+      color: var(--text-invert-muted);
+    }
+    .card-action {
+      color: var(--signal-bright);
+    }
+    .media-frame {
+      border-color: var(--ink-line);
+    }
+    .video-fallback a {
+      color: var(--text-invert);
+    }
+    .text-action,
+    .card-action,
+    .video-fallback a {
+      &:focus-visible {
+        @include focus-ring(dark);
+      }
+    }
+  }
+
+  // ---------- news index ----------
+  .index-list {
+    border-top: 1px solid var(--line);
+  }
+
+  .index-row {
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-5) 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .index-num,
+  .index-row time {
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--fs-meta);
+    font-weight: 500;
+    letter-spacing: normal;
+  }
+
+  .row-title {
+    margin: 0;
+    overflow-wrap: break-word;
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      min-height: 44px;
+      color: var(--heading);
+      text-decoration: none;
+      &:hover {
+        text-decoration: underline;
+        text-decoration-thickness: 2px;
+        text-underline-offset: 0.18em;
+      }
+    }
+  }
+
+  .arrow {
+    color: var(--signal-strong);
+    font-family: var(--font-body);
+    transition: transform var(--duration-base) var(--ease-out);
+  }
+
+  .row-title a:hover .arrow {
+    transform: translateX(4px);
+  }
+
+  .row-excerpt {
+    max-width: 60ch;
+    margin: 0;
+    color: var(--text-muted);
+    font-size: var(--fs-body-sm);
+  }
+
+  .empty {
+    margin: 0;
+    color: var(--text-muted);
+    a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: var(--signal-strong);
+    }
+  }
+
+  // ---------- video ----------
+  .media-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+  }
+
+  .video-fallback {
+    margin: var(--space-3) 0 0;
+    font-size: var(--fs-body-sm);
+    a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+  }
+
+  // Double focus ring: deep blue on paper, amber on Night.
+  .text-action,
+  .card-action,
+  .row-title a,
+  .empty a,
+  .video-fallback a,
+  .btn-outline {
+    &:focus-visible {
+      @include focus-ring(light);
+    }
+  }
+
+  .hero .btn:focus-visible {
+    @include focus-ring(dark);
+  }
+
+  // Keep in-page anchors clear of the sticky header.
+  .section[id] {
+    scroll-margin-top: calc(var(--header-height) + var(--space-4));
+  }
+
+  // ---------- about ----------
+  .about-grid {
+    display: grid;
+    align-items: center;
+    gap: var(--space-8);
+  }
+
+  .about-media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+  }
+
+  .about-copy {
+    p {
+      max-width: 52ch;
+    }
+    .actions {
+      margin-top: var(--space-6);
+    }
+  }
+
+  // ---------- responsive ----------
+  @include media-breakpoint-up(sm) {
+    .stats {
+      grid-template-columns: repeat(2, 1fr);
+      column-gap: var(--space-6);
+    }
+  }
+
+  @include media-breakpoint-up(md) {
+    .hero-grid {
+      grid-template-columns: 7fr 5fr;
+    }
+    .hero-art {
+      display: flex;
+      &::before {
+        display: block;
+      }
+    }
+    .hero-orbit {
+      --orbit-size: clamp(280px, 34vw, 460px);
+      position: relative;
+      width: var(--orbit-size);
+      max-width: none;
+      aspect-ratio: 1;
+    }
+    .hero-orbit::after {
+      content: "";
+      display: block;
+      position: absolute;
+      inset: 16% 8%;
+      border: 1px solid var(--ink-line);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero-orbit .nucleus {
+      --nucleus-size: 50%;
+      position: absolute;
+      top: 25%;
+      left: 25%;
+      z-index: 1;
+      display: block;
+    }
+    .hero-programs {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      li {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        offset-path: ellipse(calc(var(--orbit-size) * 0.42) calc(var(--orbit-size) * 0.34) at 50% 50%);
+        offset-rotate: 0deg;
+        offset-distance: calc(var(--i) * 100% / var(--n));
+        animation: orbit-travel 120s linear infinite;
+      }
+      a {
+        position: absolute;
+        top: 0;
+        left: 0;
+        padding: 6px 8px;
+        border: 0;
+        transform: translate(-50%, -50%);
+        font-size: clamp(12px, 1vw, 14px);
+        line-height: 1.25;
+        white-space: nowrap;
+      }
+      .planet-name {
+        animation: program-highlight 20s ease-in-out infinite;
+        animation-delay: calc(var(--i) * 20s / var(--n));
+      }
+      // Reading beats motion: hovering or focusing the ring freezes it in place.
+      &:hover li,
+      &:focus-within li {
+        animation-play-state: paused;
+      }
+      a:hover,
+      a:focus-visible {
+        transform: translate(-50%, -50%) scale(1.15);
+      }
+      @media (hover: none) {
+        li {
+          animation-play-state: paused;
+        }
+      }
+    }
+    .cards {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .about-grid {
+      grid-template-columns: 5fr 7fr;
+    }
+    .about-grid.about-grid-no-media {
+      grid-template-columns: 1fr;
+    }
+    .index-row {
+      grid-template-columns: var(--space-12) var(--space-40) minmax(0, 1fr);
+      column-gap: var(--space-6);
+      align-items: baseline;
+    }
+  }
+
+  @include media-breakpoint-up(lg) {
+    .cards {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .stats {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .stat {
+      padding: var(--space-6) var(--space-6);
+      border-right: 1px solid var(--ink-line);
+      border-bottom: 0;
+      &:first-child {
+        padding-left: 0;
+      }
+      &:last-child {
+        padding-right: 0;
+        border-right: 0;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card,
+    .card:hover {
+      transform: none;
+      transition: none;
+    }
+    .partner-list span,
+    .arrow {
+      transition: none;
+    }
+    .hero-programs li,
+    .hero-programs .planet-name {
+      animation: none;
+    }
+    .hero-programs a:hover,
+    .hero-programs a:focus-visible {
+      transform: translate(-50%, -50%);
+    }
+    .btn-roll__track,
+    .btn-icon {
+      transition: none;
+    }
+    .btn-cta:hover .btn-roll__track,
+    .btn-cta:focus .btn-roll__track {
+      transform: none;
+    }
+    .btn-cta:hover .btn-icon,
+    .btn-cta:focus .btn-icon {
+      transform: none;
+    }
+  }
+}
+
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes nucleus-breathe {
+  from {
+    opacity: 0.92;
+    transform: scale(1);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.03);
+  }
 }

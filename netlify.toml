@@ -4,3 +4,21 @@
 
 [build.environment]
   JEKYLL_ENV = "production"
+
+# Moved URLs: always a 301, never a 404.
+# The report slug is preserved exactly, so the old document address maps 1:1.
+[[redirects]]
+  from = "/activity/"
+  to = "/rapoarte/"
+  status = 301
+
+[[redirects]]
+  from = "/activity/*"
+  to = "/rapoarte/:splat"
+  status = 301
+
+# Report details used to live under the activities collection.
+[[redirects]]
+  from = "/activities/*"
+  to = "/rapoarte/:splat"
+  status = 301

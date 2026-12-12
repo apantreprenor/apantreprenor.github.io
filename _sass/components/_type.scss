@@ -1,37 +1,51 @@
+// Base type and text colour: the APA Nucleu reading layer.
 p {
-  line-height: 26px;
-  color: $steel;
-  font-family: $font-family-base;
-  margin-bottom: 20px;
+  margin-bottom: var(--space-5);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
 }
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin-top: 0;
+  margin-bottom: var(--space-3);
+  color: var(--heading);
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: var(--ls-heading);
+  line-height: var(--lh-heading);
+}
+
 h1 {
-  font-size: 30px;
-  font-family: $font-family-heading;
-  line-height: 1.2;
-  margin-bottom: 20px;
-  @include media-breakpoint-up(md) {
-    font-size: 32px;
-    line-height: 1.2;
-  }
+  font-size: var(--fs-headline-1);
 }
+
 h2 {
-  font-size: 24px;
-  font-family: $font-family-heading;
-  line-height: 1.4;
-  margin-bottom: 10px;
-  @include media-breakpoint-up(md) {
-    font-size: 26px;
-    line-height: 1.4;
-  }
+  font-size: var(--fs-headline-2);
 }
+
 h3 {
-  font-size: 16px;
-  line-height: 1.4;
-  @include media-breakpoint-up(md) {
-    font-size: 20px;
-    line-height: 1.4;
-  }
+  font-size: var(--fs-headline-3);
 }
+
+h4 {
+  font-size: var(--fs-body-lg);
+}
+
+h5 {
+  font-size: var(--fs-body);
+}
+
+h6 {
+  font-size: var(--fs-body-sm);
+}
+
 ul,
 ol {
   margin: 0;
@@ -39,5 +53,25 @@ ol {
   li {
     padding: 0;
     margin: 0;
+  }
+}
+
+// First focusable element on every page: "Sari la conținut".
+.skip-link {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 100;
+  padding: var(--space-3) var(--space-4);
+  background: var(--paper);
+  color: var(--heading);
+  font-family: var(--font-body);
+  font-size: var(--fs-body-sm);
+  font-weight: 600;
+  text-decoration: underline;
+  transform: translateY(-200%);
+  &:focus {
+    transform: translateY(0);
+    @include focus-ring(light);
   }
 }

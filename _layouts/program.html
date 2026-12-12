@@ -1,0 +1,63 @@
+---
+layout: default
+bodyClass: "page-program"
+---
+
+{%- assign lang = page.lang | default: site.lang | default: 'ro' -%}
+{%- assign t = site.data.i18n[lang] | default: site.data.i18n.ro -%}
+
+<header class="program-hero">
+  <div class="container">
+    <a class="program-back" href="{{ t.urls.programe | relative_url }}">{{ t.ui.back_programs }}</a>
+    {% if page.family %}<span class="program-tag">{{ page.family }}</span>{% endif %}
+    <h1 class="program-title">{{ page.title }}</h1>
+    {% if page.lead %}<p class="program-lead">{{ page.lead }}</p>{% endif %}
+  </div>
+</header>
+
+<div class="program-main">
+  <div class="container">
+    <div class="content program-offer">
+      {{ content }}
+    </div>
+
+    {% if page.includes and page.includes.size > 0 %}
+    <section class="program-includes" aria-labelledby="program-includes-title">
+      <h2 id="program-includes-title">{{ t.ui.includes }}</h2>
+      <ul class="program-includes-list">
+        {% for item in page.includes %}
+        <li>{{ item }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+
+    {% assign related_paths = page.related_services | default: empty %}
+    {% assign related = site.services | where: "lang", lang | where_exp: "service", "related_paths contains service.relative_path" | sort: "date" | reverse %}
+    {% if related.size > 0 %}
+    {% assign months = t.months %}
+    <section class="program-related" aria-labelledby="program-related-title">
+      <div class="program-section-head">
+        <h2 id="program-related-title">{{ t.ui.related_announcements }}</h2>
+        <a class="program-text-action" href="{{ t.urls.services | relative_url }}">{{ t.ui.all_announcements }}</a>
+      </div>
+      {% for item in related limit: 3 %}
+      {% assign month_index = item.date | date: "%-m" | minus: 1 %}
+      <article class="program-index-row">
+        <time class="program-index-date" datetime="{{ item.date | date_to_xmlschema }}">{{ item.date | date: "%-d" }} {{ months[month_index] }} {{ item.date | date: "%Y" }}</time>
+        <div class="program-index-main">
+          <a class="program-index-title" href="{{ item.url | relative_url }}">{{ item.title }} <span class="program-index-arrow" aria-hidden="true">→</span></a>
+          <span class="program-index-excerpt">{{ item.content | markdownify | strip_html | normalize_whitespace | truncate: 100 }}</span>
+        </div>
+      </article>
+      {% endfor %}
+    </section>
+    {% endif %}
+
+    <section class="program-contact" aria-labelledby="program-contact-title">
+      <h2 id="program-contact-title">{{ t.ui.program_contact_title }}</h2>
+      <p>{{ t.ui.program_contact_lead }}</p>
+      {% include contact-actions.html %}
+    </section>
+  </div>
+</div>

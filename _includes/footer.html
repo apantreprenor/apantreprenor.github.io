@@ -1,19 +1,41 @@
-<div class="footer">
+{%- assign lang = page.lang | default: site.lang | default: 'ro' -%}
+{%- assign t = site.data.i18n[lang] | default: site.data.i18n.ro -%}
+<footer class="footer">
   <div class="container">
-    <div class="row">
-      <div class="col-12">
-        <div class="footer-inner">
-          <h2 class="footer-title">{{site.title}}</h2>
-          <ul>
-            {% assign footermenu = site.data.menus.footer | sort: 'weight'  %}
-            {% for item in footermenu %}
-            <li class="{% if item.url == page.url %}active{% endif %}">
-              <a href="{{ item.url | relative_url }}">{{ item.name }}</a>
-            </li>
-            {% endfor %}
-          </ul>
-        </div>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="{{ t.urls.home | relative_url }}" aria-label="{{ site.title }} — {{ t.ui.home }}">
+          <img class="brand-logo" src="{{ site.logo.on_dark | relative_url }}" alt="{{ site.title }}" width="{{ site.logo.on_dark_width | remove: 'px' }}" height="{{ site.logo.on_dark_height | remove: 'px' }}" />
+        </a>
+        <p class="footer-title">{{ site.title }}</p>
+      </div>
+      <nav class="footer-menu" aria-label="{{ t.ui.footer_menu }}">
+        <ul>
+          {% assign footermenu = t.footer_nav | sort: 'weight' %}
+          {% for item in footermenu %}
+          {% assign is_current = false %}
+          {% if item.url == page.url %}
+            {% assign is_current = true %}
+          {% elsif item.url != t.urls.home and page.url contains item.url %}
+            {% assign is_current = true %}
+          {% endif %}
+          <li>
+            <a href="{{ item.url | relative_url }}"{% if is_current %} aria-current="page"{% endif %}>{{ item.name }}</a>
+          </li>
+          {% endfor %}
+        </ul>
+      </nav>
+      <div class="footer-contact">
+        {% if site.data.contact.phone %}
+        <a href="tel:{{ site.data.contact.phone | remove: ' ' }}">{{ site.data.contact.phone }}</a>
+        {% endif %}
+        {% if site.data.contact.email %}
+        <a href="mailto:{{ site.data.contact.email }}">{{ site.data.contact.email }}</a>
+        {% endif %}
       </div>
     </div>
+    {% if site.data.social.size > 0 %}
+      {% include social.html %}
+    {% endif %}
   </div>
-</div>
+</footer>

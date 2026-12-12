@@ -5,6 +5,8 @@ featured: true
 weight: 996
 video: true
 videourl: "https://www.youtube.com/embed/pA0R8IMoIXg?si=hU3FQ7xDrsVxIgaZ"
+ref: service-informed-community
+lang: ro
 ---
 AO APA te îndeamnă să te alături campaniei naționale cu sloganul „Fii conștient – trăiește sănătos!”, susținută din fondul măsurilor de profilaxie al Companiei Naționale de Asigurări în Medicină CNAM și implementată de AO APA.
 Un  stil de viață echilibrat  însemnă:

@@ -3,6 +3,8 @@ title: "„Fii SMART – Alege Sănătatea!” – comunitatea a ales educația,
 date: 2026-09-18T10:00:00+03:00
 featured: true
 weight: 1
+ref: service-be-smart-causeni
+lang: ro
 ---
 
 ### COMUNICAT DE PRESĂ

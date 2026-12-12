@@ -3,6 +3,8 @@ title: "Formator Antrepenoriatul Social - punct forte în dezvoltarea durabilă 
 date: 2023-08-28T15:57:46+10:00
 featured: true
 weight: 998
+ref: service-social-entrepreneurship-trainer
+lang: ro
 ---
 
 ![Finantat de Uniunea Europeana](/images/fue.png)

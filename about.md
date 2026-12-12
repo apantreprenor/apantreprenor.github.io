@@ -3,6 +3,9 @@ title: Despre Noi
 layout: page
 description: About
 bodyClass: page-about
+rail: true
+ref: about
+lang: ro
 ---
 
 Asociația Obșteasca „Asociația pentru promovarea Antreprenoriatului” (APA) a fost înregistrata la Ministerul de Justiție cu nr. 458 la data 19 decembrie 2014, sediul Asociatei se afla pe adresa: Republica Moldova, or. Leova, str. Independenței, nr. 23, of. 28. Oficiul actual în orașul Chișinău, str. Pușkin 22, of. 215. Entitatea își desfășoară activitatea pe tot teritoriul Republicii Moldova.

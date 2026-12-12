@@ -3,6 +3,8 @@ title: "Asociația pentru Promovarea Antreprenoriatului selectează o companie p
 date: 2026-04-28T13:30:00+03:00
 featured: true
 weight: 994
+ref: service-podcast-tender
+lang: ro
 ---
 
 Asociația pentru Promovarea Antreprenoriatului (APA) implementează proiectul **„** **Comunități responsabile – Generații fără vicii”, finanțat de Compania Națională** ** de Asigurări în Medicină** **.** ** **  

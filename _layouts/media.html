@@ -1,0 +1,124 @@
+---
+layout: default
+bodyClass: "page-media"
+---
+
+{%- assign lang = page.lang | default: site.lang | default: 'ro' -%}
+{%- assign t = site.data.i18n[lang] | default: site.data.i18n.ro -%}
+{%- assign months = t.months -%}
+{%- assign series_name = page.show | default: "" -%}
+{%- assign series_label = t.series[series_name] | default: series_name | default: t.ui.shows_aria -%}
+
+<section class="episode-hero" aria-labelledby="episode-title">
+  <div class="container">
+    <a class="episode-back" href="{{ t.urls.shows | relative_url }}">{{ t.ui.back_shows }}</a>
+    <h1 id="episode-title">{{ page.title }}</h1>
+    <div class="episode-meta">
+      <span class="episode-tag">{{ series_label }}</span>
+      {% comment %}Jekyll fills a missing collection date with site.time; only an authored date differs.{% endcomment %}
+      {% if page.date and page.date != site.time %}
+      {% assign month_index = page.date | date: "%-m" | minus: 1 %}
+      <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%-d" }} {{ months[month_index] }} {{ page.date | date: "%Y" }}</time>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% assign video_url = page.videourl | strip %}
+{% if video_url != "" %}
+<section class="episode-player" aria-label="{{ t.ui.video_player }}">
+  <div class="container">
+    <div class="media-frame">
+      <iframe src="{{ video_url }}" title="{{ page.title | escape }}" loading="lazy"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    {% assign video_parts = video_url | split: "?" %}
+    {% assign watch_url = video_parts[0] | replace: "/embed/", "/watch?v=" %}
+    {% if video_parts.size > 1 %}
+    {% assign watch_url = watch_url | append: "&" | append: video_parts[1] %}
+    {% endif %}
+    <p class="media-fallback"><a href="{{ watch_url }}" target="_blank" rel="noopener noreferrer">{{ t.ui.watch_youtube }}</a></p>
+  </div>
+</section>
+{% endif %}
+
+{% assign body_text = content | strip %}
+{% assign description_text = page.description | default: "" | strip %}
+{% assign guests_text = page.guests | default: "" | strip %}
+{% assign topic_count = 0 %}
+{% if page.topics %}
+  {% assign topic_count = page.topics.size %}
+{% endif %}
+
+{% if description_text != "" or body_text != "" or guests_text != "" or topic_count > 0 %}
+<section class="episode-notes" aria-label="{{ t.ui.show_details }}">
+  <div class="container">
+    {% if description_text != "" or body_text != "" %}
+    <div class="episode-notes__block">
+      <h2>{{ t.ui.show_about }}</h2>
+      {% if description_text != "" %}<p>{{ page.description }}</p>{% endif %}
+      {% if body_text != "" %}<div class="content">{{ content }}</div>{% endif %}
+    </div>
+    {% endif %}
+    {% if guests_text != "" %}
+    <div class="episode-notes__block">
+      <h2>{{ t.ui.show_guests }}</h2>
+      <p>{{ page.guests }}</p>
+    </div>
+    {% endif %}
+    {% if topic_count > 0 %}
+    <div class="episode-notes__block">
+      <h2>{{ t.ui.show_topics }}</h2>
+      <ul class="topic-list">
+        {% for topic in page.topics %}
+        <li>{{ topic }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
+
+{% assign series_items = site.media | where: "lang", lang | where: "show", page.show | sort: "weight" %}
+{% assign previous_item = nil %}
+{% assign next_item = nil %}
+{% assign found = false %}
+{% for item in series_items %}
+  {% if found %}
+    {% if next_item == nil %}
+      {% assign next_item = item %}
+    {% endif %}
+  {% elsif item.url == page.url %}
+    {% assign found = true %}
+  {% else %}
+    {% assign previous_item = item %}
+  {% endif %}
+{% endfor %}
+
+<nav class="episode-nav" aria-label="{{ t.ui.series_nav }}">
+  <div class="container">
+    {% if previous_item or next_item %}
+    <div class="episode-nav__links">
+      {% if previous_item %}
+      <a href="{{ previous_item.url | relative_url }}" rel="prev">
+        <span class="episode-nav__label">{{ t.ui.prev_show }}</span>
+        <span class="episode-nav__title">{{ previous_item.title }}</span>
+      </a>
+      {% endif %}
+      {% if next_item %}
+      <a href="{{ next_item.url | relative_url }}" rel="next">
+        <span class="episode-nav__label">{{ t.ui.next_show }}</span>
+        <span class="episode-nav__title">{{ next_item.title }}</span>
+      </a>
+      {% endif %}
+    </div>
+    {% else %}
+    <a href="{{ t.urls.shows | relative_url }}#serie-{{ series_name | slugify }}">
+      <span class="episode-nav__label">{{ t.ui.series_show | replace: '%name%', series_label }}</span>
+      <span class="episode-nav__title">{{ t.ui.series_all_shows | replace: '%name%', series_label }}</span>
+    </a>
+    {% endif %}
+  </div>
+</nav>
