@@ -1,0 +1,64 @@
+# Partner wall: the homepage strip and /parteneri/.
+# Order matters — public institutions first, then development partners.
+# `logo` is optional; a partner without one renders as a wordmark tile.
+# Leave `url` empty when there is no public website to link to.
+- id: cnam
+  category: public
+  url: 'https://cnam.md/'
+  logo: '/images/partners/cnam.png'
+  name:
+    ro: 'CNAM'
+    en: 'CNAM'
+    ru: 'CNAM'
+  full_name:
+    ro: 'Compania Națională de Asigurări în Medicină'
+    en: 'National Health Insurance Company'
+    ru: 'Национальная компания медицинского страхования'
+
+- id: apl
+  category: public
+  url: ''
+  logo: ''
+  name:
+    ro: 'APL'
+    en: 'APL'
+    ru: 'APL'
+  full_name:
+    ro: 'Administrația Publică Locală'
+    en: 'Local public authorities'
+    ru: 'Местные органы публичной власти'
+
+- id: adr-sud
+  category: public
+  url: 'https://adrsud.md/'
+  logo: '/images/partners/adr-sud.png'
+  name:
+    ro: 'ADR Sud'
+    en: 'ADR Sud'
+    ru: 'ADR Sud'
+  full_name:
+    ro: 'Agenția de Dezvoltare Regională Sud'
+    en: 'South Regional Development Agency'
+    ru: 'Агентство регионального развития «Юг»'
+
+- id: incubatoare
+  category: development
+  url: 'https://www.odimm.md/'
+  logo: '/images/partners/incubatoare-odimm.jpg'
+  name:
+    ro: 'Rețeaua Incubatoarelor de Afaceri'
+    en: 'Network of Business Incubators'
+    ru: 'Сеть бизнес-инкубаторов'
+  full_name:
+    ro: 'Rețeaua Incubatoarelor de Afaceri, administrată de ODIMM'
+    en: 'Network of Business Incubators, run by ODIMM'
+    ru: 'Сеть бизнес-инкубаторов, управляемая ODIMM'
+
+- id: uniunea-europeana
+  category: development
+  url: 'https://european-union.europa.eu/'
+  logo: '/images/partners/eu.png'
+  name:
+    ro: 'Uniunea Europeană'
+    en: 'European Union'
+    ru: 'Европейский союз'

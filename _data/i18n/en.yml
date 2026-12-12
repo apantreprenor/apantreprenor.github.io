@@ -163,12 +163,15 @@ home:
 
   partners:
     title: 'Together with our partners'
-    items:
-      - 'CNAM'
-      - 'APL'
-      - 'ADR Sud'
-      - 'Network of Business Incubators'
-      - 'European Union'
+    intro: 'We build our programs with public institutions, business networks and funders. The logos below belong to the organisations we work with.'
+    categories:
+      - id: 'public'
+        label: 'Public institutions'
+      - id: 'development'
+        label: 'Development partners'
+    cta_title: 'Want to become a partner?'
+    cta_text: 'Get in touch if you want to build a program together with the association.'
+    cta_label: 'Contact us'
 
   programs:
     eyebrow: 'What we do'

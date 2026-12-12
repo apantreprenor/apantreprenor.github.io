@@ -1,0 +1,193 @@
+// Partner wall — homepage strip and /parteneri/.
+// Logos keep their own colours: the brandbook forbids altering a partner's
+// logo, so tiles only supply equal height, white space and a hover affordance.
+.partners {
+  padding: var(--section-space) 0;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
+.partners-title {
+  margin: 0 0 var(--space-6);
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  letter-spacing: normal;
+  line-height: var(--lh-label);
+  text-align: center;
+  text-transform: none;
+}
+
+.partner-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+.partner-list-strip {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.partner-card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  min-height: 96px;
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background: var(--paper-raised);
+  color: var(--text-muted);
+  text-align: center;
+  text-decoration: none;
+  transition: border-color var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out),
+    transform var(--duration-base) var(--ease-out);
+}
+
+.partner-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 48px;
+
+  img {
+    width: auto;
+    max-width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}
+
+.partner-initials {
+  color: var(--signal-strong);
+  font-family: var(--font-display);
+  font-size: var(--fs-headline-3);
+  font-weight: 700;
+  letter-spacing: var(--ls-heading);
+  line-height: 1;
+}
+
+.partner-name {
+  color: var(--text-muted);
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+}
+
+a.partner-card {
+  &:hover {
+    border-color: var(--line);
+    box-shadow: var(--shadow-card);
+    transform: translateY(-2px);
+  }
+
+  &:focus-visible {
+    @include focus-ring(light);
+  }
+}
+
+// Inside long-form copy, drop the reading-layer underline and image margins.
+.content .partner-card {
+  text-decoration: none;
+
+  img {
+    margin: 0;
+  }
+}
+
+// ---------- /parteneri/ page ----------
+.partners-page {
+  .partners-intro {
+    max-width: var(--measure-lead);
+    margin: 0 0 var(--space-10);
+    color: var(--text-muted);
+    font-size: var(--fs-body-lg);
+  }
+}
+
+.page-basic.page-partners .content {
+  max-width: none;
+}
+
+.partner-group {
+  margin-bottom: var(--space-12);
+
+  &:last-of-type {
+    margin-bottom: 0;
+  }
+}
+
+.partner-group-title {
+  margin: 0 0 var(--space-5);
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  letter-spacing: normal;
+  line-height: var(--lh-label);
+  text-transform: none;
+}
+
+.partners-page .partner-list {
+  grid-template-columns: repeat(auto-fill, 240px);
+  justify-content: start;
+  max-width: 1080px;
+
+  @include media-breakpoint-down(sm) {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  }
+}
+
+.partners-page .partner-card {
+  min-height: 140px;
+  padding: var(--space-5) var(--space-6);
+}
+
+.partners-page .partner-mark {
+  height: 56px;
+}
+
+.partners-cta {
+  margin-top: var(--space-16);
+  padding: var(--space-6);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--paper-tint);
+
+  p {
+    max-width: var(--measure-lead);
+    margin: 0 0 var(--space-5);
+  }
+
+  .button {
+    text-decoration: none;
+  }
+}
+
+.partners-cta-title {
+  margin: 0 0 var(--space-3);
+  font-size: var(--fs-headline-3);
+}
+
+@include reduced-motion {
+  .partner-card,
+  a.partner-card:hover {
+    transform: none;
+    transition: none;
+  }
+}

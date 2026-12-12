@@ -163,12 +163,15 @@ home:
 
   partners:
     title: 'Alături de partenerii noștri'
-    items:
-      - 'CNAM'
-      - 'APL'
-      - 'ADR Sud'
-      - 'Rețeaua Incubatoarelor'
-      - 'Uniunea Europeană'
+    intro: 'Construim programele împreună cu instituții publice, rețele de afaceri și finanțatori. Logo-urile de mai jos sunt ale organizațiilor cu care lucrăm.'
+    categories:
+      - id: 'public'
+        label: 'Instituții publice'
+      - id: 'development'
+        label: 'Parteneri de dezvoltare'
+    cta_title: 'Vrei să devii partener?'
+    cta_text: 'Scrie-ne dacă vrei să dezvolți un program împreună cu asociația.'
+    cta_label: 'Contactează-ne'
 
   programs:
     eyebrow: 'Ce facem'

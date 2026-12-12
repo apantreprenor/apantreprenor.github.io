@@ -14,7 +14,7 @@ bodyClass: "page-basic"
 
 <div class="container page-body page-basic {{ page.bodyClass }}">
   <div class="row">
-    <div class="col-12 col-lg-8">
+    <div class="col-12{% unless page.wide %} col-lg-8{% endunless %}">
       <div class="content">{{ content }}</div>
     </div>
     {% if page.rail %}

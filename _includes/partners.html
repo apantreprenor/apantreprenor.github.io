@@ -1,0 +1,46 @@
+{%- comment -%}
+Partner wall. Parameters:
+  variant — "strip" for the homepage band, "page" for /parteneri/
+  lang    — language code, defaults to the page language
+{%- endcomment -%}
+{%- assign lang = include.lang | default: page.lang | default: site.lang | default: 'ro' -%}
+{%- assign t = site.data.i18n[lang] | default: site.data.i18n.ro -%}
+
+{%- if include.variant == 'page' -%}
+<div class="partners-page">
+  {%- if t.home.partners.intro -%}
+  <p class="partners-intro">{{ t.home.partners.intro }}</p>
+  {%- endif -%}
+
+  {%- for category in t.home.partners.categories -%}
+  {%- assign group = site.data.partners | where: 'category', category.id -%}
+  {%- if group.size > 0 -%}
+  <section class="partner-group" aria-labelledby="partner-group-{{ category.id }}">
+    <h2 class="partner-group-title" id="partner-group-{{ category.id }}">{{ category.label }}</h2>
+    <ul class="partner-list">
+      {%- for partner in group -%}
+      {% include partner-card.html partner=partner lang=lang caption=true %}
+      {%- endfor -%}
+    </ul>
+  </section>
+  {%- endif -%}
+  {%- endfor -%}
+
+  <aside class="partners-cta">
+    <h2 class="partners-cta-title">{{ t.home.partners.cta_title }}</h2>
+    <p>{{ t.home.partners.cta_text }}</p>
+    <a class="button" href="{{ t.urls.contact | relative_url }}">{{ t.home.partners.cta_label }}</a>
+  </aside>
+</div>
+{%- else -%}
+<section class="partners" aria-labelledby="partners-title">
+  <div class="container">
+    <h2 class="partners-title" id="partners-title">{{ t.home.partners.title }}</h2>
+    <ul class="partner-list partner-list-strip">
+      {%- for partner in site.data.partners -%}
+      {% include partner-card.html partner=partner lang=lang caption=false %}
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+{%- endif -%}

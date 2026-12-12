@@ -60,18 +60,8 @@ bodyClass: "page-home"
 </section>
 {% endif %}
 
-{% assign partners = home.partners.items %}
-{% if partners.size > 0 %}
-<section class="partners" aria-labelledby="partners-title">
-  <div class="container">
-    <h2 class="partners-title" id="partners-title">{{ home.partners.title }}</h2>
-    <ul class="partner-list">
-      {% for partner in partners %}
-      <li><span>{{ partner }}</span></li>
-      {% endfor %}
-    </ul>
-  </div>
-</section>
+{% if site.data.partners.size > 0 %}
+{% include partners.html variant="strip" lang=lang %}
 {% endif %}
 
 <section class="section section-dark" id="programe" aria-labelledby="programs-title">

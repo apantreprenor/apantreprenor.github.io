@@ -397,51 +397,6 @@
     text-transform: none;
   }
 
-  // ---------- partner strip ----------
-  .partners {
-    padding: var(--section-space) 0;
-    background: var(--paper);
-    border-bottom: 1px solid var(--line);
-  }
-
-  .partners-title {
-    margin: 0 0 var(--space-6);
-    color: var(--text-muted);
-    font-family: var(--font-body);
-    font-size: var(--fs-label);
-    font-weight: 500;
-    letter-spacing: normal;
-    line-height: var(--lh-label);
-    text-align: center;
-    text-transform: none;
-  }
-
-  .partner-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-3) var(--space-10);
-    align-items: center;
-    justify-content: center;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    li {
-      margin: 0;
-      padding: 0;
-    }
-    span {
-      color: var(--text-muted);
-      font-family: var(--font-display);
-      font-size: var(--fs-headline-3);
-      font-weight: 500;
-      letter-spacing: var(--ls-heading);
-      transition: color var(--duration-base) var(--ease-out);
-    }
-    li:hover span {
-      color: var(--signal-strong);
-    }
-  }
-
   // ---------- content sections ----------
   .section {
     padding: var(--section-space) 0;
@@ -908,7 +863,7 @@
       transform: none;
       transition: none;
     }
-    .partner-list span,
+    .partner-card,
     .arrow {
       transition: none;
     }
