@@ -3,9 +3,12 @@ layout: default
 bodyClass: "page-activity"
 ---
 
+{%- assign lang = page.lang | default: site.lang | default: 'ro' -%}
+{%- assign t = site.data.i18n[lang] | default: site.data.i18n.ro -%}
+
 <header class="page-hero">
   <div class="container">
-    <a class="back-link" href="{{ '/rapoarte/' | relative_url }}">Înapoi la rapoarte</a>
+    <a class="back-link" href="{{ t.urls.reports | relative_url }}">{{ t.ui.back_reports }}</a>
     <h1>{{ page.title }}</h1>
     <p class="page-hero-meta">{{ page.date | date: "%Y" }}</p>
   </div>
@@ -14,21 +17,21 @@ bodyClass: "page-activity"
 <div class="container page-body">
   {% if page.asset %}
   <a class="download-card" href="{{ page.asset | relative_url }}" download>
-    <span class="download-card-label">Descarcă PDF</span>
+    <span class="download-card-label">{{ t.ui.download_pdf }}</span>
     <span class="download-card-title">{{ page.title }}</span>
   </a>
   <div class="document-frame">
     <object data="{{ page.asset | relative_url }}#pagemode=none" type="application/pdf" aria-label="{{ page.title }}">
       <p class="document-fallback">
-        Browserul dvs. nu poate afișa documentul.
-        <a href="{{ page.asset | relative_url }}">Descărcați PDF-ul</a>.
+        {{ t.ui.doc_no_preview }}
+        <a href="{{ page.asset | relative_url }}">{{ t.ui.doc_download_hint }}</a>.
       </p>
     </object>
   </div>
   {% endif %}
 
   <section class="closing-card" aria-labelledby="closing-title">
-    <h2 id="closing-title" class="closing-card-title">Contactează-ne</h2>
+    <h2 id="closing-title" class="closing-card-title">{{ t.ui.contact_us }}</h2>
     {% include contact-actions.html %}
   </section>
 </div>

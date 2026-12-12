@@ -7,6 +7,8 @@ jobtitle: "președinte, contabil șef"
 fburl: "https://www.facebook.com/georgeta.melnic.7"
 promoted: true
 weight: 2
+ref: team-georgeta-melnic
+lang: ro
 ---
 
 **Email:** melnicgeorgeta@mail.ru

@@ -1,9 +1,14 @@
+{%- assign lang = page.lang | default: site.lang | default: 'ro' -%}
+{%- assign t = site.data.i18n[lang] | default: site.data.i18n.ro -%}
 <header class="header">
   <div class="container">
-    <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title }} — Acasă">
+    <a class="brand" href="{{ t.urls.home | relative_url }}" aria-label="{{ site.title }} — {{ t.ui.home }}">
       <img class="brand-logo" src="{{ site.logo.on_dark | relative_url }}" alt="{{ site.title }}" width="{{ site.logo.on_dark_width | remove: 'px' }}" height="{{ site.logo.on_dark_height | remove: 'px' }}" />
     </a>
     {% include main-menu.html %}
-    {% include hamburger.html %}
+    <div class="header-actions">
+      {% include hamburger.html %}
+      {% include lang-switch.html %}
+    </div>
   </div>
 </header>

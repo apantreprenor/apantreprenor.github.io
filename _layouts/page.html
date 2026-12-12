@@ -3,6 +3,9 @@ layout: default
 bodyClass: "page-basic"
 ---
 
+{%- assign lang = page.lang | default: site.lang | default: 'ro' -%}
+{%- assign t = site.data.i18n[lang] | default: site.data.i18n.ro -%}
+
 <header class="page-hero">
   <div class="container">
     <h1>{{ page.title }}</h1>
@@ -15,9 +18,9 @@ bodyClass: "page-basic"
       <div class="content">{{ content }}</div>
     </div>
     {% if page.rail %}
-    <aside class="col-12 col-lg-4 page-rail" aria-label="Contact și linkuri utile">
+    <aside class="col-12 col-lg-4 page-rail" aria-label="{{ t.ui.contact }} & {{ t.ui.see_also }}">
       <div class="rail-card">
-        <p class="rail-title">Contact</p>
+        <p class="rail-title">{{ t.ui.contact }}</p>
         {% if site.data.contact.phone %}
         <a class="rail-action" href="tel:{{ site.data.contact.phone | remove: ' ' }}">{{ site.data.contact.phone }}</a>
         {% endif %}
@@ -25,9 +28,9 @@ bodyClass: "page-basic"
         <a class="rail-action" href="mailto:{{ site.data.contact.email }}">{{ site.data.contact.email }}</a>
         {% endif %}
       </div>
-      <nav class="rail-links" aria-label="Vezi și">
-        <a href="{{ '/team/' | relative_url }}">Echipa</a>
-        <a href="{{ '/rapoarte/' | relative_url }}">Rapoarte</a>
+      <nav class="rail-links" aria-label="{{ t.ui.see_also }}">
+        <a href="{{ t.urls.team | relative_url }}">{{ t.ui.nav_team }}</a>
+        <a href="{{ t.urls.reports | relative_url }}">{{ t.ui.nav_reports }}</a>
       </nav>
     </aside>
     {% endif %}

@@ -6,17 +6,16 @@ sitemap:
 
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-{% for page in site.pages %}{% unless page.sitemap.exclude == "yes" %}
+{% for doc in site.pages %}{% unless doc.sitemap.exclude == "yes" %}{% if doc.url %}
     <url>
-        <loc>{{ site.url }}{{ page.url }}</loc>
+        <loc>{{ site.url }}{{ doc.url }}</loc>
         <lastmod>{{ site.time | date: "%Y-%m-%d" }}</lastmod>
     </url>
-{% endunless %}{% endfor %}
-{% for media in site.media %}{% unless media.sitemap.exclude == "yes" %}
+{% endif %}{% endunless %}{% endfor %}
+{% for doc in site.documents %}{% unless doc.sitemap.exclude == "yes" %}{% if doc.url %}
     <url>
-        <loc>{{ site.url }}{{ media.url }}</loc>
-        <lastmod>{{ site.time | date: "%Y-%m-%d" }}</lastmod>
+        <loc>{{ site.url }}{{ doc.url }}</loc>
+        <lastmod>{{ doc.date | default: site.time | date: "%Y-%m-%d" }}</lastmod>
     </url>
-{% endunless %}{% endfor %}
-
+{% endif %}{% endunless %}{% endfor %}
 </urlset>

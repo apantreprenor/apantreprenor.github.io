@@ -3,6 +3,8 @@ title: "Expert în consultare"
 date: 2023-08-28T15:55:46+10:00
 featured: true
 weight: 997
+ref: service-social-entrepreneurship-expert
+lang: ro
 ---
 
 ![Finantat de Uniunea Europeana](/images/fue.png)

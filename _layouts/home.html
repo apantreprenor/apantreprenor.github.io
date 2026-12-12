@@ -3,28 +3,32 @@ layout: default
 bodyClass: "page-home"
 ---
 
+{%- assign lang = page.lang | default: site.lang | default: 'ro' -%}
+{%- assign t = site.data.i18n[lang] | default: site.data.i18n.ro -%}
+{%- assign home = t.home -%}
+{%- assign programs_all = site.programe | where: "lang", lang | sort: "weight" -%}
+
 <section class="hero" aria-labelledby="hero-title">
   <div class="container hero-grid">
     <div class="hero-copy">
-      <span class="eyebrow">{{ site.data.home.hero.eyebrow }}</span>
-      <h1 id="hero-title">{{ site.data.home.hero.title }}</h1>
-      <p class="lead">{{ site.data.home.hero.lead }}</p>
+      <span class="eyebrow">{{ home.hero.eyebrow }}</span>
+      <h1 id="hero-title">{{ home.hero.title }}</h1>
+      <p class="lead">{{ home.hero.lead }}</p>
       <div class="actions">
         <a class="btn btn-cta" href="#programe">
-          <span class="btn-roll"><span class="btn-roll__track"><span class="btn-roll__text">{{ site.data.home.hero.primary_label }}</span><span class="btn-roll__text" aria-hidden="true">{{ site.data.home.hero.primary_label }}</span></span></span>
+          <span class="btn-roll"><span class="btn-roll__track"><span class="btn-roll__text">{{ home.hero.primary_label }}</span><span class="btn-roll__text" aria-hidden="true">{{ home.hero.primary_label }}</span></span></span>
           <svg class="btn-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M3 10a.75.75 0 0 1 .75-.75h10.638L10.23 5.29a.75.75 0 1 1 1.04-1.08l5.5 5.25a.75.75 0 0 1 0 1.08l-5.5 5.25a.75.75 0 1 1-1.04-1.08l4.158-3.96H3.75A.75.75 0 0 1 3 10Z" clip-rule="evenodd"></path></svg>
         </a>
-        <a class="btn btn-dark" href="{{ '/contact/' | relative_url }}">{{ site.data.home.hero.secondary_label }}</a>
+        <a class="btn btn-dark" href="{{ t.urls.contact | relative_url }}">{{ home.hero.secondary_label }}</a>
       </div>
     </div>
     <div class="hero-art">
       <div class="hero-orbit">
         <span class="nucleus" aria-hidden="true"></span>
-        <nav class="hero-programs" aria-label="Programe">
+        <nav class="hero-programs" aria-label="{{ t.ui.program_list }}">
           <ul>
-            {% assign programs = site.programe | sort: "weight" %}
-            {% for program in programs %}
-            <li style="--i: {{ forloop.index0 }}; --n: {{ programs.size }}">
+            {% for program in programs_all %}
+            <li style="--i: {{ forloop.index0 }}; --n: {{ programs_all.size }}">
               <a href="{{ program.url | relative_url }}">
                 <span class="planet-name">
                   <span class="planet" aria-hidden="true"></span>
@@ -40,12 +44,12 @@ bodyClass: "page-home"
   </div>
 </section>
 
-{% if site.data.home.impact %}
+{% if home.impact %}
 <section class="impact" aria-labelledby="impact-title">
   <div class="container">
-    <h2 id="impact-title">{{ site.data.home.impact.title }}</h2>
+    <h2 id="impact-title">{{ home.impact.title }}</h2>
     <div class="stats">
-      {% for stat in site.data.home.impact.items %}
+      {% for stat in home.impact.items %}
       <div class="stat">
         <div class="stat-num">{{ stat.value }}</div>
         <div class="stat-label">{{ stat.label }}</div>
@@ -56,11 +60,11 @@ bodyClass: "page-home"
 </section>
 {% endif %}
 
-{% assign partners = site.data.home.partners.items %}
+{% assign partners = home.partners.items %}
 {% if partners.size > 0 %}
 <section class="partners" aria-labelledby="partners-title">
   <div class="container">
-    <h2 class="partners-title" id="partners-title">{{ site.data.home.partners.title }}</h2>
+    <h2 class="partners-title" id="partners-title">{{ home.partners.title }}</h2>
     <ul class="partner-list">
       {% for partner in partners %}
       <li><span>{{ partner }}</span></li>
@@ -74,16 +78,16 @@ bodyClass: "page-home"
   <div class="container">
     <div class="section-head">
       <div class="section-heading">
-        <span class="eyebrow"><span class="index" aria-hidden="true">01</span>{{ site.data.home.programs.eyebrow }}</span>
-        <h2 id="programs-title">{{ site.data.home.programs.title }}</h2>
+        <span class="eyebrow"><span class="index" aria-hidden="true">01</span>{{ home.programs.eyebrow }}</span>
+        <h2 id="programs-title">{{ home.programs.title }}</h2>
       </div>
       <div class="section-aside">
-        {% if site.data.home.programs.intro %}<p>{{ site.data.home.programs.intro }}</p>{% endif %}
-        <a class="text-action" href="{{ '/programe/' | relative_url }}">{{ site.data.home.hero.primary_label }}</a>
+        {% if home.programs.intro %}<p>{{ home.programs.intro }}</p>{% endif %}
+        <a class="text-action" href="{{ t.urls.programe | relative_url }}">{{ home.hero.primary_label }}</a>
       </div>
     </div>
     <div class="cards">
-      {% for program in site.data.home.programs.items %}
+      {% for program in home.programs.items %}
       <article class="card">
         {% if program.badge %}<span class="badge" aria-hidden="true">{{ program.badge }}</span>{% endif %}
         <h3>{{ program.title }}</h3>
@@ -95,16 +99,16 @@ bodyClass: "page-home"
   </div>
 </section>
 
-{% assign news = site.services | sort: "date" | reverse %}
-{% assign months = "ianuarie,februarie,martie,aprilie,mai,iunie,iulie,august,septembrie,octombrie,noiembrie,decembrie" | split: "," %}
+{% assign news = site.services | where: "lang", lang | sort: "date" | reverse %}
+{% assign months = t.months %}
 <section class="section tint" id="noutati" aria-labelledby="news-title">
   <div class="container">
     <div class="section-head">
       <div class="section-heading">
-        <span class="eyebrow"><span class="index" aria-hidden="true">02</span>{{ site.data.home.news.eyebrow }}</span>
-        <h2 id="news-title">{{ site.data.home.news.title }}</h2>
+        <span class="eyebrow"><span class="index" aria-hidden="true">02</span>{{ home.news.eyebrow }}</span>
+        <h2 id="news-title">{{ home.news.title }}</h2>
       </div>
-      {% if site.data.home.news.intro %}<p class="section-intro">{{ site.data.home.news.intro }}</p>{% endif %}
+      {% if home.news.intro %}<p class="section-intro">{{ home.news.intro }}</p>{% endif %}
     </div>
     {% if news.size > 0 %}
     <div class="index-list">
@@ -121,7 +125,7 @@ bodyClass: "page-home"
       {% endfor %}
     </div>
     {% else %}
-    <p class="empty">{{ site.data.home.news.empty_state }} <a href="{{ '/contact/' | relative_url }}">{{ site.data.home.hero.secondary_label }}</a></p>
+    <p class="empty">{{ home.news.empty_state }} <a href="{{ t.urls.contact | relative_url }}">{{ home.hero.secondary_label }}</a></p>
     {% endif %}
   </div>
 </section>
@@ -131,16 +135,16 @@ bodyClass: "page-home"
   <div class="container">
     <div class="section-head">
       <div class="section-heading">
-        <span class="eyebrow"><span class="index" aria-hidden="true">03</span>{{ site.data.home.video.eyebrow }}</span>
-        <h2 id="video-title">{{ site.data.home.video.title }}</h2>
+        <span class="eyebrow"><span class="index" aria-hidden="true">03</span>{{ home.video.eyebrow }}</span>
+        <h2 id="video-title">{{ home.video.title }}</h2>
       </div>
-      <a class="text-action" href="{{ '/emisiuni/' | relative_url }}">Vezi emisiunea</a>
+      <a class="text-action" href="{{ t.urls.shows | relative_url }}">{{ t.ui.see_show }}</a>
     </div>
     <div class="media-frame">
-      <iframe src="https://www.youtube.com/embed/sZ0ksg2nJA4" title="{{ site.data.home.video.title }}" loading="lazy"
+      <iframe src="https://www.youtube.com/embed/sZ0ksg2nJA4" title="{{ home.video.title }}" loading="lazy"
         allow="encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
     </div>
-    <p class="video-fallback"><a href="https://www.youtube.com/watch?v=sZ0ksg2nJA4" target="_blank" rel="noopener noreferrer">Vezi video pe YouTube</a></p>
+    <p class="video-fallback"><a href="https://www.youtube.com/watch?v=sZ0ksg2nJA4" target="_blank" rel="noopener noreferrer">{{ t.ui.watch_video_youtube }}</a></p>
   </div>
 </section>
 {% endif %}
@@ -153,12 +157,12 @@ bodyClass: "page-home"
     </div>
     {% endif %}
     <div class="about-copy">
-      <span class="eyebrow"><span class="index" aria-hidden="true">04</span>{{ site.data.home.about.eyebrow }}</span>
-      <h2 id="about-title">{{ site.data.home.about.title }}</h2>
+      <span class="eyebrow"><span class="index" aria-hidden="true">04</span>{{ home.about.eyebrow }}</span>
+      <h2 id="about-title">{{ home.about.title }}</h2>
       {{ content }}
       <div class="actions">
-        <a class="btn btn-outline" href="{{ '/team/' | relative_url }}">{{ site.data.home.about.primary_label }}</a>
-        <a class="btn btn-outline" href="{{ '/rapoarte/' | relative_url }}">{{ site.data.home.about.secondary_label }}</a>
+        <a class="btn btn-outline" href="{{ t.urls.team | relative_url }}">{{ home.about.primary_label }}</a>
+        <a class="btn btn-outline" href="{{ t.urls.reports | relative_url }}">{{ home.about.secondary_label }}</a>
       </div>
     </div>
   </div>

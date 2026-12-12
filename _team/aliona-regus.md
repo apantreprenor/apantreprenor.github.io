@@ -7,6 +7,8 @@ fburl: "https://www.facebook.com/aliona.regus"
 jobtitle: "Asistent"
 promoted: true
 weight: 3
+ref: team-aliona-regus
+lang: ro
 ---
 
 **Email:** apantreprenor@gmail.com 

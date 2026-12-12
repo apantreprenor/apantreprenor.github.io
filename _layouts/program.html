@@ -3,9 +3,12 @@ layout: default
 bodyClass: "page-program"
 ---
 
+{%- assign lang = page.lang | default: site.lang | default: 'ro' -%}
+{%- assign t = site.data.i18n[lang] | default: site.data.i18n.ro -%}
+
 <header class="program-hero">
   <div class="container">
-    <a class="program-back" href="{{ '/programe/' | relative_url }}">← Înapoi la programe</a>
+    <a class="program-back" href="{{ t.urls.programe | relative_url }}">{{ t.ui.back_programs }}</a>
     {% if page.family %}<span class="program-tag">{{ page.family }}</span>{% endif %}
     <h1 class="program-title">{{ page.title }}</h1>
     {% if page.lead %}<p class="program-lead">{{ page.lead }}</p>{% endif %}
@@ -20,7 +23,7 @@ bodyClass: "page-program"
 
     {% if page.includes and page.includes.size > 0 %}
     <section class="program-includes" aria-labelledby="program-includes-title">
-      <h2 id="program-includes-title">Ce include</h2>
+      <h2 id="program-includes-title">{{ t.ui.includes }}</h2>
       <ul class="program-includes-list">
         {% for item in page.includes %}
         <li>{{ item }}</li>
@@ -30,13 +33,13 @@ bodyClass: "page-program"
     {% endif %}
 
     {% assign related_paths = page.related_services | default: empty %}
-    {% assign related = site.services | where_exp: "service", "related_paths contains service.relative_path" | sort: "date" | reverse %}
+    {% assign related = site.services | where: "lang", lang | where_exp: "service", "related_paths contains service.relative_path" | sort: "date" | reverse %}
     {% if related.size > 0 %}
-    {% assign months = "ianuarie,februarie,martie,aprilie,mai,iunie,iulie,august,septembrie,octombrie,noiembrie,decembrie" | split: "," %}
+    {% assign months = t.months %}
     <section class="program-related" aria-labelledby="program-related-title">
       <div class="program-section-head">
-        <h2 id="program-related-title">Anunțuri despre această linie</h2>
-        <a class="program-text-action" href="{{ '/services/' | relative_url }}">Toate anunțurile →</a>
+        <h2 id="program-related-title">{{ t.ui.related_announcements }}</h2>
+        <a class="program-text-action" href="{{ t.urls.services | relative_url }}">{{ t.ui.all_announcements }}</a>
       </div>
       {% for item in related limit: 3 %}
       {% assign month_index = item.date | date: "%-m" | minus: 1 %}
@@ -52,8 +55,8 @@ bodyClass: "page-program"
     {% endif %}
 
     <section class="program-contact" aria-labelledby="program-contact-title">
-      <h2 id="program-contact-title">Contactează-ne</h2>
-      <p>Scrie-ne sau sună-ne ca să aflăm împreună care program ți se potrivește.</p>
+      <h2 id="program-contact-title">{{ t.ui.program_contact_title }}</h2>
+      <p>{{ t.ui.program_contact_lead }}</p>
       {% include contact-actions.html %}
     </section>
   </div>

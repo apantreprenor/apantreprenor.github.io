@@ -1,0 +1,209 @@
+lang: "ro"
+label: "Română"
+flag: "/images/flags/ro.svg"
+
+urls:
+  home: "/"
+  about: "/about/"
+  contact: "/contact/"
+  services: "/services/"
+  team: "/team/"
+  programe: "/programe/"
+  reports: "/rapoarte/"
+  resources: "/resurse/"
+  partners: "/parteneri/"
+  shows: "/emisiuni/"
+
+nav:
+  - name: "Acasă"
+    url: "/"
+    weight: 1
+  - name: "Programe"
+    url: "/programe/"
+    weight: 2
+  - name: "Anunțuri"
+    url: "/services/"
+    weight: 3
+  - name: "TV & Podcast"
+    url: "/emisiuni/"
+    weight: 4
+  - name: "Echipa"
+    url: "/team/"
+    weight: 5
+  - name: "Despre Noi"
+    url: "/about/"
+    weight: 6
+  - name: "Contacte"
+    url: "/contact/"
+    weight: 7
+
+footer_nav:
+  - name: "Rapoarte"
+    url: "/rapoarte/"
+    weight: 1
+  - name: "Resurse"
+    url: "/resurse/"
+    weight: 2
+  - name: "Parteneri"
+    url: "/parteneri/"
+    weight: 3
+  - name: "Contacte"
+    url: "/contact/"
+    weight: 4
+
+months:
+  - ianuarie
+  - februarie
+  - martie
+  - aprilie
+  - mai
+  - iunie
+  - iulie
+  - august
+  - septembrie
+  - octombrie
+  - noiembrie
+  - decembrie
+
+series_order:
+  - "Hygeia"
+  - "Fii conștient"
+  - "Podcasturi"
+  - "Invitați"
+
+series:
+  Hygeia: "Hygeia"
+  "Fii conștient": "Fii conștient"
+
+ui:
+  skip: "Sari la conținut"
+  menu: "Meniu"
+  main_menu: "Meniu principal"
+  mobile_menu: "Meniu mobil"
+  footer_menu: "Meniu secundar"
+  home: "Acasă"
+  language: "Limbă"
+  language_switch: "Alege limba"
+  program_list: "Programe"
+  back_programs: "← Înapoi la programe"
+  back_announcements: "Înapoi la anunțuri"
+  back_team: "Înapoi la echipă"
+  back_reports: "Înapoi la rapoarte"
+  back_shows: "Înapoi la emisiuni"
+  contact_us: "Contactează-ne"
+  contact: "Contact"
+  see_also: "Vezi și"
+  nav_team: "Echipa"
+  nav_reports: "Rapoarte"
+  phone: "Telefon"
+  email: "Email"
+  download_pdf: "Descarcă PDF"
+  view_report: "Vezi raportul"
+  view_profile: "Vezi profilul"
+  view_program: "Vezi programul"
+  read_news: "Citește noutatea"
+  see_show: "Vezi emisiunea"
+  see_show_arrow: "Vezi emisiunea →"
+  watch_youtube: "Vezi pe YouTube"
+  watch_video_youtube: "Vezi video pe YouTube"
+  open_map: "Deschide harta în OpenStreetMap"
+  map_title: "Harta sediului APA din Chișinău"
+  article_content: "Conținutul anunțului"
+  includes: "Ce include"
+  related_announcements: "Anunțuri despre această linie"
+  all_announcements: "Toate anunțurile →"
+  program_contact_title: "Contactează-ne"
+  program_contact_lead: "Scrie-ne sau sună-ne ca să aflăm împreună care program ți se potrivește."
+  programs_contact_title: "Ai nevoie de un program anume?"
+  programs_contact_lead: "Sună-ne sau scrie-ne și îți spunem care linie ți se potrivește."
+  empty_programs: "Programele vor fi publicate aici."
+  empty_announcements: "Momentan nu există anunțuri publicate."
+  empty_reports: "Rapoartele vor fi publicate aici."
+  empty_shows: "Emisiunile vor fi publicate aici."
+  count_reports: "Rapoarte: %count%"
+  count_announcements: "Anunțuri: %count%"
+  count_programs: "Programe: %count%"
+  count_people: "Persoane: %count%"
+  count_shows: "Emisiuni: %count%"
+  series_label: "Serie"
+  media_library: "Bibliotecă media"
+  shows_aria: "Emisiuni"
+  series_nav: "Navigare în serie"
+  series_show: "Seria %name%"
+  series_all_shows: "Toate emisiunile %name%"
+  prev_show: "Emisiunea anterioară"
+  next_show: "Emisiunea următoare"
+  show_about: "Despre emisiune"
+  show_guests: "Invitați"
+  show_topics: "Teme"
+  show_details: "Detalii emisiune"
+  video_player: "Player video"
+  doc_no_preview: "Browserul dvs. nu poate afișa documentul."
+  doc_download_hint: "Descărcați PDF-ul"
+
+home:
+  hero:
+    eyebrow: 'Asociația pentru Promovarea Antreprenoriatului'
+    title: 'De la idee la afacere: <em>instruire</em>, mentorat, consultanță.'
+    lead: 'Îi ajutăm pe antreprenori și pe viitorii antreprenori să își transforme ideile în afaceri reziliente, oriunde ar fi ei în Republica Moldova.'
+    primary_label: 'Vezi programele'
+    secondary_label: 'Contactează-ne'
+
+  impact:
+    title: 'Rezultate care vorbesc'
+    items:
+      - value: '2 175'
+        label: 'Antreprenori instruiți'
+      - value: '79'
+        label: 'Cursuri organizate'
+      - value: '160'
+        label: 'Ore de mentorat'
+      - value: '60%'
+        label: 'Femei participante'
+
+  partners:
+    title: 'Alături de partenerii noștri'
+    items:
+      - 'CNAM'
+      - 'APL'
+      - 'ADR Sud'
+      - 'Rețeaua Incubatoarelor'
+      - 'Uniunea Europeană'
+
+  programs:
+    eyebrow: 'Ce facem'
+    title: 'Programele noastre'
+    intro: 'Formare, consiliere și însoțire pentru fiecare etapă a unei afaceri.'
+    items:
+      - badge: 'Instruire'
+        title: 'Instruire și formare'
+        description: 'Cursuri practice, metode interactive și formatori certificați pentru antreprenori și tineri din regiuni.'
+        url: '/programe/instruire/'
+        label: 'Află mai mult →'
+      - badge: 'Antreprenoriat social'
+        title: 'Antreprenoriat social'
+        description: 'Susținem inițierea întreprinderilor sociale care dezvoltă comunitățile.'
+        url: '/programe/antreprenoriat-social/'
+        label: 'Află mai mult →'
+      - badge: 'Sănătate'
+        title: 'Sănătate și comunitate'
+        description: 'Campanii de prevenție și educație, în parteneriat cu CNAM și autoritățile locale.'
+        url: '/programe/sanatate-comunitate/'
+        label: 'Află mai mult →'
+
+  news:
+    eyebrow: 'Ce e nou'
+    title: 'Noutăți și anunțuri'
+    intro: 'Cele mai recente anunțuri, comunicate și campanii.'
+    card_label: 'Citește noutatea →'
+    empty_state: 'Momentan nu există anunțuri publicate.'
+
+  video:
+    eyebrow: 'Din activitatea noastră'
+    title: 'Evenimentele noastre'
+
+  about:
+    eyebrow: 'Despre noi'
+    title: 'O echipă care face treaba împreună cu comunitatea'
+    primary_label: 'Vezi echipa'
+    secondary_label: 'Rapoarte și transparență'

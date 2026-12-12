@@ -1,12 +1,14 @@
+{%- assign lang = page.lang | default: site.lang | default: 'ro' -%}
+{%- assign t = site.data.i18n[lang] | default: site.data.i18n.ro -%}
 <div class="menu-backdrop" data-menu-backdrop hidden></div>
-<nav id="main-menu-mobile" class="main-menu-mobile" aria-label="Meniu mobil" aria-hidden="true" inert>
-  {% assign mainmenu = site.data.menus.main | sort: 'weight' %}
+<nav id="main-menu-mobile" class="main-menu-mobile" aria-label="{{ t.ui.mobile_menu }}" aria-hidden="true" inert>
+  {% assign mainmenu = t.nav | sort: 'weight' %}
   <ul>
     {% for item in mainmenu %}
     {% assign is_current = false %}
     {% if item.url == page.url %}
       {% assign is_current = true %}
-    {% elsif item.url != '/' and page.url contains item.url %}
+    {% elsif item.url != t.urls.home and page.url contains item.url %}
       {% assign is_current = true %}
     {% endif %}
     <li>

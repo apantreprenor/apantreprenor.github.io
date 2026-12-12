@@ -3,20 +3,23 @@ layout: default
 bodyClass: "page-services"
 ---
 
+{%- assign lang = page.lang | default: site.lang | default: 'ro' -%}
+{%- assign t = site.data.i18n[lang] | default: site.data.i18n.ro -%}
+{%- assign services = site.services | where: "lang", lang | sort: "weight" -%}
+
 <header class="page-hero">
   <div class="container">
     {{ content }}
-    {% assign service_count = site.services | size %}
-    <p class="page-hero-meta">{{ service_count }} {% if service_count >= 20 %}de {% endif %}anunț{% if service_count != 1 %}uri{% endif %}</p>
+    {% assign service_count = services.size %}
+    <p class="page-hero-meta">{{ t.ui.count_announcements | replace: '%count%', service_count }}</p>
   </div>
 </header>
 
 <div class="container page-body">
-  {% if site.services.size > 0 %}
-  {% assign months = "ianuarie,februarie,martie,aprilie,mai,iunie,iulie,august,septembrie,octombrie,noiembrie,decembrie" | split: "," %}
+  {% if services.size > 0 %}
+  {% assign months = t.months %}
   <ol class="index-list">
-    {% assign weighted_services = site.services | sort: "weight" %}
-    {% for service in weighted_services %}
+    {% for service in services %}
     {% assign month_index = service.date | date: "%-m" | minus: 1 %}
     <li class="index-row">
       <span class="index-row-index" aria-hidden="true">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
@@ -32,8 +35,8 @@ bodyClass: "page-services"
   </ol>
   {% else %}
   <div class="empty-state">
-    <p>Momentan nu există anunțuri publicate.</p>
-    <a href="{{ '/contact/' | relative_url }}">Contactează-ne</a>
+    <p>{{ t.ui.empty_announcements }}</p>
+    <a href="{{ t.urls.contact | relative_url }}">{{ t.ui.contact_us }}</a>
   </div>
   {% endif %}
 </div>

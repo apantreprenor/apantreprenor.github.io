@@ -3,6 +3,8 @@ title: "Susținem inițierea întreprinderilor sociale pentru Dezvoltarea comuni
 date: 2024-03-19T09:12:46+10:00
 featured: true
 weight: 996
+ref: service-social-enterprise-support
+lang: ro
 ---
 📢Susținem inițierea întreprinderilor sociale pentru Dezvoltarea comunităților. 
 𝔸ℙ𝔸 a încheiat cu succes ciclul cursurilor de instruire în domeniul 𝒂𝒏𝒕𝒓𝒆𝒑𝒓𝒆𝒏𝒐𝒓𝒊𝒂𝒕𝒖lui 𝒔𝒐𝒄𝒊𝒂𝒍.

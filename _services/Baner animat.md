@@ -5,6 +5,8 @@ featured: true
 weight: 993
 video: true
 videourl: "https://www.youtube.com/embed/rx2a2GAvuNE"
+ref: service-animated-banner
+lang: ro
 ---
 
 ### FII SMART – ALEGE SĂNĂTATEA!

@@ -1,20 +1,22 @@
+{%- assign lang = page.lang | default: site.lang | default: 'ro' -%}
+{%- assign t = site.data.i18n[lang] | default: site.data.i18n.ro -%}
 <footer class="footer">
   <div class="container">
     <div class="footer-inner">
       <div class="footer-brand">
-        <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title }} — Acasă">
+        <a class="brand" href="{{ t.urls.home | relative_url }}" aria-label="{{ site.title }} — {{ t.ui.home }}">
           <img class="brand-logo" src="{{ site.logo.on_dark | relative_url }}" alt="{{ site.title }}" width="{{ site.logo.on_dark_width | remove: 'px' }}" height="{{ site.logo.on_dark_height | remove: 'px' }}" />
         </a>
         <p class="footer-title">{{ site.title }}</p>
       </div>
-      <nav class="footer-menu" aria-label="Meniu secundar">
+      <nav class="footer-menu" aria-label="{{ t.ui.footer_menu }}">
         <ul>
-          {% assign footermenu = site.data.menus.footer | sort: 'weight' %}
+          {% assign footermenu = t.footer_nav | sort: 'weight' %}
           {% for item in footermenu %}
           {% assign is_current = false %}
           {% if item.url == page.url %}
             {% assign is_current = true %}
-          {% elsif item.url != '/' and page.url contains item.url %}
+          {% elsif item.url != t.urls.home and page.url contains item.url %}
             {% assign is_current = true %}
           {% endif %}
           <li>

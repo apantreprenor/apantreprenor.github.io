@@ -3,6 +3,14 @@ baseurl: ''
 permalink: pretty
 title: 'Asociația Pentru Promovarea Antreprenoriatului'
 
+# Multilingual: Romanian is the default at the site root; English lives under
+# /en/ and Russian under /ru/. Every page carries `lang` and `ref` front matter.
+lang: ro
+languages:
+  - ro
+  - en
+  - ru
+
 logo:
   mobile: "images/logo/appa_logo.png"
   mobile_height: "64px"
@@ -30,6 +38,10 @@ collections:
     permalink: /programe/:name/
 
 defaults:
+  - scope:
+      path: ""
+    values:
+      lang: "ro"
   - scope:
       path: ""
       type: "services"

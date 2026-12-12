@@ -3,30 +3,31 @@ layout: default
 bodyClass: "page-media-library"
 ---
 
-{% assign months = "ianuarie,februarie,martie,aprilie,mai,iunie,iulie,august,septembrie,octombrie,noiembrie,decembrie" | split: "," %}
-{% assign media_items = site.media | sort: "weight" %}
-{% assign media_count = media_items.size %}
-{% assign series_order = "Hygeia,Fii conștient,Podcasturi,Invitați" | split: "," %}
-{% assign series_groups = media_items | group_by: "show" %}
-{% assign ordered_groups = "" | split: "" %}
-{% for series in series_order %}
+{%- assign lang = page.lang | default: site.lang | default: 'ro' -%}
+{%- assign t = site.data.i18n[lang] | default: site.data.i18n.ro -%}
+{%- assign months = t.months -%}
+{%- assign media_items = site.media | where: "lang", lang | sort: "weight" -%}
+{%- assign media_count = media_items.size -%}
+{%- assign series_groups = media_items | group_by: "show" -%}
+{%- assign ordered_groups = "" | split: "" -%}
+{% for series in t.series_order %}
   {% assign group = series_groups | where: "name", series | first %}
   {% if group and group.items.size > 0 %}
     {% assign ordered_groups = ordered_groups | push: group %}
   {% endif %}
 {% endfor %}
 {% for group in series_groups %}
-  {% unless series_order contains group.name %}
+  {% unless t.series_order contains group.name %}
     {% assign ordered_groups = ordered_groups | push: group %}
   {% endunless %}
 {% endfor %}
 
 <section class="media-hero" aria-labelledby="media-title">
   <div class="container">
-    <span class="media-eyebrow">Bibliotecă media</span>
+    <span class="media-eyebrow">{{ t.ui.media_library }}</span>
     <div class="media-hero__row">
       <h1 id="media-title">{{ page.title | default: "TV & Podcast" }}</h1>
-      <span class="media-count">{{ media_count }} {% if media_count == 1 %}emisiune{% elsif media_count >= 20 %}de emisiuni{% else %}emisiuni{% endif %}</span>
+      <span class="media-count">{{ t.ui.count_shows | replace: '%count%', media_count }}</span>
     </div>
     {% assign lead = content | strip %}
     {% if lead != "" %}
@@ -35,21 +36,22 @@ bodyClass: "page-media-library"
   </div>
 </section>
 
-<section class="media-library" aria-label="Emisiuni">
+<section class="media-library" aria-label="{{ t.ui.shows_aria }}">
   <div class="container">
     {% if media_count > 0 %}
       {% for group in ordered_groups %}
-        {% assign group_name = group.name | default: "Emisiuni" %}
+        {% assign group_name = group.name | default: "" %}
+        {% assign group_label = t.series[group_name] | default: group_name | default: t.ui.shows_aria %}
         {% assign group_slug = group_name | slugify %}
         {% assign group_items = group.items | sort: "weight" %}
         <section class="series" id="serie-{{ group_slug }}" aria-labelledby="serie-{{ group_slug }}-title">
           <div class="series-head">
             <span class="series-index" aria-hidden="true">{{ forloop.index | prepend: "0" | slice: -2, 2 }}</span>
             <div class="series-heading">
-              <span class="series-label">Serie</span>
-              <h2 id="serie-{{ group_slug }}-title">{{ group_name }}</h2>
+              <span class="series-label">{{ t.ui.series_label }}</span>
+              <h2 id="serie-{{ group_slug }}-title">{{ group_label }}</h2>
             </div>
-            <span class="series-count">{{ group_items.size }} {% if group_items.size == 1 %}emisiune{% elsif group_items.size >= 20 %}de emisiuni{% else %}emisiuni{% endif %}</span>
+            <span class="series-count">{{ t.ui.count_shows | replace: '%count%', group_items.size }}</span>
           </div>
           <div class="episode-grid">
             {% for item in group_items %}
@@ -65,14 +67,14 @@ bodyClass: "page-media-library"
                   </span>
                   {% endif %}
                   <div class="episode-card__body">
-                    <span class="episode-card__tag">{{ item.show | default: "Emisiuni" }}</span>
+                    <span class="episode-card__tag">{{ group_label }}</span>
                     <h3>{{ item.title }}</h3>
                     {% comment %}Jekyll fills a missing collection date with site.time; only an authored date differs.{% endcomment %}
                     {% if item.date and item.date != site.time %}
                     {% assign month_index = item.date | date: "%-m" | minus: 1 %}
                     <time class="episode-card__date" datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: "%-d" }} {{ months[month_index] }} {{ item.date | date: "%Y" }}</time>
                     {% endif %}
-                    <span class="episode-card__action">Vezi emisiunea →</span>
+                    <span class="episode-card__action">{{ t.ui.see_show_arrow }}</span>
                   </div>
                 </a>
               </article>
@@ -82,8 +84,8 @@ bodyClass: "page-media-library"
       {% endfor %}
     {% else %}
     <div class="media-empty">
-      <p>Emisiunile vor fi publicate aici.</p>
-      <a href="{{ '/contact/' | relative_url }}">Contactează-ne</a>
+      <p>{{ t.ui.empty_shows }}</p>
+      <a href="{{ t.urls.contact | relative_url }}">{{ t.ui.contact_us }}</a>
     </div>
     {% endif %}
   </div>

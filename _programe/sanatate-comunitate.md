@@ -16,6 +16,8 @@ related_services:
   - "_services/Fii-SMART-Alege-Sanatatea-Causeni-18-septembrie-2026.md"
   - "_services/Apa selectează o companie pentru elaborarea.md"
   - "_services/Baner animat.md"
+ref: program-health-community
+lang: ro
 ---
 
 Desfășurăm campania „Fii conștient – trăiește sănătos!” și proiectul „Comunitate informată – viață sănătoasă”, finanțat de Compania Națională de Asigurări în Medicină (CNAM).

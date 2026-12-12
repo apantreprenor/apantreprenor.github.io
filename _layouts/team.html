@@ -2,6 +2,8 @@
 layout: default
 bodyClass: "page-team"
 ---
+{%- assign lang = page.lang | default: site.lang | default: 'ro' -%}
+{%- assign t = site.data.i18n[lang] | default: site.data.i18n.ro -%}
 {% assign initials = "" %}
 {% assign name_words = page.title | split: " " %}
 {% for word in name_words %}
@@ -24,7 +26,7 @@ bodyClass: "page-team"
 
 <header class="page-hero">
   <div class="container">
-    <a class="back-link" href="{{ '/team/' | relative_url }}">Înapoi la echipă</a>
+    <a class="back-link" href="{{ t.urls.team | relative_url }}">{{ t.ui.back_team }}</a>
     <h1>{{ page.title }}</h1>
     {% if page.jobtitle %}<p class="page-hero-meta">{{ page.jobtitle }}</p>{% endif %}
   </div>
@@ -54,7 +56,7 @@ bodyClass: "page-team"
   </div>
 
   <section class="closing-card" aria-labelledby="closing-title">
-    <h2 id="closing-title" class="closing-card-title">Contactează-ne</h2>
+    <h2 id="closing-title" class="closing-card-title">{{ t.ui.contact_us }}</h2>
     {% include contact-actions.html %}
   </section>
 </div>

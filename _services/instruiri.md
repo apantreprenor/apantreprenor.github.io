@@ -3,6 +3,8 @@ title: "Instruiri"
 date: 2018-11-18T12:33:46+10:00
 featured: true
 weight: 999
+ref: service-training-projects
+lang: ro
 ---
 
 Activități și metode educaționale inovative pentru tinerii din regiuni

@@ -11,6 +11,8 @@ includes:
   - "Participare la evenimente socio-economice"
 related_services:
   - "_services/Sustinem initierea intreprinderilor.md"
+ref: program-social-entrepreneurship
+lang: ro
 ---
 
 Susținem inițierea întreprinderilor sociale și dezvoltarea comunităților prin afaceri sociale. Oferim suport pentru tinerii din familii social vulnerabile și pentru persoanele care vor să creeze o întreprindere cu impact comunitar.

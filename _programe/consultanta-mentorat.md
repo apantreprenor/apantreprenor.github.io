@@ -12,6 +12,8 @@ includes:
   - "Expertiză în consultare"
 related_services:
   - "_services/Antrepenoriatul Social.md"
+ref: program-consulting-mentoring
+lang: ro
 ---
 
 Oferim consultanță individuală și de grup în afaceri, mentorat și ghidare de la idee la lansare, precum și coaching pentru antreprenori. În activitatea noastră am documentat 160 de ore de mentorat.

@@ -10,6 +10,8 @@ includes:
   - "Acces la tehnologii productive"
   - "Studii și sondaje naționale"
 related_services: []
+ref: program-women-in-business
+lang: ro
 ---
 
 Livrăm programul „Femei în afaceri” ca prestator de servicii și susținem Business Academy for Women (BAW), un program finanțat de Uniunea Europeană.

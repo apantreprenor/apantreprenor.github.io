@@ -2,6 +2,8 @@
 title: Date de contact
 layout: contact
 description: Contact
+ref: contact
+lang: ro
 ---
 
 **Moldova**  

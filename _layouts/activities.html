@@ -3,33 +3,37 @@ layout: default
 bodyClass: "page-activities"
 ---
 
+{%- assign lang = page.lang | default: site.lang | default: 'ro' -%}
+{%- assign t = site.data.i18n[lang] | default: site.data.i18n.ro -%}
+{%- assign reports = site.activities | where: "lang", lang -%}
+
 <header class="page-hero">
   <div class="container">
     {{ content }}
-    {% assign report_count = site.activities | size %}
-    <p class="page-hero-meta">{{ report_count }} {% if report_count >= 20 %}de {% endif %}{% if report_count == 1 %}raport{% else %}rapoarte{% endif %}</p>
+    {% assign report_count = reports.size %}
+    <p class="page-hero-meta">{{ t.ui.count_reports | replace: '%count%', report_count }}</p>
   </div>
 </header>
 
 <div class="container page-body">
-  {% if site.activities.size > 0 %}
+  {% if reports.size > 0 %}
   <div class="report-list">
-    {% assign weighted_activities = site.activities | sort: "weight" %}
+    {% assign weighted_activities = reports | sort: "weight" %}
     {% for activity in weighted_activities %}
     <article class="report-row">
       <span class="report-year">{{ activity.date | date: "%Y" }}</span>
       <h2 class="report-title"><a href="{{ activity.url | relative_url }}">{{ activity.title }}</a></h2>
       <div class="report-actions">
-        <a href="{{ activity.url | relative_url }}">Vezi raportul <span aria-hidden="true">→</span></a>
-        {% if activity.asset %}<a href="{{ activity.asset | relative_url }}" download>Descarcă PDF</a>{% endif %}
+        <a href="{{ activity.url | relative_url }}">{{ t.ui.view_report }} <span aria-hidden="true">→</span></a>
+        {% if activity.asset %}<a href="{{ activity.asset | relative_url }}" download>{{ t.ui.download_pdf }}</a>{% endif %}
       </div>
     </article>
     {% endfor %}
   </div>
   {% else %}
   <div class="empty-state">
-    <p>Rapoartele vor fi publicate aici.</p>
-    <a href="{{ '/contact/' | relative_url }}">Contactează-ne</a>
+    <p>{{ t.ui.empty_reports }}</p>
+    <a href="{{ t.urls.contact | relative_url }}">{{ t.ui.contact_us }}</a>
   </div>
   {% endif %}
 </div>

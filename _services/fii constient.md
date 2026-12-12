@@ -3,6 +3,8 @@ title: "Fii conștient – trăiește sănătos!"
 date: 2025-12-09T20:47:00+03:00
 featured: true
 weight: 995
+ref: service-be-aware
+lang: ro
 ---
 ![image](/images/fiiconstient/1.jpg)
 În ultimele decenii, interesul pentru promovarea unui stil de viață sănătos a crescut semnificativ în contextul schimbărilor epidemiologice globale și al creșterii prevalenței bolilor cronice netransmisibile. Alimentația dezechilibrată, sedentarismul, consumul de substanțe nocive și lipsa unor practici elementare de prevenție contribuie anual la milioane de decese evitabile la nivel mondial, conform estimărilor Organizației Mondiale a Sănătății. Contrar acestor tendințe, numeroase studii demonstrează că, adoptarea unor comportamente sănătoase – precum alimentația echilibrată, activitatea fizică regulată, somnul adecvat, menținerea igienei personale – poate reduce semnificativ riscul de apariție a bolilor cardiovasculare, metabolice, oncologice și psihice. Astfel, stilul de viață nu reprezintă doar un set de alegeri individuale, ci un determinant esențial al stării de sănătate și al calității vieții.

@@ -14,6 +14,8 @@ related_services:
   - "_services/instruiri.md"
   - "_services/Antrepenoriatul Social.md"
   - "_services/Antrepenoriatul Social formator.md"
+ref: program-training
+lang: ro
 ---
 
 Oferim cursuri de instruire antreprenorială de 21 de ore academice, organizate modular și livrate în toată Republica Moldova. Instruirile combină metode interactive și moderne de predare, susținute de formatori certificați.
