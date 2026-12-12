@@ -1,64 +1,181 @@
-// Design tokens — APA modern glow (DESIGN.md).
-// Consumed by new rules as var(--…). Legacy Sass variables stay literal colours
-// because lighten()/darken() need Sass colours at compile time.
+// APA Nucleu — design tokens (DESIGN.md).
+// Consumed as var(--…). Keep Sass colour literals in assets/css/style.scss for
+// legacy lighten()/darken() calls; this file is CSS custom properties only.
+
 :root {
-  // Surfaces
-  --night: #0a1724;
-  --night-soft: #12233a;
-  --paper: #ffffff;
-  --tint: #f4f9fc;
+  // ---------- Surfaces (APA brandbook neutrals) ----------
+  --ink: #0a1724; // Night: orientation surfaces, hero, page headers, footer, drawer
+  --ink-soft: #12233a; // Night soft: raised dark panels, drawer rows, stat cells
+  --ink-line: rgba(216, 228, 236, 0.16); // Line at 16%: hairlines on Night
+  --paper: #ffffff; // reading canvas
+  --paper-raised: #ffffff; // cards that lift off a tint
+  --paper-tint: #f4f9fc; // Tint: alternating bands, chips, quiet blocks
 
-  // Ink
-  --ink: #104865;
-  --ink-soft: #2f2f41;
-  --muted: #5c5a5a;
-  --muted-dark: #b9cbd8;
-  --line: #d8e4ec;
+  // ---------- Text ----------
+  --heading: #104865; // APA deep blue: headings on paper
+  --text: #2f2f41; // Ink soft: body on paper
+  --text-muted: #5c5a5a; // Muted: secondary copy and metadata on paper
+  --text-invert: #ffffff; // headings and body on Night
+  --text-invert-muted: #d8e4ec; // Line: secondary copy and metadata on Night
+  --line: #d8e4ec; // hairlines on paper
+  --line-strong: #2f2f41; // 1px structural border for inverted buttons
 
-  // Accents
-  --sky: #5b9fe3;
-  --sky-glow: #8fd3ff;
-  --amber: #e8a33d;
-  --amber-soft: #ffd37a;
-  --teal: #2dc4b6;
+  // ---------- Signal (logo blue family) ----------
+  --signal: #5b9fe3; // Sky: graphics, orb core, active dot, large display emphasis
+  --signal-strong: #104865; // APA deep blue: small text on paper, primary button fill
+  --signal-bright: #77c6ed; // APA light blue: small text on Night
+  --signal-soft: #d8e4ec; // quiet tags and highlights
+  --blue: #377a9c; // logo step: illustrations and secondary blocks
+  --blue-mid: #69aed2; // logo step: highlights and charts
 
-  // Glass and gradient
-  --glass: rgba(255, 255, 255, 0.12);
-  --glass-border: rgba(255, 255, 255, 0.25);
-  --gradient-cta: linear-gradient(90deg, #5b9fe3, #e8a33d);
-  --aurora: radial-gradient(45% 55% at 20% 20%, rgba(91, 159, 227, 0.55), transparent 70%),
-    radial-gradient(40% 50% at 85% 15%, rgba(232, 163, 61, 0.42), transparent 70%),
-    radial-gradient(50% 60% at 60% 90%, rgba(45, 196, 182, 0.3), transparent 70%);
+  // ---------- Accents (5%) ----------
+  --amber: #e8a33d; // one warm point per page, focus ring on dark
+  --teal: #2dc4b6; // health and community accent, non-text only
+  --focus-light: #104865;
+  --focus-dark: #e8a33d;
 
-  // Type
+  // ---------- Type families ----------
   --font-display: "Space Grotesk", Helvetica, sans-serif;
   --font-body: Inter, Helvetica, Arial, sans-serif;
-  --fs-display: 46px;
-  --fs-display-mobile: 34px;
-  --fs-heading: 30px;
-  --fs-subheading: 20px;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  // ---------- Type scale ----------
+  --fs-display-1: clamp(48px, 8vw, 104px);
+  --fs-display-2: clamp(40px, 5.5vw, 72px);
+  --fs-headline-1: clamp(32px, 3.5vw, 48px);
+  --fs-headline-2: clamp(24px, 2.5vw, 32px);
+  --fs-headline-3: 20px;
+  --fs-body-lg: 18px;
   --fs-body: 16px;
-  --fs-eyebrow: 12px;
-  --lh-body: 1.6;
+  --fs-body-sm: 14px;
+  --fs-label: 11px;
+  --fs-meta: 12px;
 
-  // Shape
-  --radius-sm: 8px;
-  --radius-md: 16px;
-  --radius-lg: 24px;
-  --radius-pill: 9999px;
+  --lh-display: 0.95;
+  --lh-title: 1;
+  --lh-heading: 1.15;
+  --lh-body: 1.65;
+  --lh-label: 1.4;
 
-  // Spacing
+  --ls-display: -0.035em;
+  --ls-heading: -0.025em;
+  --ls-body: 0;
+  --ls-label: 0.14em;
+  --ls-meta: 0.04em;
+
+  --measure-body: 68ch;
+  --measure-lead: 54ch;
+  --measure-card: 40ch;
+
+  // ---------- Layout ----------
+  --container: 1240px;
+  --gutter: 24px;
+  --gutter-mobile: 20px;
+  --header-height: 72px;
+  --section-space: clamp(64px, 9vw, 128px);
+  --editorial-gap: clamp(64px, 10vw, 128px);
+
+  // ---------- Spacing (4px base) ----------
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
   --space-4: 16px;
+  --space-5: 20px;
   --space-6: 24px;
   --space-8: 32px;
+  --space-10: 40px;
   --space-12: 48px;
   --space-16: 64px;
+  --space-20: 80px;
   --space-24: 96px;
   --space-32: 128px;
-  --gutter: 24px;
-  --editorial-gap: 64px;
-  --margin-mobile: 20px;
+  --space-40: 160px;
+
+  // ---------- Radii ----------
+  --radius-xs: 2px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 9999px;
+
+  // ---------- Elevation ----------
+  --shadow-card: 0 1px 0 rgba(10, 23, 36, 0.04), 0 16px 32px -24px rgba(10, 23, 36, 0.25);
+  --shadow-float: 0 24px 64px -32px rgba(10, 23, 36, 0.35);
+  --focus-light-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--focus-light);
+  --focus-dark-shadow: 0 0 0 2px var(--ink), 0 0 0 4px var(--focus-dark);
+
+  // ---------- Motifs and treatments (brandbook §7) ----------
+  --nucleus-core: radial-gradient(
+    circle at 50% 42%,
+    #ffffff 0 2%,
+    rgba(91, 159, 227, 0.55) 16%,
+    rgba(91, 159, 227, 0.16) 44%,
+    rgba(91, 159, 227, 0) 70%
+  );
+  --gradient-cta: linear-gradient(90deg, #5b9fe3, #e8a33d); // CTA fill only; Night label
+  --aurora: radial-gradient(55% 50% at 12% 18%, rgba(91, 159, 227, 0.3), transparent 70%),
+    radial-gradient(45% 40% at 88% 12%, rgba(232, 163, 61, 0.18), transparent 70%),
+    radial-gradient(55% 55% at 78% 82%, rgba(45, 196, 182, 0.16), transparent 70%); // dark hero art only
+  --doc-frame-max: 800px;
+
+  // ---------- Motion ----------
+  --duration-micro: 120ms;
+  --duration-base: 200ms;
+  --duration-enter: 320ms;
+  --duration-orb: 8000ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+
+  // ---------- Legacy bridge ----------
+  // Kept so not-yet-migrated partials keep compiling.
+  // Note: --ink, --ink-soft and --muted now carry the new semantics. Any
+  // legacy partial still using --ink / --ink-soft as *text* colours must be
+  // migrated in the same pass; do not add new uses of these aliases.
+  --night: var(--ink);
+  --night-soft: var(--ink-soft);
+  --tint: var(--paper-tint);
+  --sky: var(--signal);
+  --sky-glow: var(--signal-bright);
+  --glass: transparent; // retired: the brandbook does not define glass
+  --glass-border: var(--ink-line);
+  --fs-display: var(--fs-display-1);
+  --fs-display-mobile: 48px;
+  --fs-heading: var(--fs-headline-2);
+  --fs-subheading: var(--fs-headline-3);
+  --fs-eyebrow: var(--fs-meta);
+  --margin-mobile: var(--gutter-mobile);
+
+  // Aliases still read by page partials owned by sibling epics.
+  --muted: var(--text-muted);
+  --muted-dark: var(--text-invert-muted);
+  --amber-soft: var(--amber);
+}
+
+// Double-ring focus. The transparent outline keeps a visible focus indicator
+// in forced-colors / Windows High Contrast Mode, where box-shadow is dropped.
+@mixin focus-ring($surface: light) {
+  @if $surface == dark {
+    box-shadow: var(--focus-dark-shadow);
+  } @else {
+    box-shadow: var(--focus-light-shadow);
+  }
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+// Reading measure for long Romanian copy.
+@mixin measure($width: body) {
+  @if $width == lead {
+    max-width: var(--measure-lead);
+  } @else if $width == card {
+    max-width: var(--measure-card);
+  } @else {
+    max-width: var(--measure-body);
+  }
+}
+
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
 }

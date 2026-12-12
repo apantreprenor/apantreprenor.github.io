@@ -2,17 +2,14 @@
   position: sticky;
   top: 0;
   z-index: 60;
-  color: var(--paper);
-  background: rgba(10, 23, 36, 0.82);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  padding: 10px 0;
+  color: var(--text-invert);
+  background: var(--ink);
+  border-bottom: 1px solid var(--ink-line);
   .container {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    gap: 24px;
-    min-height: 72px;
+    justify-content: space-between;
+    gap: var(--space-4);
+    min-height: var(--header-height);
   }
 }

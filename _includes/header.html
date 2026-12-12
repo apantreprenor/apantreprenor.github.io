@@ -1,11 +1,11 @@
-<div class="header">
+<header class="header">
   <div class="container">
     <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title }} — Acasă">
       <span class="brand-chip">
-        <img class="brand-logo" src="{{ site.logo.desktop | relative_url }}" alt="{{ site.title }}" width="{{ site.logo.desktop_width }}" height="{{ site.logo.desktop_height }}" />
+        <img class="brand-logo" src="{{ site.logo.desktop | relative_url }}" alt="{{ site.title }}" width="{{ site.logo.desktop_width | remove: 'px' }}" height="{{ site.logo.desktop_height | remove: 'px' }}" />
       </span>
     </a>
     {% include main-menu.html %}
     {% include hamburger.html %}
   </div>
-</div>
+</header>

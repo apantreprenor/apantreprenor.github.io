@@ -3,35 +3,37 @@ layout: default
 bodyClass: "page-services"
 ---
 
-<div class="intro">
+<header class="page-hero">
   <div class="container">
-    <div class="row justify-content-start">
-      <div class="col-12 col-md-7 col-lg-6 order-2 order-md-1">
-        {{ content }}
-      </div>
-      {% if page.intro_image %}
-      <div class="col-12 col-md-5 col-lg-6 order-1 order-md-2 position-relative">
-        <img alt={{ page.title }} class="intro-image{% if page.intro_image_absolute %} intro-image-absolute{% endif %}{% if page.intro_image_hide_on_mobile %} intro-image-hide-mobile{% endif %}" src="{{ page.intro_image | relative_url }}" />
-      </div>
-      {% endif %}
-    </div>
+    {{ content }}
+    {% assign service_count = site.services | size %}
+    <p class="page-hero-meta">{{ service_count }} {% if service_count >= 20 %}de {% endif %}anunț{% if service_count != 1 %}uri{% endif %}</p>
   </div>
-</div>
+</header>
 
-<div class="container pt-6 pb-6">
-  <div class="row">
+<div class="container page-body">
+  {% if site.services.size > 0 %}
+  {% assign months = "ianuarie,februarie,martie,aprilie,mai,iunie,iulie,august,septembrie,octombrie,noiembrie,decembrie" | split: "," %}
+  <ol class="index-list">
     {% assign weighted_services = site.services | sort: "weight" %}
     {% for service in weighted_services %}
-    <div class="col-12 col-md-6 mb-3">
-      <div class="service service-summary">
-        <div class="service-content">
-          <h2 class="service-title">
-            <a href="{{ service.url | relative_url }}">{{ service.title }}</a>
-          </h2>
-          <p>{{ service.content | markdownify | strip_html | truncate: 100 }}</p>
-        </div>
+    {% assign month_index = service.date | date: "%-m" | minus: 1 %}
+    <li class="index-row">
+      <span class="index-row-index" aria-hidden="true">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+      <span class="index-row-date">{% if service.date %}{{ service.date | date: "%-d" }} {{ months[month_index] }} {{ service.date | date: "%Y" }}{% endif %}</span>
+      <div class="index-row-main">
+        <h2 class="index-row-title">
+          <a href="{{ service.url | relative_url }}">{{ service.title }}<span class="index-row-arrow" aria-hidden="true">→</span></a>
+        </h2>
+        <p class="index-row-excerpt">{{ service.content | markdownify | strip_html | normalize_whitespace | truncate: 100 }}</p>
       </div>
-    </div>
+    </li>
     {% endfor %}
+  </ol>
+  {% else %}
+  <div class="empty-state">
+    <p>Momentan nu există anunțuri publicate.</p>
+    <a href="{{ '/contact/' | relative_url }}">Contactează-ne</a>
   </div>
+  {% endif %}
 </div>

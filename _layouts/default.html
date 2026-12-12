@@ -14,9 +14,9 @@
     <style>
       .header .container { flex-wrap: wrap; }
       .main-menu { display: block !important; width: 100%; }
-      .main-menu ul { flex-wrap: wrap; gap: 4px 16px; }
-      .main-menu a { font-size: 14px; }
-      .hamburger, .main-menu-mobile { display: none !important; }
+      .main-menu ul { flex-wrap: wrap; gap: var(--space-1) var(--space-4); }
+      .main-menu a { font-size: var(--fs-body-sm); }
+      .hamburger, .main-menu-mobile, .menu-backdrop { display: none !important; }
     </style>
   </noscript>
   <!-- Self host font -->
@@ -81,11 +81,12 @@
 </head>
 
 <body class='page {{layout.bodyClass}}'>
+  <a class="skip-link" href="#main">Sari la conținut</a>
   {% include main-menu-mobile.html %}
-  <div id="wrapper" class="wrapper">
-    {% include header.html headerClass='header-extra' %}
+  {% include header.html headerClass='header-extra' %}
+  <main id="main" class="wrapper" tabindex="-1">
     {{content}}
-  </div>
+  </main>
   {% include footer.html %}
   {% include sub-footer.html %}
   <script type="text/javascript" src="{{ '/assets/js/scripts.js' | relative_url }}"></script>

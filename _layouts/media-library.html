@@ -1,0 +1,90 @@
+---
+layout: default
+bodyClass: "page-media-library"
+---
+
+{% assign months = "ianuarie,februarie,martie,aprilie,mai,iunie,iulie,august,septembrie,octombrie,noiembrie,decembrie" | split: "," %}
+{% assign media_items = site.media | sort: "weight" %}
+{% assign media_count = media_items.size %}
+{% assign series_order = "Hygeia,Fii conștient,Podcasturi,Invitați" | split: "," %}
+{% assign series_groups = media_items | group_by: "show" %}
+{% assign ordered_groups = "" | split: "" %}
+{% for series in series_order %}
+  {% assign group = series_groups | where: "name", series | first %}
+  {% if group and group.items.size > 0 %}
+    {% assign ordered_groups = ordered_groups | push: group %}
+  {% endif %}
+{% endfor %}
+{% for group in series_groups %}
+  {% unless series_order contains group.name %}
+    {% assign ordered_groups = ordered_groups | push: group %}
+  {% endunless %}
+{% endfor %}
+
+<section class="media-hero" aria-labelledby="media-title">
+  <div class="container">
+    <span class="media-eyebrow">Bibliotecă media</span>
+    <div class="media-hero__row">
+      <h1 id="media-title">{{ page.title | default: "TV & Podcast" }}</h1>
+      <span class="media-count">{{ media_count }} {% if media_count == 1 %}emisiune{% elsif media_count >= 20 %}de emisiuni{% else %}emisiuni{% endif %}</span>
+    </div>
+    {% assign lead = content | strip %}
+    {% if lead != "" %}
+    <div class="media-lead">{{ content }}</div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="media-library" aria-label="Emisiuni">
+  <div class="container">
+    {% if media_count > 0 %}
+      {% for group in ordered_groups %}
+        {% assign group_name = group.name | default: "Emisiuni" %}
+        {% assign group_slug = group_name | slugify %}
+        {% assign group_items = group.items | sort: "weight" %}
+        <section class="series" id="serie-{{ group_slug }}" aria-labelledby="serie-{{ group_slug }}-title">
+          <div class="series-head">
+            <span class="series-index" aria-hidden="true">{{ forloop.index | prepend: "0" | slice: -2, 2 }}</span>
+            <div class="series-heading">
+              <span class="series-label">Serie</span>
+              <h2 id="serie-{{ group_slug }}-title">{{ group_name }}</h2>
+            </div>
+            <span class="series-count">{{ group_items.size }} {% if group_items.size == 1 %}emisiune{% elsif group_items.size >= 20 %}de emisiuni{% else %}emisiuni{% endif %}</span>
+          </div>
+          <div class="episode-grid">
+            {% for item in group_items %}
+              {% assign video_id = "" %}
+              {% if item.videourl %}
+                {% assign video_id = item.videourl | split: "/embed/" | last | split: "?" | first | split: "&" | first %}
+              {% endif %}
+              <article class="episode-card">
+                <a class="episode-card__link" href="{{ item.url | relative_url }}">
+                  {% if video_id != "" %}
+                  <span class="episode-card__media">
+                    <img src="https://i.ytimg.com/vi/{{ video_id }}/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
+                  </span>
+                  {% endif %}
+                  <div class="episode-card__body">
+                    <span class="episode-card__tag">{{ item.show | default: "Emisiuni" }}</span>
+                    <h3>{{ item.title }}</h3>
+                    {% comment %}Jekyll fills a missing collection date with site.time; only an authored date differs.{% endcomment %}
+                    {% if item.date and item.date != site.time %}
+                    {% assign month_index = item.date | date: "%-m" | minus: 1 %}
+                    <time class="episode-card__date" datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: "%-d" }} {{ months[month_index] }} {{ item.date | date: "%Y" }}</time>
+                    {% endif %}
+                    <span class="episode-card__action">Vezi emisiunea →</span>
+                  </div>
+                </a>
+              </article>
+            {% endfor %}
+          </div>
+        </section>
+      {% endfor %}
+    {% else %}
+    <div class="media-empty">
+      <p>Emisiunile vor fi publicate aici.</p>
+      <a href="{{ '/contact/' | relative_url }}">Contactează-ne</a>
+    </div>
+    {% endif %}
+  </div>
+</section>

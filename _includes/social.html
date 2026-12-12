@@ -1,5 +1,5 @@
 <div class="social">
   {% for item in site.data.social %}
-    <a href="{{ item.link }}" target="_blank" rel="noopener noreferrer"><img src="{{ item.image | relative_url }}" title="{{ item.name }}" alt="{{ item.name }}" /></a>
+    <a href="{{ item.link }}" target="_blank" rel="noopener noreferrer" aria-label="{{ item.name }}"><img src="{{ item.image | relative_url }}" alt="" width="32" height="32" loading="lazy" /></a>
   {% endfor %}
 </div>

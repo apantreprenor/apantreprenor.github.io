@@ -12,5 +12,11 @@ sitemap:
         <lastmod>{{ site.time | date: "%Y-%m-%d" }}</lastmod>
     </url>
 {% endunless %}{% endfor %}
+{% for media in site.media %}{% unless media.sitemap.exclude == "yes" %}
+    <url>
+        <loc>{{ site.url }}{{ media.url }}</loc>
+        <lastmod>{{ site.time | date: "%Y-%m-%d" }}</lastmod>
+    </url>
+{% endunless %}{% endfor %}
 
 </urlset>

@@ -18,6 +18,13 @@ collections:
     output: true
   activities:
     output: true
+    permalink: /rapoarte/:path/
+  media:
+    output: true
+    permalink: /emisiuni/:path/
+  programe:
+    output: true
+    permalink: /programe/:name/
 
 defaults:
   - scope:
@@ -35,6 +42,16 @@ defaults:
       type: "activities"
     values:
       layout: "activity"
+  - scope:
+      path: ""
+      type: "media"
+    values:
+      layout: "media"
+  - scope:
+      path: ""
+      type: "programe"
+    values:
+      layout: "program"
 
 sass:
   indentWidth: 4

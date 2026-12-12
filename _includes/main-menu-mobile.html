@@ -1,10 +1,27 @@
-<nav id="main-menu-mobile" class="main-menu-mobile" aria-label="Meniu mobil">
-  {% assign mainmenu = site.data.menus.main | sort: 'weight'  %}
+<div class="menu-backdrop" data-menu-backdrop hidden></div>
+<nav id="main-menu-mobile" class="main-menu-mobile" aria-label="Meniu mobil" aria-hidden="true" inert>
+  {% assign mainmenu = site.data.menus.main | sort: 'weight' %}
   <ul>
     {% for item in mainmenu %}
-    <li class="{% if item.url == page.url %}active{% endif %}">
-      <a href="{{ item.url | relative_url }}">{{ item.name }}</a>
+    {% assign is_current = false %}
+    {% if item.url == page.url %}
+      {% assign is_current = true %}
+    {% elsif item.url != '/' and page.url contains item.url %}
+      {% assign is_current = true %}
+    {% endif %}
+    <li>
+      <a href="{{ item.url | relative_url }}"{% if is_current %} aria-current="page"{% endif %}>{{ item.name }}</a>
     </li>
     {% endfor %}
   </ul>
+  {% if site.data.contact.phone or site.data.contact.email %}
+  <div class="drawer-contact">
+    {% if site.data.contact.phone %}
+    <a href="tel:{{ site.data.contact.phone | remove: ' ' }}">{{ site.data.contact.phone }}</a>
+    {% endif %}
+    {% if site.data.contact.email %}
+    <a href="mailto:{{ site.data.contact.email }}">{{ site.data.contact.email }}</a>
+    {% endif %}
+  </div>
+  {% endif %}
 </nav>

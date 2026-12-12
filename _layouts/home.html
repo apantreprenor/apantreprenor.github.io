@@ -4,22 +4,25 @@ bodyClass: "page-home"
 ---
 
 <section class="hero" aria-labelledby="hero-title">
-  <div class="container hero-grid">
+  <div class="container hero-grid{% unless page.hero_image %} hero-grid-no-photo{% endunless %}">
     <div class="hero-copy">
       <span class="eyebrow">{{ site.data.home.hero.eyebrow }}</span>
       <h1 id="hero-title">{{ site.data.home.hero.title }}</h1>
       <p class="lead">{{ site.data.home.hero.lead }}</p>
       <div class="actions">
-        <a class="button" href="#programe">{{ site.data.home.hero.primary_label }}</a>
-        <a class="button button-glass" href="{{ '/contact/' | relative_url }}">{{ site.data.home.hero.secondary_label }}</a>
+        <a class="btn btn-cta" href="#programe">{{ site.data.home.hero.primary_label }}</a>
+        <a class="btn btn-dark" href="{{ '/contact/' | relative_url }}">{{ site.data.home.hero.secondary_label }}</a>
       </div>
     </div>
-    {% if page.hero_image %}
-    <div class="hero-photo">
-      <img src="{{ page.hero_image | relative_url }}" alt="{{ page.hero_image_alt }}" loading="lazy" onerror="this.parentElement.style.display='none'; this.closest('.hero-grid').classList.add('hero-grid-no-photo')" />
-      {% if page.hero_image_caption %}<span class="glass-chip">{{ page.hero_image_caption }}</span>{% endif %}
+    <div class="hero-art">
+      <span class="nucleus" aria-hidden="true"></span>
+      {% if page.hero_image %}
+      <figure class="hero-figure">
+        <img src="{{ page.hero_image | relative_url }}" alt="{{ page.hero_image_alt }}" loading="lazy" onerror="this.closest('.hero-grid').classList.add('hero-grid-no-photo'); this.closest('figure').remove();" />
+        {% if page.hero_image_caption %}<figcaption>{{ page.hero_image_caption }}</figcaption>{% endif %}
+      </figure>
+      {% endif %}
     </div>
-    {% endif %}
   </div>
 </section>
 
@@ -39,15 +42,16 @@ bodyClass: "page-home"
 </section>
 {% endif %}
 
-{% if site.data.home.partners %}
-<section class="partners" aria-label="{{ site.data.home.partners.title }}">
+{% assign partners = site.data.home.partners.items %}
+{% if partners.size > 0 %}
+<section class="partners" aria-labelledby="partners-title">
   <div class="container">
-    <p>{{ site.data.home.partners.title }}</p>
-    <div class="logos">
-      {% for partner in site.data.home.partners.items %}
-      <span>{{ partner }}</span>
+    <h2 class="partners-title" id="partners-title">{{ site.data.home.partners.title }}</h2>
+    <ul class="partner-list">
+      {% for partner in partners %}
+      <li><span>{{ partner }}</span></li>
       {% endfor %}
-    </div>
+    </ul>
   </div>
 </section>
 {% endif %}
@@ -55,19 +59,22 @@ bodyClass: "page-home"
 <section class="section" id="programe" aria-labelledby="programs-title">
   <div class="container">
     <div class="section-head">
-      <div>
-        <span class="eyebrow">{{ site.data.home.programs.eyebrow }}</span>
+      <div class="section-heading">
+        <span class="eyebrow"><span class="index" aria-hidden="true">01</span>{{ site.data.home.programs.eyebrow }}</span>
         <h2 id="programs-title">{{ site.data.home.programs.title }}</h2>
       </div>
-      {% if site.data.home.programs.intro %}<p>{{ site.data.home.programs.intro }}</p>{% endif %}
+      <div class="section-aside">
+        {% if site.data.home.programs.intro %}<p>{{ site.data.home.programs.intro }}</p>{% endif %}
+        <a class="text-action" href="{{ '/programe/' | relative_url }}">{{ site.data.home.hero.primary_label }}</a>
+      </div>
     </div>
     <div class="cards">
       {% for program in site.data.home.programs.items %}
       <article class="card">
-        {% if program.badge %}<span class="badge">{{ program.badge }}</span>{% endif %}
+        {% if program.badge %}<span class="badge" aria-hidden="true">{{ program.badge }}</span>{% endif %}
         <h3>{{ program.title }}</h3>
         {% if program.description %}<p>{{ program.description }}</p>{% endif %}
-        <a href="{{ program.url | relative_url }}">{{ program.label }}</a>
+        <a class="card-action" href="{{ program.url | relative_url }}">{{ program.label }}</a>
       </article>
       {% endfor %}
     </div>
@@ -79,26 +86,28 @@ bodyClass: "page-home"
 <section class="section tint" id="noutati" aria-labelledby="news-title">
   <div class="container">
     <div class="section-head">
-      <div>
-        <span class="eyebrow">{{ site.data.home.news.eyebrow }}</span>
+      <div class="section-heading">
+        <span class="eyebrow"><span class="index" aria-hidden="true">02</span>{{ site.data.home.news.eyebrow }}</span>
         <h2 id="news-title">{{ site.data.home.news.title }}</h2>
       </div>
-      {% if site.data.home.news.intro %}<p>{{ site.data.home.news.intro }}</p>{% endif %}
+      {% if site.data.home.news.intro %}<p class="section-intro">{{ site.data.home.news.intro }}</p>{% endif %}
     </div>
     {% if news.size > 0 %}
-    <div class="cards">
+    <div class="index-list">
       {% for item in news limit: 3 %}
       {% assign month_index = item.date | date: "%-m" | minus: 1 %}
-      <article class="card">
-        <div class="meta">{{ item.date | date: "%-d" }} {{ months[month_index] }} {{ item.date | date: "%Y" }}</div>
-        <h3><a href="{{ item.url | relative_url }}">{{ item.title }}</a></h3>
-        <p>{{ item.content | markdownify | strip_html | truncate: 100 }}</p>
-        <a href="{{ item.url | relative_url }}">{{ site.data.home.news.card_label }}</a>
+      <article class="index-row">
+        <span class="index-num" aria-hidden="true">{{ forloop.index }}</span>
+        <time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: "%-d" }} {{ months[month_index] }} {{ item.date | date: "%Y" }}</time>
+        <div class="index-body">
+          <h3 class="row-title"><a href="{{ item.url | relative_url }}">{{ item.title }}<span class="arrow" aria-hidden="true">→</span></a></h3>
+          <p class="row-excerpt">{{ item.content | markdownify | strip_html | truncate: 100 }}</p>
+        </div>
       </article>
       {% endfor %}
     </div>
     {% else %}
-    <p class="empty">{{ site.data.home.news.empty_state }}</p>
+    <p class="empty">{{ site.data.home.news.empty_state }} <a href="{{ '/contact/' | relative_url }}">{{ site.data.home.hero.secondary_label }}</a></p>
     {% endif %}
   </div>
 </section>
@@ -107,15 +116,15 @@ bodyClass: "page-home"
 <section class="section" aria-labelledby="video-title">
   <div class="container">
     <div class="section-head">
-      <div>
-        <span class="eyebrow">{{ site.data.home.video.eyebrow }}</span>
+      <div class="section-heading">
+        <span class="eyebrow"><span class="index" aria-hidden="true">03</span>{{ site.data.home.video.eyebrow }}</span>
         <h2 id="video-title">{{ site.data.home.video.title }}</h2>
       </div>
+      <a class="text-action" href="{{ '/emisiuni/' | relative_url }}">Vezi emisiunea</a>
     </div>
-    <div class="video-frame">
-      <iframe src="https://www.youtube.com/embed/sZ0ksg2nJA4" title="Video APA" loading="lazy"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        allowfullscreen></iframe>
+    <div class="media-frame">
+      <iframe src="https://www.youtube.com/embed/sZ0ksg2nJA4" title="{{ site.data.home.video.title }}" loading="lazy"
+        allow="encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
     </div>
     <p class="video-fallback"><a href="https://www.youtube.com/watch?v=sZ0ksg2nJA4" target="_blank" rel="noopener noreferrer">Vezi video pe YouTube</a></p>
   </div>
@@ -123,19 +132,19 @@ bodyClass: "page-home"
 {% endif %}
 
 <section class="section tint" id="despre" aria-labelledby="about-title">
-  <div class="container about-grid">
+  <div class="container about-grid{% unless page.about_image %} about-grid-no-media{% endunless %}">
     {% if page.about_image %}
     <div class="about-media">
-      <img src="{{ page.about_image | relative_url }}" alt="{{ page.about_image_alt }}" loading="lazy" onerror="this.parentElement.style.display='none'" />
+      <img src="{{ page.about_image | relative_url }}" alt="{{ page.about_image_alt }}" loading="lazy" onerror="this.closest('.about-grid').classList.add('about-grid-no-media'); this.closest('.about-media').remove();" />
     </div>
     {% endif %}
     <div class="about-copy">
-      <span class="eyebrow">{{ site.data.home.about.eyebrow }}</span>
+      <span class="eyebrow"><span class="index" aria-hidden="true">04</span>{{ site.data.home.about.eyebrow }}</span>
       <h2 id="about-title">{{ site.data.home.about.title }}</h2>
       {{ content }}
       <div class="actions">
-        <a class="button button-outline" href="{{ '/team/' | relative_url }}">{{ site.data.home.about.primary_label }}</a>
-        <a class="button button-outline" href="{{ '/activity/' | relative_url }}">{{ site.data.home.about.secondary_label }}</a>
+        <a class="btn btn-outline" href="{{ '/team/' | relative_url }}">{{ site.data.home.about.primary_label }}</a>
+        <a class="btn btn-outline" href="{{ '/rapoarte/' | relative_url }}">{{ site.data.home.about.secondary_label }}</a>
       </div>
     </div>
   </div>

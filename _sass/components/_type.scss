@@ -1,46 +1,51 @@
+// Base type and text colour: the APA Nucleu reading layer.
 p {
-  margin-bottom: 20px;
-  color: var(--muted);
+  margin-bottom: var(--space-5);
+  color: var(--text);
   font-family: var(--font-body);
   font-size: var(--fs-body);
-  line-height: 1.6;
+  line-height: var(--lh-body);
 }
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin-top: 0;
+  margin-bottom: var(--space-3);
+  color: var(--heading);
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: var(--ls-heading);
+  line-height: var(--lh-heading);
+}
+
 h1 {
-  margin-bottom: 20px;
-  color: var(--ink);
-  font-family: var(--font-display);
-  font-size: 34px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.1;
-  @include media-breakpoint-up(md) {
-    font-size: var(--fs-display);
-    line-height: 1.08;
-  }
+  font-size: var(--fs-headline-1);
 }
+
 h2 {
-  margin-bottom: 10px;
-  color: var(--ink);
-  font-family: var(--font-display);
-  font-size: 26px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  line-height: 1.2;
-  @include media-breakpoint-up(md) {
-    font-size: 30px;
-    line-height: 1.2;
-  }
+  font-size: var(--fs-headline-2);
 }
+
 h3 {
-  color: var(--ink);
-  font-family: var(--font-display);
-  font-size: 18px;
-  line-height: 1.4;
-  @include media-breakpoint-up(md) {
-    font-size: 20px;
-    line-height: 1.4;
-  }
+  font-size: var(--fs-headline-3);
 }
+
+h4 {
+  font-size: var(--fs-body-lg);
+}
+
+h5 {
+  font-size: var(--fs-body);
+}
+
+h6 {
+  font-size: var(--fs-body-sm);
+}
+
 ul,
 ol {
   margin: 0;
@@ -48,5 +53,25 @@ ol {
   li {
     padding: 0;
     margin: 0;
+  }
+}
+
+// First focusable element on every page: "Sari la conținut".
+.skip-link {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 100;
+  padding: var(--space-3) var(--space-4);
+  background: var(--paper);
+  color: var(--heading);
+  font-family: var(--font-body);
+  font-size: var(--fs-body-sm);
+  font-weight: 600;
+  text-decoration: underline;
+  transform: translateY(-200%);
+  &:focus {
+    transform: translateY(0);
+    @include focus-ring(light);
   }
 }

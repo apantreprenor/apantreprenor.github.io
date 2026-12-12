@@ -15,9 +15,10 @@ $white: #ffffff;
 $steel: #5c5a5a;
 
 // Links
-$link-color: $primary;
+// Deep blue is the only AA small-text step on paper; sky is graphics only.
+$link-color: $primary-dark;
 $link-decoration: none;
-$link-hover-color: lighten($primary, 10%);
+$link-hover-color: $primary-dark;
 $link-hover-decoration: underline;
 
 // Fonts
@@ -61,36 +62,43 @@ $sub-footer-text-color: $white;
 @import "components/strip";
 @import "components/feature";
 @import "components/social";
+@import "components/contact-actions";
 // @import "components/fonts"; // Uncomment this line to self host font
 
 // Pages
 @import "pages/page-home";
 @import "pages/page-teams";
 @import "pages/page-service";
+@import "pages/page-activity";
+@import "pages/page-content";
+@import "pages/page-media";
+@import "pages/page-program";
+@import "pages/page-programe";
 
 body {
-  font-size: 16px;
-  line-height: 1.6;
-  font-family: $font-family-base;
-  color: $black;
-  @include media-breakpoint-up(md) {
-    font-size: 16px;
-    line-height: 1.6;
-  }
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-family: var(--font-body);
+  color: var(--text);
 }
 
-// Page frame: mockup gutter of 20px on phones, 24px from lg up.
+// Embedded media (map, video) never widens the page.
+iframe {
+  max-width: 100%;
+}
+
+// Page frame: mockup gutter on phones, wider from lg up.
 .container {
-  padding-left: 20px;
-  padding-right: 20px;
+  padding-left: var(--gutter-mobile);
+  padding-right: var(--gutter-mobile);
   @include media-breakpoint-up(lg) {
-    padding-left: 24px;
-    padding-right: 24px;
+    padding-left: var(--gutter);
+    padding-right: var(--gutter);
   }
 }
 
 @media (min-width: 1200px) {
   .container {
-    max-width: 1200px;
+    max-width: var(--container);
   }
 }

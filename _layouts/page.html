@@ -3,13 +3,33 @@ layout: default
 bodyClass: "page-basic"
 ---
 
-<div class="container pb-6 pt-6 pt-md-10 pb-md-10">
-    <div class="row justify-content-start">
-        <div class="col-12 col-md-8">
-            <div class="service service-single">
-                <h1 class="title">{{page.title}}</h1>
-                <div class="content">{{content}}</div>
-            </div>
-        </div>
+<header class="page-hero">
+  <div class="container">
+    <h1>{{ page.title }}</h1>
+  </div>
+</header>
+
+<div class="container page-body page-basic {{ page.bodyClass }}">
+  <div class="row">
+    <div class="col-12 col-lg-8">
+      <div class="content">{{ content }}</div>
     </div>
+    {% if page.rail %}
+    <aside class="col-12 col-lg-4 page-rail" aria-label="Contact și linkuri utile">
+      <div class="rail-card">
+        <p class="rail-title">Contact</p>
+        {% if site.data.contact.phone %}
+        <a class="rail-action" href="tel:{{ site.data.contact.phone | remove: ' ' }}">{{ site.data.contact.phone }}</a>
+        {% endif %}
+        {% if site.data.contact.email %}
+        <a class="rail-action" href="mailto:{{ site.data.contact.email }}">{{ site.data.contact.email }}</a>
+        {% endif %}
+      </div>
+      <nav class="rail-links" aria-label="Vezi și">
+        <a href="{{ '/team/' | relative_url }}">Echipa</a>
+        <a href="{{ '/rapoarte/' | relative_url }}">Rapoarte</a>
+      </nav>
+    </aside>
+    {% endif %}
+  </div>
 </div>

@@ -6,6 +6,10 @@
   &:focus {
     text-decoration: none;
   }
+  &:focus-visible {
+    @include focus-ring(dark);
+    border-radius: var(--radius-sm);
+  }
 }
 
 .brand-chip {
@@ -13,15 +17,15 @@
   align-items: center;
   background: var(--paper);
   border-radius: var(--radius-sm);
-  padding: 4px;
+  padding: var(--space-1);
 }
 
 .brand-logo {
   display: block;
-  height: 56px;
+  height: 40px;
   width: auto;
   max-width: none;
-  @include media-breakpoint-down(sm) {
-    height: 40px;
+  @include media-breakpoint-up(md) {
+    height: 56px;
   }
 }

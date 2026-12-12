@@ -1,0 +1,43 @@
+---
+layout: default
+bodyClass: "page-programe"
+---
+
+<header class="programe-hero">
+  <div class="container">
+    <h1 class="programe-title">{{ page.title }}</h1>
+    {% if page.lead %}<p class="programe-lead">{{ page.lead }}</p>{% endif %}
+    {% assign program_count = site.programe | size %}
+    {% if program_count > 0 %}
+    <span class="programe-count">{{ program_count }} {% if program_count == 1 %}program{% elsif program_count >= 20 %}de programe{% else %}programe{% endif %}</span>
+    {% endif %}
+  </div>
+</header>
+
+<div class="programe-main">
+  <div class="container">
+    {% assign programs = site.programe | sort: "weight" %}
+    {% if programs.size > 0 %}
+    <div class="programe-grid">
+      {% for program in programs %}
+      <article class="programe-card">
+        <h2 class="programe-card-title">
+          <a href="{{ program.url | relative_url }}">{{ program.title }}</a>
+        </h2>
+        {% if program.description %}<p class="programe-card-description">{{ program.description }}</p>{% endif %}
+        <span class="programe-card-action" aria-hidden="true">Vezi programul →</span>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="programe-empty">Programele vor fi publicate aici.</p>
+    <p><a href="{{ '/contact/' | relative_url }}">Contactează-ne</a></p>
+    {% endif %}
+
+    <section class="programe-contact" aria-labelledby="programe-contact-title">
+      <h2 id="programe-contact-title">Ai nevoie de un program anume?</h2>
+      <p>Sună-ne sau scrie-ne și îți spunem care linie ți se potrivește.</p>
+      {% include contact-actions.html %}
+    </section>
+  </div>
+</div>
