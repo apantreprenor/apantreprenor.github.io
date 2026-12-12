@@ -125,6 +125,18 @@
 .page-service {
   background: var(--paper);
 
+  // Centred reading column: hero block is a little wider than the body so the
+  // display headline keeps its 24ch measure, the article itself stays at 68ch.
+  .article-hero {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .article-shell {
+    max-width: var(--measure-body);
+    margin: 0 auto;
+  }
+
   .page-hero-meta {
     font-family: var(--font-mono);
     font-size: var(--fs-meta);

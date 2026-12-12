@@ -29,7 +29,7 @@ bodyClass: "page-teams"
     <article class="person-card">
       <div class="person-portrait">
         <span class="person-monogram" aria-hidden="true">{{ initials }}</span>
-        {% if member.image %}<img src="{{ member.image | relative_url }}" alt="{{ member.title }}" loading="lazy" onerror="this.remove()" />{% endif %}
+        {% if member.image %}{% include team-portrait.html member=member %}{% endif %}
       </div>
       <h2 class="person-name"><a href="{{ member.url | relative_url }}">{{ member.title }}</a></h2>
       <p class="person-role">{{ member.jobtitle }}</p>
@@ -52,7 +52,7 @@ bodyClass: "page-teams"
     <article class="person-card">
       <div class="person-portrait">
         <span class="person-monogram" aria-hidden="true">{{ initials }}</span>
-        {% if member.image %}<img src="{{ member.image | relative_url }}" alt="{{ member.title }}" loading="lazy" onerror="this.remove()" />{% endif %}
+        {% if member.image %}{% include team-portrait.html member=member %}{% endif %}
       </div>
       <h2 class="person-name"><a href="{{ member.url | relative_url }}">{{ member.title }}</a></h2>
       <p class="person-role">{{ member.jobtitle }}</p>

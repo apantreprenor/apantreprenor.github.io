@@ -5,6 +5,18 @@
   background: var(--paper);
 }
 
+// Report detail: one centred column, PDF frame included.
+.page-activity {
+  .page-hero .container,
+  .page-body {
+    max-width: 760px;
+  }
+
+  .document-frame {
+    margin-inline: auto;
+  }
+}
+
 .page-activities .page-hero-meta {
   display: inline-flex;
   align-items: center;

@@ -8,6 +8,10 @@
   background: var(--ink);
   color: var(--text-invert);
 
+  &.page-hero--centered .container {
+    max-width: 760px;
+  }
+
   h1 {
     max-width: 24ch;
     margin: 0;
@@ -153,6 +157,10 @@
     a:focus-visible {
       @include focus-ring(light);
     }
+  }
+
+  &.page-basic-centered .content {
+    margin-inline: auto;
   }
 }
 

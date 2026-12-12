@@ -303,13 +303,27 @@
     margin-top: var(--space-4);
   }
 
+  // Centred episode column: the hero and players sit a little wider than the
+  // 68ch notes so the headline and video keep their presence.
+  .episode-hero .container {
+    max-width: 760px;
+  }
+
   .episode-player {
     padding: var(--space-10) 0 var(--space-8);
+
+    .container {
+      max-width: 840px;
+    }
   }
 
   .episode-notes {
     padding-top: var(--space-6);
     padding-bottom: var(--space-16);
+
+    .container {
+      max-width: var(--measure-body);
+    }
   }
 
   .episode-notes__block + .episode-notes__block {
@@ -350,11 +364,22 @@
     padding: var(--space-12) 0 var(--space-16);
     background: var(--paper-tint);
     border-top: 1px solid var(--line);
+
+    .container {
+      max-width: 840px;
+    }
   }
 
   .episode-nav__links {
     display: grid;
     gap: var(--space-4);
+  }
+
+  // A single previous/next link centres instead of hugging the left half.
+  .episode-nav__links > a:only-child {
+    grid-column: 1 / -1;
+    max-width: 460px;
+    margin: 0 auto;
   }
 
   @include media-breakpoint-up(md) {
