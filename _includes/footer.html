@@ -1,41 +1,91 @@
 {%- assign lang = page.lang | default: site.lang | default: 'ro' -%}
 {%- assign t = site.data.i18n[lang] | default: site.data.i18n.ro -%}
+{%- assign programs = site.programe | where: 'lang', lang | sort: 'weight' -%}
+{%- assign about_link = t.nav | where: 'url', t.urls.about | first -%}
+{%- assign team_link = t.nav | where: 'url', t.urls.team | first -%}
+{%- assign shows_link = t.nav | where: 'url', t.urls.shows | first -%}
+{%- assign reports_link = t.footer_nav | where: 'url', t.urls.reports | first -%}
+{%- assign resources_link = t.footer_nav | where: 'url', t.urls.resources | first -%}
+{%- assign partners_link = t.footer_nav | where: 'url', t.urls.partners | first -%}
+{%- assign copyright = site.data.seo.copyright_text -%}
+{%- if copyright == nil or copyright == '' -%}
+  {%- capture copyright -%}© {{ 'now' | date: '%Y' }} {{ site.title }}{%- endcapture -%}
+{%- endif -%}
 <footer class="footer">
   <div class="container">
-    <div class="footer-inner">
+    <div class="footer-lead">
       <div class="footer-brand">
         <a class="brand" href="{{ t.urls.home | relative_url }}" aria-label="{{ site.title }} — {{ t.ui.home }}">
           <img class="brand-logo" src="{{ site.logo.on_dark | relative_url }}" alt="{{ site.title }}" width="{{ site.logo.on_dark_width | remove: 'px' }}" height="{{ site.logo.on_dark_height | remove: 'px' }}" />
         </a>
-        <p class="footer-title">{{ site.title }}</p>
-      </div>
-      <nav class="footer-menu" aria-label="{{ t.ui.footer_menu }}">
-        <ul>
-          {% assign footermenu = t.footer_nav | sort: 'weight' %}
-          {% for item in footermenu %}
-          {% assign is_current = false %}
-          {% if item.url == page.url %}
-            {% assign is_current = true %}
-          {% elsif item.url != t.urls.home and page.url contains item.url %}
-            {% assign is_current = true %}
-          {% endif %}
+        <p class="footer-tagline">{{ t.ui.footer_tagline }}</p>
+        <ul class="footer-contact">
+          {% if site.data.contact.phone %}
           <li>
-            <a href="{{ item.url | relative_url }}"{% if is_current %} aria-current="page"{% endif %}>{{ item.name }}</a>
+            <a href="tel:{{ site.data.contact.phone | remove: ' ' }}">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z"/></svg>
+              <span><span class="visually-hidden">{{ t.ui.phone }}: </span>{{ site.data.contact.phone }}</span>
+            </a>
           </li>
+          {% endif %}
+          {% if site.data.contact.email %}
+          <li>
+            <a href="mailto:{{ site.data.contact.email }}">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"/></svg>
+              <span><span class="visually-hidden">{{ t.ui.email }}: </span>{{ site.data.contact.email }}</span>
+            </a>
+          </li>
+          {% endif %}
+        </ul>
+      </div>
+
+      <div class="footer-cta">
+        <p class="footer-cta-title">{{ t.ui.footer_cta_title }}</p>
+        <p class="footer-cta-text">{{ t.ui.footer_cta_text }}</p>
+        <a class="button" href="{{ t.urls.contact | relative_url }}">{{ t.ui.contact_us }}</a>
+      </div>
+    </div>
+
+    <div class="footer-grid">
+      <nav class="footer-col" aria-labelledby="footer-programs">
+        <h2 class="footer-heading" id="footer-programs">{{ t.ui.program_list }}</h2>
+        <ul>
+          {% for program in programs %}
+          <li><a href="{{ program.url | relative_url }}">{{ program.title }}</a></li>
           {% endfor %}
         </ul>
       </nav>
-      <div class="footer-contact">
-        {% if site.data.contact.phone %}
-        <a href="tel:{{ site.data.contact.phone | remove: ' ' }}">{{ site.data.contact.phone }}</a>
+
+      <nav class="footer-col" aria-labelledby="footer-association">
+        <h2 class="footer-heading" id="footer-association">{{ t.ui.footer_org }}</h2>
+        <ul>
+          {% if about_link %}<li><a href="{{ about_link.url | relative_url }}">{{ about_link.name }}</a></li>{% endif %}
+          {% if team_link %}<li><a href="{{ team_link.url | relative_url }}">{{ team_link.name }}</a></li>{% endif %}
+          {% if shows_link %}<li><a href="{{ shows_link.url | relative_url }}">{{ shows_link.name }}</a></li>{% endif %}
+          <li><a href="{{ t.urls.contact | relative_url }}">{{ t.ui.contact }}</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-labelledby="footer-resources">
+        <h2 class="footer-heading" id="footer-resources">{{ t.ui.footer_resources }}</h2>
+        <ul>
+          {% if reports_link %}<li><a href="{{ reports_link.url | relative_url }}">{{ reports_link.name }}</a></li>{% endif %}
+          {% if resources_link %}<li><a href="{{ resources_link.url | relative_url }}">{{ resources_link.name }}</a></li>{% endif %}
+          {% if partners_link %}<li><a href="{{ partners_link.url | relative_url }}">{{ partners_link.name }}</a></li>{% endif %}
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer-base">
+      <p class="footer-copy">{{ copyright }}</p>
+      <div class="footer-end">
+        {% if site.data.social.size > 0 %}
+          {% include social.html %}
         {% endif %}
-        {% if site.data.contact.email %}
-        <a href="mailto:{{ site.data.contact.email }}">{{ site.data.contact.email }}</a>
-        {% endif %}
+        {% include lang-switch.html %}
       </div>
     </div>
-    {% if site.data.social.size > 0 %}
-      {% include social.html %}
-    {% endif %}
   </div>
+
+  <p class="footer-mark" aria-hidden="true">{{ site.title }}</p>
 </footer>
