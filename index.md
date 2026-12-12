@@ -6,9 +6,6 @@ keywords: afaceri, granturi, business, credite, intreprinderi, dezvoltare, plan 
 image: "images/logo/appa_logo.png"
 type: index
 video: true
-hero_image: "images/fii-smart-causeni-2026-09-18/02-vorbitor.jpg"
-hero_image_alt: "Participant la un eveniment de instruire APA"
-hero_image_caption: "Căușeni · 2026"
 about_image: "images/fii-smart-causeni-2026-09-18/01-panel.jpg"
 about_image_alt: "Panou la evenimentul APA"
 ---

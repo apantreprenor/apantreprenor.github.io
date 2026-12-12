@@ -3,9 +3,7 @@
     <div class="footer-inner">
       <div class="footer-brand">
         <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title }} — Acasă">
-          <span class="brand-chip">
-            <img class="brand-logo" src="{{ site.logo.desktop | relative_url }}" alt="{{ site.title }}" width="{{ site.logo.desktop_width | remove: 'px' }}" height="{{ site.logo.desktop_height | remove: 'px' }}" />
-          </span>
+          <img class="brand-logo" src="{{ site.logo.on_dark | relative_url }}" alt="{{ site.title }}" width="{{ site.logo.on_dark_width | remove: 'px' }}" height="{{ site.logo.on_dark_height | remove: 'px' }}" />
         </a>
         <p class="footer-title">{{ site.title }}</p>
       </div>

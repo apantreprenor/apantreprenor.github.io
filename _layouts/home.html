@@ -4,24 +4,38 @@ bodyClass: "page-home"
 ---
 
 <section class="hero" aria-labelledby="hero-title">
-  <div class="container hero-grid{% unless page.hero_image %} hero-grid-no-photo{% endunless %}">
+  <div class="container hero-grid">
     <div class="hero-copy">
       <span class="eyebrow">{{ site.data.home.hero.eyebrow }}</span>
       <h1 id="hero-title">{{ site.data.home.hero.title }}</h1>
       <p class="lead">{{ site.data.home.hero.lead }}</p>
       <div class="actions">
-        <a class="btn btn-cta" href="#programe">{{ site.data.home.hero.primary_label }}</a>
+        <a class="btn btn-cta" href="#programe">
+          <span class="btn-roll"><span class="btn-roll__track"><span class="btn-roll__text">{{ site.data.home.hero.primary_label }}</span><span class="btn-roll__text" aria-hidden="true">{{ site.data.home.hero.primary_label }}</span></span></span>
+          <svg class="btn-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M3 10a.75.75 0 0 1 .75-.75h10.638L10.23 5.29a.75.75 0 1 1 1.04-1.08l5.5 5.25a.75.75 0 0 1 0 1.08l-5.5 5.25a.75.75 0 1 1-1.04-1.08l4.158-3.96H3.75A.75.75 0 0 1 3 10Z" clip-rule="evenodd"></path></svg>
+        </a>
         <a class="btn btn-dark" href="{{ '/contact/' | relative_url }}">{{ site.data.home.hero.secondary_label }}</a>
       </div>
     </div>
     <div class="hero-art">
-      <span class="nucleus" aria-hidden="true"></span>
-      {% if page.hero_image %}
-      <figure class="hero-figure">
-        <img src="{{ page.hero_image | relative_url }}" alt="{{ page.hero_image_alt }}" loading="lazy" onerror="this.closest('.hero-grid').classList.add('hero-grid-no-photo'); this.closest('figure').remove();" />
-        {% if page.hero_image_caption %}<figcaption>{{ page.hero_image_caption }}</figcaption>{% endif %}
-      </figure>
-      {% endif %}
+      <div class="hero-orbit">
+        <span class="nucleus" aria-hidden="true"></span>
+        <nav class="hero-programs" aria-label="Programe">
+          <ul>
+            {% assign programs = site.programe | sort: "weight" %}
+            {% for program in programs %}
+            <li style="--i: {{ forloop.index0 }}; --n: {{ programs.size }}">
+              <a href="{{ program.url | relative_url }}">
+                <span class="planet-name">
+                  <span class="planet" aria-hidden="true"></span>
+                  <span class="name">{{ program.title }}</span>
+                </span>
+              </a>
+            </li>
+            {% endfor %}
+          </ul>
+        </nav>
+      </div>
     </div>
   </div>
 </section>

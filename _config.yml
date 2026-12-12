@@ -10,6 +10,9 @@ logo:
   desktop: "images/logo/appa_fullname_right.png"
   desktop_height: "128px"
   desktop_width: "480px"
+  on_dark: "images/logo/appa_fullname_right_on-dark.png"
+  on_dark_height: "865px"
+  on_dark_width: "3359px"
 
 collections:
   services:
