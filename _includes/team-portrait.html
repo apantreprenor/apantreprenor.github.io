@@ -1,0 +1,9 @@
+{%- comment -%}
+Portrait image for a team member, with a 2x source when one exists next to the
+original (`name@2x.jpg`). HiDPI screens pick the larger file; 1x screens keep
+the original weight.
+{%- endcomment -%}
+{%- assign member = include.member -%}
+{%- assign path_2x = member.image | replace: '.jpg', '@2x.jpg' | prepend: '/' -%}
+{%- assign file_2x = site.static_files | where: 'path', path_2x | first -%}
+<img src="{{ member.image | relative_url }}" alt="{{ member.title }}" loading="lazy" decoding="async"{% if file_2x %} srcset="{{ member.image | relative_url }} 1x, {{ path_2x | relative_url }} 2x"{% endif %} onerror="this.remove()" />

@@ -20,18 +20,13 @@
 }
 
 .page-teams {
+  // Flex instead of a fixed 3-column grid so a partial team (2 people, or 1)
+  // stays centred instead of leaving an empty column on the right.
   .people-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: var(--space-8);
-
-    @include media-breakpoint-up(md) {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    @include media-breakpoint-up(lg) {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
   }
 
   .people-grid-secondary {
@@ -40,8 +35,10 @@
 
   .person-card {
     display: flex;
+    flex: 1 1 300px;
     flex-direction: column;
     gap: var(--space-3);
+    max-width: 400px;
     min-width: 0;
   }
 

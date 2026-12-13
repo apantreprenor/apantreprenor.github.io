@@ -1,0 +1,74 @@
+{%- comment -%}
+About-band visual, shown when the page has no `about_image`.
+A wordless ecosystem constellation: abstract, on-brand and animated, so it
+does not claim to be a photo of a real event. Decorative, hence aria-hidden.
+{%- endcomment -%}
+<svg class="about-visual" viewBox="0 0 800 600" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="about-visual-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1.5" fill="#104865" fill-opacity="0.08" />
+    </pattern>
+    <radialGradient id="about-visual-wash" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#5b9fe3" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#5b9fe3" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="about-visual-core">
+      <stop offset="0%" stop-color="#104865" stop-opacity="0.1" />
+      <stop offset="100%" stop-color="#104865" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="about-visual-amber">
+      <stop offset="0%" stop-color="#e8a33d" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#e8a33d" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#about-visual-grid)" />
+  <circle cx="400" cy="350" r="300" fill="url(#about-visual-wash)" />
+
+  <g transform="translate(400 300) scale(1.16) translate(-400 -300)">
+    <g class="about-rings" fill="none" stroke="#104865">
+      <circle cx="400" cy="350" r="72" stroke-opacity="0.12" stroke-dasharray="2 7" />
+      <circle cx="400" cy="350" r="126" stroke-opacity="0.07" />
+    </g>
+
+    <g class="about-halos">
+      <circle cx="400" cy="350" r="78" fill="url(#about-visual-core)" />
+      <circle cx="625" cy="290" r="64" fill="url(#about-visual-amber)" />
+    </g>
+
+    <g class="about-lines" fill="none" stroke="#104865" stroke-opacity="0.28" stroke-width="1.5" stroke-linecap="round">
+      <path class="about-line" style="--i: 0" d="M120 500 Q175 478 230 450" />
+      <path class="about-line" style="--i: 1" d="M230 450 Q215 390 215 335" />
+      <path class="about-line" style="--i: 2" d="M230 450 Q275 465 330 480" />
+      <path class="about-line" style="--i: 3" d="M215 335 Q315 342 400 350" />
+      <path class="about-line" style="--i: 4" d="M330 480 Q370 420 400 350" />
+      <path class="about-line" style="--i: 5" d="M400 350 Q435 295 470 245" />
+      <path class="about-line" style="--i: 6" d="M400 350 Q470 378 545 400" />
+      <path class="about-line" style="--i: 7" d="M470 245 Q555 262 625 290" />
+      <path class="about-line" style="--i: 8" d="M625 290 Q665 235 700 180" />
+      <path class="about-line" style="--i: 9" d="M625 290 Q585 345 545 400" />
+      <path class="about-line" style="--i: 10" d="M545 400 Q645 425 720 450" />
+      <path class="about-line" style="--i: 11" d="M545 400 Q565 455 585 505" />
+      <path class="about-line" style="--i: 12" d="M585 505 Q670 480 720 450" />
+      <path class="about-line" style="--i: 13" d="M300 225 Q255 280 215 335" />
+      <path class="about-line" style="--i: 14" d="M300 225 Q385 230 470 245" />
+    </g>
+
+    <path class="about-trace" d="M120 500 Q175 478 230 450 Q215 390 215 335 Q315 342 400 350 Q435 295 470 245 Q555 262 625 290 Q665 235 700 180"
+      fill="none" stroke="#5b9fe3" stroke-width="2.25" stroke-linecap="round" />
+
+    <g class="about-nodes">
+      <circle class="about-node" style="--i: 0" cx="120" cy="500" r="4" />
+      <circle class="about-node about-node--teal" style="--i: 1" cx="230" cy="450" r="4.5" />
+      <circle class="about-node" style="--i: 2" cx="215" cy="335" r="4" />
+      <circle class="about-node" style="--i: 3" cx="330" cy="480" r="4.5" />
+      <circle class="about-node about-node--core" style="--i: 4" cx="400" cy="350" r="9" />
+      <circle class="about-node" style="--i: 5" cx="470" cy="245" r="4.5" />
+      <circle class="about-node" style="--i: 6" cx="545" cy="400" r="5" />
+      <circle class="about-node about-node--amber" style="--i: 7" cx="625" cy="290" r="6.5" />
+      <circle class="about-node" style="--i: 8" cx="700" cy="180" r="4" />
+      <circle class="about-node" style="--i: 9" cx="720" cy="450" r="4" />
+      <circle class="about-node" style="--i: 10" cx="585" cy="505" r="3.5" />
+      <circle class="about-node" style="--i: 11" cx="300" cy="225" r="3.5" />
+    </g>
+  </g>
+</svg>

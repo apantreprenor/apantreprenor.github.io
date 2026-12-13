@@ -42,6 +42,24 @@ of the current page.
 - To add a language: append it to `languages:` in `_config.yml`, add `images/flags/<code>.svg`
   and a `_data/i18n/<code>.yml` pack, then add the translated pages and documents.
 
+Team portraits:
+---
+
+Team cards and profile pages render every portrait at `aspect-ratio: 4/5` with `object-fit: cover`,
+so photos have to be cropped to 4:5 up front — a square file silently loses its sides.
+
+`scripts/team-portrait.swift` crops any photo to 4:5 around the detected face and writes both files
+the `_includes/team-portrait.html` include expects (the 1x file named in `image:` front matter and
+`name@2x.jpg` beside it):
+
+```
+swift scripts/team-portrait.swift ~/Downloads/georgeta.jpg images/team/georgeta
+```
+
+It uses Vision + CoreImage from the macOS SDK, so there is nothing to install. For group photos add
+`--pick right` (or `left`, or a 1-based index from the printed face list) to choose which face to
+keep. Sources should be at least 720 px wide or the `@2x` file gets upscaled and looks soft.
+
 Issues:
 ---
 

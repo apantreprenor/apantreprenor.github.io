@@ -6,8 +6,6 @@ keywords: "business, grants, entrepreneurship, loans, enterprises, development, 
 image: "images/logo/appa_logo.png"
 type: index
 video: true
-about_image: "images/fii-smart-causeni-2026-09-18/01-panel.jpg"
-about_image_alt: "Panel discussion at the APA event"
 permalink: /en/
 ref: home
 lang: en

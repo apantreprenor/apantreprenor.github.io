@@ -92,6 +92,13 @@ ui:
   back_shows: "Back to shows"
   contact_us: "Contact us"
   contact: "Contact"
+  strip_note: "Training, mentoring and consultancy for entrepreneurs"
+  strip_note_link: "See programs"
+  footer_tagline: "Training, mentoring and consultancy for entrepreneurs across Moldova."
+  footer_org: "The association"
+  footer_resources: "Resources"
+  footer_cta_title: "Have a business idea?"
+  footer_cta_text: "Get in touch and we will tell you which program fits you."
   see_also: "See also"
   nav_team: "Team"
   nav_reports: "Reports"
@@ -163,12 +170,15 @@ home:
 
   partners:
     title: 'Together with our partners'
-    items:
-      - 'CNAM'
-      - 'APL'
-      - 'ADR Sud'
-      - 'Network of Business Incubators'
-      - 'European Union'
+    intro: 'We build our programs with public institutions, business networks and funders. The logos below belong to the organisations we work with.'
+    categories:
+      - id: 'public'
+        label: 'Public institutions'
+      - id: 'development'
+        label: 'Development partners'
+    cta_title: 'Want to become a partner?'
+    cta_text: 'Get in touch if you want to build a program together with the association.'
+    cta_label: 'Contact us'
 
   programs:
     eyebrow: 'What we do'

@@ -92,6 +92,13 @@ ui:
   back_shows: "Înapoi la emisiuni"
   contact_us: "Contactează-ne"
   contact: "Contact"
+  strip_note: "Formare, mentorat și consultanță pentru antreprenori"
+  strip_note_link: "Vezi programele"
+  footer_tagline: "Formare, mentorat și consultanță pentru antreprenorii din Republica Moldova."
+  footer_org: "Asociația"
+  footer_resources: "Resurse"
+  footer_cta_title: "Ai o idee de afacere?"
+  footer_cta_text: "Scrie-ne și îți spunem care program ți se potrivește."
   see_also: "Vezi și"
   nav_team: "Echipa"
   nav_reports: "Rapoarte"
@@ -163,12 +170,15 @@ home:
 
   partners:
     title: 'Alături de partenerii noștri'
-    items:
-      - 'CNAM'
-      - 'APL'
-      - 'ADR Sud'
-      - 'Rețeaua Incubatoarelor'
-      - 'Uniunea Europeană'
+    intro: 'Construim programele împreună cu instituții publice, rețele de afaceri și finanțatori. Logo-urile de mai jos sunt ale organizațiilor cu care lucrăm.'
+    categories:
+      - id: 'public'
+        label: 'Instituții publice'
+      - id: 'development'
+        label: 'Parteneri de dezvoltare'
+    cta_title: 'Vrei să devii partener?'
+    cta_text: 'Scrie-ne dacă vrei să dezvolți un program împreună cu asociația.'
+    cta_label: 'Contactează-ne'
 
   programs:
     eyebrow: 'Ce facem'

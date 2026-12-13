@@ -5,6 +5,33 @@
   to { offset-distance: calc(var(--i) * 100% / var(--n) + 100%); }
 }
 
+// About constellation: lines draw once, nodes pop in, one light runs the path.
+@keyframes about-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes about-node-in {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes about-trace {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: 1256;
+  }
+  8%,
+  92% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    stroke-dashoffset: 0;
+  }
+}
+
 @keyframes program-highlight {
   0%,
   18%,
@@ -397,51 +424,6 @@
     text-transform: none;
   }
 
-  // ---------- partner strip ----------
-  .partners {
-    padding: var(--section-space) 0;
-    background: var(--paper);
-    border-bottom: 1px solid var(--line);
-  }
-
-  .partners-title {
-    margin: 0 0 var(--space-6);
-    color: var(--text-muted);
-    font-family: var(--font-body);
-    font-size: var(--fs-label);
-    font-weight: 500;
-    letter-spacing: normal;
-    line-height: var(--lh-label);
-    text-align: center;
-    text-transform: none;
-  }
-
-  .partner-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-3) var(--space-10);
-    align-items: center;
-    justify-content: center;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    li {
-      margin: 0;
-      padding: 0;
-    }
-    span {
-      color: var(--text-muted);
-      font-family: var(--font-display);
-      font-size: var(--fs-headline-3);
-      font-weight: 500;
-      letter-spacing: var(--ls-heading);
-      transition: color var(--duration-base) var(--ease-out);
-    }
-    li:hover span {
-      color: var(--signal-strong);
-    }
-  }
-
   // ---------- content sections ----------
   .section {
     padding: var(--section-space) 0;
@@ -745,6 +727,10 @@
   // Keep in-page anchors clear of the sticky header.
   .section[id] {
     scroll-margin-top: calc(var(--header-height) + var(--space-4));
+
+    @include media-breakpoint-up(md) {
+      scroll-margin-top: calc(var(--header-height) + var(--header-strip-height) + var(--space-4));
+    }
   }
 
   // ---------- about ----------
@@ -762,6 +748,61 @@
     object-fit: cover;
     border: 1px solid var(--line);
     border-radius: var(--radius-md);
+  }
+
+  // Wordless ecosystem constellation, shown when no photo is set.
+  .about-visual {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--paper-raised);
+
+    .about-line {
+      stroke-dasharray: 1200;
+      stroke-dashoffset: 1200;
+      animation: about-draw 1100ms var(--ease-out) forwards;
+      animation-delay: calc(var(--i) * 90ms);
+    }
+
+    .about-node {
+      fill: var(--paper-raised);
+      stroke: var(--signal-strong);
+      stroke-width: 1.5;
+      transform-box: fill-box;
+      transform-origin: center;
+      opacity: 0;
+      transform: scale(0.5);
+      animation: about-node-in 420ms var(--ease-out) forwards;
+      animation-delay: calc(700ms + var(--i) * 60ms);
+    }
+
+    .about-node--teal {
+      fill: var(--teal);
+      stroke: none;
+    }
+
+    .about-node--core {
+      fill: var(--signal-strong);
+      stroke: none;
+    }
+
+    .about-node--amber {
+      fill: var(--amber);
+      stroke: none;
+    }
+
+    .about-trace {
+      opacity: 0;
+      stroke-dasharray: 56 1200;
+      animation: about-trace 9000ms linear 1400ms infinite;
+    }
+
+    &:hover .about-node {
+      stroke-width: 2;
+    }
   }
 
   .about-copy {
@@ -908,9 +949,24 @@
       transform: none;
       transition: none;
     }
-    .partner-list span,
+    .partner-card,
     .arrow {
       transition: none;
+    }
+    .about-visual {
+      .about-line {
+        animation: none;
+        stroke-dashoffset: 0;
+      }
+      .about-node {
+        animation: none;
+        opacity: 1;
+        transform: none;
+      }
+      .about-trace {
+        animation: none;
+        opacity: 0;
+      }
     }
     .hero-programs li,
     .hero-programs .planet-name {

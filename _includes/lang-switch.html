@@ -4,6 +4,7 @@
 <details class="lang-switch" data-lang-switch>
   <summary class="lang-switch__toggle" aria-label="{{ t.ui.language_switch }}" title="{{ t.ui.language_switch }}">
     <img class="lang-switch__flag" src="{{ t.flag | relative_url }}" alt="{{ t.label }}" width="28" height="19" />
+    <span class="lang-switch__code" aria-hidden="true">{{ lang | upcase }}</span>
     <svg class="lang-switch__chevron" viewBox="0 0 12 8" aria-hidden="true" focusable="false"><path d="M1 1.5 6 6.5 11 1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </summary>
   <ul class="lang-switch__menu" aria-label="{{ t.ui.language_switch }}">

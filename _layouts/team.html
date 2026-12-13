@@ -50,7 +50,7 @@ bodyClass: "page-team"
     <div class="col-12 col-lg-5 order-lg-first">
       <div class="profile-portrait">
         <span class="profile-monogram" aria-hidden="true">{{ initials }}</span>
-        {% if page.image %}<img src="{{ page.image | relative_url }}" alt="{{ page.title }}" onerror="this.remove()" />{% endif %}
+        {% if page.image %}{% include team-portrait.html member=page %}{% endif %}
       </div>
     </div>
   </div>

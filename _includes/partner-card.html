@@ -1,0 +1,44 @@
+{%- comment -%}
+One partner tile. Parameters:
+  partner — entry from _data/partners.yml
+  lang    — language code for the names
+  caption — true on /parteneri/, false in the homepage strip
+{%- endcomment -%}
+{%- assign lang = include.lang | default: page.lang | default: site.lang | default: 'ro' -%}
+{%- assign partner = include.partner -%}
+{%- assign name = partner.name[lang] | default: partner.name.ro -%}
+{%- assign full_name = partner.full_name[lang] | default: partner.full_name.ro | default: name -%}
+{%- assign has_logo = false -%}
+{%- if partner.logo and partner.logo != '' -%}{%- assign has_logo = true -%}{%- endif -%}
+{%- assign has_url = false -%}
+{%- if partner.url and partner.url != '' -%}{%- assign has_url = true -%}{%- endif -%}
+{%- comment -%} A logo already spells the short name; wordmark tiles need the full one. {%- endcomment -%}
+{%- assign caption_text = full_name -%}
+{%- if has_logo -%}{%- assign caption_text = name -%}{%- endif -%}
+{%- comment -%} Keep the visible name at the start of the accessible name (WCAG 2.5.3). {%- endcomment -%}
+{%- assign aria_label = full_name -%}
+{%- unless full_name contains name -%}{%- assign aria_label = name | append: ' — ' | append: full_name -%}{%- endunless -%}
+<li>
+  {%- if has_url -%}
+  <a class="partner-card" href="{{ partner.url }}" target="_blank" rel="noopener" aria-label="{{ aria_label }}">
+  {%- else -%}
+  <span class="partner-card">
+  {%- endif -%}
+    <span class="partner-mark">
+      {%- if has_logo -%}
+      <img src="{{ partner.logo | relative_url }}" alt="" loading="lazy">
+      {%- else -%}
+      <span class="partner-initials" aria-hidden="true">{{ name }}</span>
+      {%- endif -%}
+    </span>
+    {%- if include.caption -%}
+    <span class="partner-name">{{ caption_text }}</span>
+    {%- else -%}
+    <span class="visually-hidden">{{ full_name }}</span>
+    {%- endif -%}
+  {%- if has_url -%}
+  </a>
+  {%- else -%}
+  </span>
+  {%- endif -%}
+</li>

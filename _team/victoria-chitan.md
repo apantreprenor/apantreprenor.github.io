@@ -12,4 +12,4 @@ ref: team-victoria-chitan
 lang: ro
 ---
 
-**Email:** victoria_bejenaru@mail.ru
+**Email:** apantreprenor@gmail.com

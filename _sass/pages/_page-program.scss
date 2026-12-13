@@ -9,6 +9,10 @@
     @include media-breakpoint-up(md) {
       padding: var(--space-16) 0 var(--space-12);
     }
+
+    .container {
+      max-width: 760px;
+    }
   }
 
   .program-back {
@@ -69,6 +73,10 @@
   .program-main {
     padding: var(--space-12) 0 var(--section-space);
     background: var(--paper);
+
+    > .container {
+      max-width: 760px;
+    }
   }
 
   .program-offer {
