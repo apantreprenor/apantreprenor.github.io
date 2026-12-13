@@ -11,9 +11,12 @@ main:
   - name: "Despre Noi"
     url: "/about/"
     weight: 3
+  - name: "Sănătate"
+    url: "https://sanatate.appa.md"
+    weight: 5
   - name: "Contacte"
     url: "/contact/"
-    weight: 5
+    weight: 6
 
 footer:
   - name: "Acasă"
